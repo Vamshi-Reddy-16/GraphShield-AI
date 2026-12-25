@@ -26,5 +26,15 @@ def test_review_lifecycle_and_experiment_routes():
     assert client.get("/v1/experiments/gnn-advanced").status_code == 200
     assert client.get("/v1/experiments/embeddings").status_code == 200
     assert client.get("/v1/experiments/protocol-audit").status_code == 200
+    replay = client.get("/v1/replay?start=0&limit=3")
+    assert replay.status_code == 200 and len(replay.json()["events"]) == 3
+
+
+def test_configured_review_authentication(monkeypatch):
+    monkeypatch.setenv("GRAPHSHIELD_API_TOKEN", "test-token")
+    client = TestClient(app)
+    payload = {"transaction_id": "tx-0003", "dataset_id": "synthetic_ci_fixture"}
+    assert client.post("/v1/reviews", json=payload).status_code == 401
+    assert client.post("/v1/reviews", json=payload, headers={"x-api-key": "test-token"}).status_code == 201
     assert client.get("/v1/experiments/amlsim-classical").status_code == 200
     assert client.get("/v1/models").json()["items"][-1]["state"] == "unavailable"

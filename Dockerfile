@@ -6,6 +6,8 @@ COPY graph graph
 COPY ml ml
 COPY sdk sdk
 COPY scripts scripts
+COPY data data
+COPY reports reports
 RUN pip install --no-cache-dir .
 EXPOSE 8000
 USER 10001

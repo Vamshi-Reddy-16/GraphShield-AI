@@ -1,4 +1,5 @@
 import logging
+import os
 import uuid
 
 import pandas as pd
@@ -7,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.core.config import DATA_DIR, REPORT_DIR
+from backend.core.replay import replay_events
 from backend.core.storage import create_review, list_reviews, update_review
 from graph.temporal import bounded_neighbors, build_transaction_graph
 
@@ -21,6 +23,12 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+def require_api_key(request: Request):
+    expected = os.getenv("GRAPHSHIELD_API_TOKEN")
+    if expected and request.headers.get("x-api-key") != expected:
+        raise HTTPException(401, "missing or invalid API token")
 
 
 class AnalysisRequest(BaseModel):
@@ -199,12 +207,19 @@ def reviews(limit: int = Query(50, ge=1, le=100)):
 
 
 @app.post("/v1/reviews", status_code=201)
-def create_review_route(payload: ReviewCreate):
+def create_review_route(payload: ReviewCreate, request: Request):
+    require_api_key(request)
     review_id = str(uuid.uuid4()); create_review(review_id, payload.transaction_id, payload.dataset_id, payload.state, payload.note)
     return {"review_id": review_id, "state": payload.state}
 
 
 @app.patch("/v1/reviews/{review_id}")
-def update_review_route(review_id: str, payload: ReviewUpdate):
+def update_review_route(review_id: str, payload: ReviewUpdate, request: Request):
+    require_api_key(request)
     if update_review(review_id, payload.state, payload.note) == 0: raise HTTPException(404, "review not found")
     return {"review_id": review_id, "state": payload.state}
+
+
+@app.get("/v1/replay")
+def replay(start: int = Query(0, ge=0, le=100000), limit: int = Query(50, ge=1, le=100)):
+    return {"transport": "offline_historical_replay", "simulated": True, "start": start, "limit": limit, "events": replay_events(start, limit)}
