@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim train-gnn evaluate-gnn train-amlsim research-suite audit-amlsim
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim train-gnn evaluate-gnn train-amlsim research-suite audit-amlsim mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -53,4 +53,10 @@ audit-amlsim:
 
 fetch-amlsim:
 	$(PYTHON) scripts/fetch_amlsim.py
+
+mlops-smoke:
+	$(PYTHON) scripts/mlops_smoke.py
+
+dvc-repro:
+	DVC_SITE_CACHE_DIR=.dvc/site-cache dvc repro && DVC_SITE_CACHE_DIR=.dvc/site-cache dvc status && DVC_SITE_CACHE_DIR=.dvc/site-cache dvc dag
 

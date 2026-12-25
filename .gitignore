@@ -17,6 +17,9 @@ reports/*.png
 reports/*.html
 mlruns/
 .dvc/cache/
+.dvc/tmp/
+.dvc/site-cache/
+.dvc/config.local
 node_modules/
 frontend/dist/
 frontend/coverage/

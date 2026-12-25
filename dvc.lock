@@ -1,0 +1,44 @@
+schema: '2.0'
+stages:
+  data:
+    cmd: .venv/bin/python -m backend.cli data
+    outs:
+    - path: data/synthetic_ci_fixture.csv
+      hash: md5
+      md5: c94b1889b416b2f193bdb6693fcb2ba9
+      size: 38701
+  validate:
+    cmd: .venv/bin/python -m backend.cli validate
+    deps:
+    - path: backend/cli.py
+      hash: md5
+      md5: a284b6d49812845a7c593559d3ba6a79
+      size: 1319
+    - path: data/synthetic_ci_fixture.csv
+      hash: md5
+      md5: c94b1889b416b2f193bdb6693fcb2ba9
+      size: 38701
+    - path: graph/temporal.py
+      hash: md5
+      md5: 5358e0403fcaacd1b0ccf363aa44a1d8
+      size: 3355
+  benchmark:
+    cmd: .venv/bin/python -m backend.cli train
+    deps:
+    - path: data/synthetic_ci_fixture.csv
+      hash: md5
+      md5: c94b1889b416b2f193bdb6693fcb2ba9
+      size: 38701
+    - path: graph/temporal.py
+      hash: md5
+      md5: 5358e0403fcaacd1b0ccf363aa44a1d8
+      size: 3355
+    - path: ml/benchmark.py
+      hash: md5
+      md5: 9271298f9d1a570fed4c270397005bef
+      size: 3569
+    outs:
+    - path: reports/classical_benchmark.json
+      hash: md5
+      md5: ce26aa41fa95f50cd8cc25e21b0ee45e
+      size: 1657

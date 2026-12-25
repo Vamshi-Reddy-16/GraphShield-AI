@@ -1,0 +1,3 @@
+seed: 42
+dataset: synthetic_ci_fixture
+benchmark_report: reports/classical_benchmark.json

@@ -1,0 +1,19 @@
+stages:
+  data:
+    cmd: .venv/bin/python -m backend.cli data
+    outs:
+      - data/synthetic_ci_fixture.csv
+  validate:
+    cmd: .venv/bin/python -m backend.cli validate
+    deps:
+      - data/synthetic_ci_fixture.csv
+      - backend/cli.py
+      - graph/temporal.py
+  benchmark:
+    cmd: .venv/bin/python -m backend.cli train
+    deps:
+      - data/synthetic_ci_fixture.csv
+      - ml/benchmark.py
+      - graph/temporal.py
+    outs:
+      - reports/classical_benchmark.json
