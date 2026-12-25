@@ -40,3 +40,33 @@ def test_configured_review_authentication(monkeypatch):
     assert client.post("/v1/reviews", json=payload, headers={"x-api-key": "test-token"}).status_code == 201
     assert client.get("/v1/experiments/amlsim-classical").status_code == 200
     assert client.get("/v1/models").json()["items"][-1]["state"] == "unavailable"
+
+
+def test_model_contract_and_local_job_lifecycle(monkeypatch):
+    monkeypatch.setenv("GRAPHSHIELD_API_TOKEN", "job-token")
+    client = TestClient(app)
+    assert client.get("/v1/models/not-configured").status_code == 404
+    assert client.get("/v1/model-registry").status_code == 200
+    response = client.post(
+        "/v1/jobs",
+        headers={"x-api-key": "job-token", "idempotency-key": "replay-1"},
+        json={"task": "historical_replay", "start": 0, "limit": 2},
+    )
+    assert response.status_code == 202
+    job = response.json()
+    duplicate = client.post(
+        "/v1/jobs",
+        headers={"x-api-key": "job-token", "idempotency-key": "replay-1"},
+        json={"task": "historical_replay", "start": 0, "limit": 2},
+    )
+    assert duplicate.json()["job_id"] == job["job_id"]
+    import time
+
+    for _ in range(20):
+        status = client.get(f"/v1/jobs/{job['job_id']}").json()
+        if status["status"] == "completed":
+            assert len(status["result"]["events"]) == 2
+            break
+        time.sleep(0.01)
+    else:
+        raise AssertionError("local job did not complete")

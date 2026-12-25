@@ -1,14 +1,41 @@
 name: extended-research
-on: {workflow_dispatch:}
-permissions: {contents: read}
+
+on:
+  workflow_dispatch:
+    inputs:
+      amlsim:
+        description: "Run the bounded authorized AMLSim research path"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
 jobs:
+  graph-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e '.[dev,gnn]'
+      - run: python scripts/graph_health.py
+      - run: python -m pytest -q tests/test_graph.py tests/test_scalable.py tests/test_protocols.py
+
   amlsim-research:
+    if: ${{ inputs.amlsim == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.11', cache: pip}
+        with:
+          python-version: "3.11"
+          cache: pip
       - run: python -m pip install -e '.[dev,gnn,advanced]'
       - run: python scripts/fetch_amlsim.py
       - run: python scripts/audit_amlsim.py

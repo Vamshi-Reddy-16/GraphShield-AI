@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.core.config import DATA_DIR, REPORT_DIR
+from backend.core.jobs import manager
 from backend.core.replay import replay_events
 from backend.core.storage import create_review, list_reviews, update_review
 from graph.temporal import bounded_neighbors, build_transaction_graph
@@ -49,6 +50,12 @@ class ReviewCreate(BaseModel):
 class ReviewUpdate(BaseModel):
     state: str = Field(pattern="^(pending|needs_evidence|reviewed|dismissed|escalated)$")
     note: str = Field(default="", max_length=4000)
+
+
+class JobCreate(BaseModel):
+    task: str = Field(pattern="^historical_replay$")
+    start: int = Field(default=0, ge=0, le=100000)
+    limit: int = Field(default=50, ge=1, le=100)
 
 
 def load_frame():
@@ -261,6 +268,41 @@ def models():
     }
 
 
+@app.get("/v1/model-registry")
+def model_registry():
+    return {
+        "items": [
+            {
+                "id": "amlsim-classical-benchmark",
+                "state": "measured",
+                "serving_capable": False,
+                "reason": "research report only; no trusted model artifact loaded",
+            },
+            {
+                "id": "amlsim-gnn-suite",
+                "state": "measured",
+                "serving_capable": False,
+                "reason": "research report only; no trusted model artifact loaded",
+            },
+            {
+                "id": "production-detector",
+                "state": "unavailable",
+                "serving_capable": False,
+                "reason": "no production detector is configured",
+            },
+        ],
+        "policy": "Only configured trusted artifacts may become serving-capable; unavailable identifiers are never substituted.",
+    }
+
+
+@app.get("/v1/models/{model_id}")
+def model_detail(model_id: str):
+    item = next((entry for entry in model_registry()["items"] if entry["id"] == model_id), None)
+    if item is None:
+        raise HTTPException(404, "model identifier unavailable")
+    return item
+
+
 @app.get("/v1/reviews")
 def reviews(limit: int = Query(50, ge=1, le=100)):
     return {"items": list_reviews(limit), "limit": limit}
@@ -293,3 +335,32 @@ def replay(start: int = Query(0, ge=0, le=100000), limit: int = Query(50, ge=1, 
         "limit": limit,
         "events": replay_events(start, limit),
     }
+
+
+@app.post("/v1/jobs", status_code=202)
+def submit_job(payload: JobCreate, request: Request):
+    require_api_key(request)
+    job = manager.submit(
+        payload.task,
+        start=payload.start,
+        limit=payload.limit,
+        idempotency_key=request.headers.get("idempotency-key"),
+    )
+    return job.public()
+
+
+@app.get("/v1/jobs/{job_id}")
+def job_status(job_id: str):
+    job = manager.get(job_id)
+    if job is None:
+        raise HTTPException(404, "job not found")
+    return job.public()
+
+
+@app.post("/v1/jobs/{job_id}/cancel")
+def cancel_job(job_id: str, request: Request):
+    require_api_key(request)
+    job = manager.cancel(job_id)
+    if job is None:
+        raise HTTPException(404, "job not found")
+    return job.public()

@@ -11,7 +11,7 @@ import os
 import resource
 import time
 from dataclasses import asdict, dataclass
-from typing import Callable, Iterable
+from collections.abc import Callable, Iterable
 
 import numpy as np
 
