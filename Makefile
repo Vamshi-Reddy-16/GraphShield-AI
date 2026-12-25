@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -50,6 +50,9 @@ train-elliptic:
 
 benchmark-scalability:
 	$(PYTHON) scripts/scalability_benchmark.py
+
+train-temporal-gnn:
+	$(PYTHON) -m ml.temporal_gnn
 
 evaluate-gnn:
 	$(PYTHON) -m ml.gnn_train --dataset amlsim --evaluate-only
