@@ -92,6 +92,9 @@ def datasets():
     audit = REPORT_DIR / "amlsim_data_audit.json"
     if audit.exists():
         result.append({"id": "ibm_amlsim_20k_cycle200", "status": "available", **__import__("json").loads(audit.read_text())})
+    elliptic_audit = REPORT_DIR / "elliptic_data_audit.json"
+    if elliptic_audit.exists():
+        result.append({"id": "elliptic_bitcoin_pyG_mirror", "status": "local_research_only", "category": "restricted_research_dataset", **__import__("json").loads(elliptic_audit.read_text())})
     return result
 
 
@@ -158,6 +161,22 @@ def embeddings_report():
     return __import__("json").loads(path.read_text())
 
 
+@app.get("/v1/experiments/temporal-gnn")
+def temporal_gnn_report():
+    path = REPORT_DIR / "temporal_gnn_amlsim.json"
+    if not path.exists():
+        raise HTTPException(404, "temporal GNN experiment has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/experiments/scalability")
+def scalability_report():
+    path = REPORT_DIR / "scalability_benchmark.json"
+    if not path.exists():
+        raise HTTPException(404, "scalability benchmark has not been run")
+    return __import__("json").loads(path.read_text())
+
+
 @app.get("/v1/experiments/protocol-audit")
 def protocol_audit():
     path = REPORT_DIR / "temporal_protocol_audit.json"
@@ -197,6 +216,7 @@ def models():
         {"id": "synthetic-classical-benchmark", "state": "measured", "artifact": "reports/classical_benchmark.json"},
         {"id": "amlsim-classical-benchmark", "state": "measured", "artifact": "reports/amlsim_classical_benchmark.json"},
         {"id": "amlsim-gnn-suite", "state": "measured", "artifact": "reports/gnn_amlsim_suite.json"},
+        {"id": "amlsim-temporal-sage-gru", "state": "measured_retrospective", "artifact": "reports/temporal_gnn_amlsim.json"},
         {"id": "production-detector", "state": "unavailable", "artifact": None},
     ]}
 
