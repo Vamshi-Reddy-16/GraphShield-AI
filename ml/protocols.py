@@ -19,6 +19,16 @@ def _raw():
 
 
 def audit():
+    raw = ROOT / "data/raw/amlsim/20K_cycle200.tgz"
+    if not raw.exists():
+        result = {
+            "dataset_id": "ibm_amlsim_20k_cycle200",
+            "status": "not_acquired",
+            "reason": "standard CI intentionally excludes restricted research downloads",
+            "protocols": {"future_window": {"status": "not_evaluated"}},
+        }
+        (ROOT / "reports/temporal_protocol_audit.json").write_text(json.dumps(result, indent=2))
+        return result
     nodes, edges = _raw()
     n = len(nodes)
     train_cut, valid_cut = np.quantile(edges.time, [0.6, 0.8])
@@ -48,7 +58,6 @@ def audit():
             "fraud_prevalence": float(nodes.isFraud.iloc[idx].mean()),
         }
 
-    raw = ROOT / "data/raw/amlsim/20K_cycle200.tgz"
     result = {
         "dataset_id": "ibm_amlsim_20k_cycle200",
         "archive_sha256": hashlib.sha256(raw.read_bytes()).hexdigest(),
