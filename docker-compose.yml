@@ -7,4 +7,15 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:4173:8080"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/ | grep -q GraphShield-AI"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
 

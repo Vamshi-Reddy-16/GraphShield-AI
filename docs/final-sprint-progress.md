@@ -13,6 +13,9 @@ Started from remote HEAD `c88d5bc3a881dd489402e9a829c1ec40fbf70b82`.
   release verification, demo, and interview documentation.
 - Ran a persistent 10-trial LightGBM Optuna study using validation PR-AUC only;
   best validation PR-AUC was `0.2872036685`.
+- Added hosted Playwright and Docker Compose workflows using synthetic fixture
+  data only; local Docker is unavailable and local Playwright browser install
+  did not complete, so these remain pending hosted evidence.
 
 ## Verification in progress
 

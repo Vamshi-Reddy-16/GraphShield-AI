@@ -1,0 +1,27 @@
+name: docker-runtime
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+      - run: docker compose up --build -d
+      - name: Verify runtime endpoints
+        run: |
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:8000/health
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:8000/v1/datasets
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:4173/
+      - if: always()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v
