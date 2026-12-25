@@ -1,0 +1,61 @@
+{
+  "dataset_id": "ibm_amlsim_20k_cycle200",
+  "archive_sha256": "da85ffd26f2c0a082f69b038a9bb5ebd2b6e9c0df15707381aeddcfcb572ae20",
+  "label_timing": "not provided; isFraud is a static node label and fraudStep is simulator metadata; no operational future-label claim",
+  "feature_scaling": "must fit on training mask only",
+  "protocols": {
+    "retrospective_transductive": {
+      "status": "valid",
+      "edge_cutoff": 84.0,
+      "train": {
+        "nodes": 12000,
+        "fraud": 567,
+        "fraud_prevalence": 0.04725
+      },
+      "validation": {
+        "nodes": 4000,
+        "fraud": 189,
+        "fraud_prevalence": 0.04725
+      },
+      "test": {
+        "nodes": 4000,
+        "fraud": 189,
+        "fraud_prevalence": 0.04725
+      },
+      "graph_edges": 71198
+    },
+    "chronological_snapshot": {
+      "status": "valid_for_historical_analysis_not_future_fraud_claim",
+      "train_cutoff": 84.0,
+      "validation_cutoff": 105.0,
+      "edge_counts": {
+        "train": 71198,
+        "validation_window": 23079,
+        "test_window": 23528
+      }
+    },
+    "inductive_unseen_node": {
+      "status": "diagnostic",
+      "train": {
+        "nodes": 12000,
+        "fraud": 567,
+        "fraud_prevalence": 0.04725
+      },
+      "validation": {
+        "nodes": 4000,
+        "fraud": 189,
+        "fraud_prevalence": 0.04725
+      },
+      "test": {
+        "nodes": 4000,
+        "fraud": 189,
+        "fraud_prevalence": 0.04725
+      },
+      "note": "features are computed from edges through training cutoff; unseen-node masks are not used as the primary model-selection protocol"
+    },
+    "future_window": {
+      "status": "not_evaluated",
+      "reason": "dataset does not provide defensible outcome-label timestamps"
+    }
+  }
+}

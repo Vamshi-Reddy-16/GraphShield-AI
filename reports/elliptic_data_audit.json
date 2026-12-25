@@ -1,0 +1,24 @@
+{
+  "dataset_id": "elliptic_bitcoin_pyG_mirror",
+  "feature_rows": 203769,
+  "feature_columns": 167,
+  "edges": 234355,
+  "nodes": 203769,
+  "labels": {
+    "unknown": 157205,
+    "2": 42019,
+    "1": 4545
+  },
+  "unknown_labels": 157205,
+  "time_steps": {
+    "min": 1,
+    "max": 49,
+    "unique": 49
+  },
+  "missing_values": 0,
+  "duplicate_feature_rows": 0,
+  "duplicate_edges": 0,
+  "weak_components": 49,
+  "density": 5.644170528459417e-06,
+  "license_note": "local research only; no raw/derived redistribution"
+}

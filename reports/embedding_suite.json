@@ -1,0 +1,47 @@
+{
+  "dataset": "ibm_amlsim_20k_cycle200",
+  "split": {
+    "cutoff": 84.0,
+    "nodes": 20000,
+    "edges": 71198,
+    "protocol": "random walks use only edges through train cutoff; downstream classifier fit on train mask"
+  },
+  "models": [
+    {
+      "architecture": "deepwalk",
+      "embedding_dim": 32,
+      "pairs": 300000,
+      "training_seconds": 0.5097463329999998,
+      "downstream": {
+        "pr_auc": 0.04558005245979134,
+        "roc_auc": 0.48445671746642616
+      }
+    },
+    {
+      "architecture": "node2vec_biased",
+      "embedding_dim": 32,
+      "pairs": 300000,
+      "training_seconds": 0.5395261250000001,
+      "downstream": {
+        "pr_auc": 0.04788762115085778,
+        "roc_auc": 0.5168177886624489
+      }
+    },
+    {
+      "architecture": "gae",
+      "training_seconds": 0.46188558299999904,
+      "downstream": {
+        "pr_auc": 0.2107032116749487,
+        "roc_auc": 0.7396973950372009
+      }
+    },
+    {
+      "architecture": "vgae",
+      "training_seconds": 0.5267501250000013,
+      "downstream": {
+        "pr_auc": 0.1698082768445635,
+        "roc_auc": 0.6822661774118084
+      }
+    }
+  ]
+}

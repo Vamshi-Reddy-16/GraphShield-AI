@@ -136,6 +136,27 @@ def gnn_report():
     return __import__("json").loads(path.read_text())
 
 
+@app.get("/v1/experiments/gnn-advanced")
+def gnn_advanced_report():
+    path = REPORT_DIR / "gnn_advanced_suite.json"
+    if not path.exists(): raise HTTPException(404, "advanced GNN suite has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/experiments/embeddings")
+def embeddings_report():
+    path = REPORT_DIR / "embedding_suite.json"
+    if not path.exists(): raise HTTPException(404, "embedding suite has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/experiments/protocol-audit")
+def protocol_audit():
+    path = REPORT_DIR / "temporal_protocol_audit.json"
+    if not path.exists(): raise HTTPException(404, "protocol audit has not been run")
+    return __import__("json").loads(path.read_text())
+
+
 @app.get("/v1/experiments/research-suite")
 def research_suite():
     path = REPORT_DIR / "amlsim_research_suite.json"

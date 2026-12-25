@@ -1,0 +1,25 @@
+{
+  "dataset_id": "elliptic_bitcoin_pyG_mirror",
+  "publisher": "Elliptic / PyTorch Geometric download mirror",
+  "source_url": "https://data.pyg.org/datasets/elliptic",
+  "original_paper": "https://arxiv.org/abs/1908.02591",
+  "license_context": "Original Elliptic data is treated as CC BY-NC-ND 4.0 / noncommercial research only; do not redistribute raw or derived data without permission. Verify current terms before reuse.",
+  "local_only": true,
+  "files": [
+    {
+      "file": "elliptic_txs_features.csv.zip",
+      "sha256": "d33d62159e64b5e889f1a7ea880227c612775b58d409598855e0c4400fa52b3e",
+      "bytes": 150601883
+    },
+    {
+      "file": "elliptic_txs_edgelist.csv.zip",
+      "sha256": "a2f9f6b67a39da2d8cf87fe77b9db89571ba6d880e5dd5b5991dc45c80fa34ec",
+      "bytes": 1690631
+    },
+    {
+      "file": "elliptic_txs_classes.csv.zip",
+      "sha256": "4ca957f0ceffd5dd164e255c7d5ad9ee69a6fa64ae1dd94d6f113e5ebf3b07ba",
+      "bytes": 925698
+    }
+  ]
+}

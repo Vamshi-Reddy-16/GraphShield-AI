@@ -1,0 +1,428 @@
+{
+  "dataset": {
+    "dataset": "ibm_amlsim_20k_cycle200",
+    "protocol": "transductive temporal snapshot; graph cutoff 84; StandardScaler fit on training node mask only",
+    "cutoff": 84.0,
+    "nodes": 20000,
+    "edges": 71198,
+    "train_nodes": 12000,
+    "validation_nodes": 4000,
+    "test_nodes": 4000,
+    "fraud_nodes": 945
+  },
+  "models": [
+    {
+      "architecture": "appnp",
+      "seed": 42,
+      "parameters": 226,
+      "device": "cpu",
+      "training_seconds": 0.29081508300000003,
+      "best_validation_pr_auc": 0.18633210192940802,
+      "test": {
+        "pr_auc": 0.20744519697833338,
+        "roc_auc": 0.7220813046055765,
+        "precision": 0.05185621685327048,
+        "recall": 0.9312169312169312,
+        "f1": 0.09824169690203739
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.6880982518196106,
+          "validation_pr_auc": 0.18515290595119338
+        },
+        {
+          "epoch": 2,
+          "loss": 0.6730225086212158,
+          "validation_pr_auc": 0.11615364340266515
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6743547916412354,
+          "validation_pr_auc": 0.0936868079844645
+        },
+        {
+          "epoch": 4,
+          "loss": 0.6758862137794495,
+          "validation_pr_auc": 0.10644395963017535
+        },
+        {
+          "epoch": 5,
+          "loss": 0.6723337769508362,
+          "validation_pr_auc": 0.1411979586798798
+        },
+        {
+          "epoch": 6,
+          "loss": 0.6676991581916809,
+          "validation_pr_auc": 0.15926205267115465
+        },
+        {
+          "epoch": 7,
+          "loss": 0.6660666465759277,
+          "validation_pr_auc": 0.17195361413550764
+        },
+        {
+          "epoch": 8,
+          "loss": 0.665102481842041,
+          "validation_pr_auc": 0.18048024967927023
+        },
+        {
+          "epoch": 9,
+          "loss": 0.6646972298622131,
+          "validation_pr_auc": 0.18553390838942072
+        },
+        {
+          "epoch": 10,
+          "loss": 0.6645436882972717,
+          "validation_pr_auc": 0.18633210192940802
+        }
+      ]
+    },
+    {
+      "architecture": "residual_gcn",
+      "seed": 42,
+      "parameters": 2530,
+      "device": "cpu",
+      "training_seconds": 0.442620083,
+      "best_validation_pr_auc": 0.11848711792548522,
+      "test": {
+        "pr_auc": 0.1347913453262009,
+        "roc_auc": 0.6757006659919281,
+        "precision": 0.06544836379090523,
+        "recall": 0.8148148148148148,
+        "f1": 0.12116443745082613
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.8540074229240417,
+          "validation_pr_auc": 0.04090383240316765
+        },
+        {
+          "epoch": 2,
+          "loss": 0.7260347604751587,
+          "validation_pr_auc": 0.05258086462811588
+        },
+        {
+          "epoch": 3,
+          "loss": 0.7030907273292542,
+          "validation_pr_auc": 0.09418639964637208
+        },
+        {
+          "epoch": 4,
+          "loss": 0.6819114685058594,
+          "validation_pr_auc": 0.10282366078693982
+        },
+        {
+          "epoch": 5,
+          "loss": 0.6825553178787231,
+          "validation_pr_auc": 0.1045863453886149
+        },
+        {
+          "epoch": 6,
+          "loss": 0.6728647947311401,
+          "validation_pr_auc": 0.10367042372549301
+        },
+        {
+          "epoch": 7,
+          "loss": 0.6663826704025269,
+          "validation_pr_auc": 0.10554822959204938
+        },
+        {
+          "epoch": 8,
+          "loss": 0.6688254475593567,
+          "validation_pr_auc": 0.10701946712872568
+        },
+        {
+          "epoch": 9,
+          "loss": 0.6646161079406738,
+          "validation_pr_auc": 0.11154878153296069
+        },
+        {
+          "epoch": 10,
+          "loss": 0.6592311263084412,
+          "validation_pr_auc": 0.11848711792548522
+        }
+      ]
+    },
+    {
+      "architecture": "jk",
+      "seed": 42,
+      "parameters": 2658,
+      "device": "cpu",
+      "training_seconds": 0.4549807079999999,
+      "best_validation_pr_auc": 0.2557935698930181,
+      "test": {
+        "pr_auc": 0.1930008563286325,
+        "roc_auc": 0.7160419781779006,
+        "precision": 0.09563602599814298,
+        "recall": 0.544973544973545,
+        "f1": 0.1627172195892575
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.7341227531433105,
+          "validation_pr_auc": 0.05541961869582959
+        },
+        {
+          "epoch": 2,
+          "loss": 0.7660236954689026,
+          "validation_pr_auc": 0.07617161315896409
+        },
+        {
+          "epoch": 3,
+          "loss": 0.7314512729644775,
+          "validation_pr_auc": 0.09946206412944167
+        },
+        {
+          "epoch": 4,
+          "loss": 0.6730533838272095,
+          "validation_pr_auc": 0.11212972309803902
+        },
+        {
+          "epoch": 5,
+          "loss": 0.6692734956741333,
+          "validation_pr_auc": 0.12741198318751795
+        },
+        {
+          "epoch": 6,
+          "loss": 0.6837756037712097,
+          "validation_pr_auc": 0.14821430669813587
+        },
+        {
+          "epoch": 7,
+          "loss": 0.6751303672790527,
+          "validation_pr_auc": 0.17253794416596444
+        },
+        {
+          "epoch": 8,
+          "loss": 0.6595171093940735,
+          "validation_pr_auc": 0.19819716981864413
+        },
+        {
+          "epoch": 9,
+          "loss": 0.6550738215446472,
+          "validation_pr_auc": 0.22664408412252757
+        },
+        {
+          "epoch": 10,
+          "loss": 0.6596879959106445,
+          "validation_pr_auc": 0.2557935698930181
+        }
+      ]
+    },
+    {
+      "architecture": "transformer",
+      "seed": 42,
+      "parameters": 8834,
+      "device": "cpu",
+      "training_seconds": 1.0158629590000001,
+      "best_validation_pr_auc": 0.3449583725991401,
+      "test": {
+        "pr_auc": 0.35376068064662836,
+        "roc_auc": 0.7415084987900522,
+        "precision": 0.11750881316098707,
+        "recall": 0.5291005291005291,
+        "f1": 0.19230769230769232
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.6555110812187195,
+          "validation_pr_auc": 0.3059164655736063
+        },
+        {
+          "epoch": 2,
+          "loss": 0.6794217824935913,
+          "validation_pr_auc": 0.192956291604029
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6092532277107239,
+          "validation_pr_auc": 0.1483108463332225
+        },
+        {
+          "epoch": 4,
+          "loss": 0.6288980841636658,
+          "validation_pr_auc": 0.16973631968602476
+        },
+        {
+          "epoch": 5,
+          "loss": 0.6216678619384766,
+          "validation_pr_auc": 0.2315979136264255
+        },
+        {
+          "epoch": 6,
+          "loss": 0.5978879928588867,
+          "validation_pr_auc": 0.27280221401067745
+        },
+        {
+          "epoch": 7,
+          "loss": 0.5913084149360657,
+          "validation_pr_auc": 0.30652948266634367
+        },
+        {
+          "epoch": 8,
+          "loss": 0.5896120071411133,
+          "validation_pr_auc": 0.3245664424151252
+        },
+        {
+          "epoch": 9,
+          "loss": 0.5898232460021973,
+          "validation_pr_auc": 0.3380549145280413
+        },
+        {
+          "epoch": 10,
+          "loss": 0.5882405638694763,
+          "validation_pr_auc": 0.3449583725991401
+        }
+      ]
+    },
+    {
+      "architecture": "edge_aware",
+      "seed": 42,
+      "parameters": 1069826,
+      "device": "cpu",
+      "training_seconds": 6.490176375,
+      "best_validation_pr_auc": 0.13572515060420243,
+      "test": {
+        "pr_auc": 0.1511796377689154,
+        "roc_auc": 0.6423281811631326,
+        "precision": 0.05150825270347183,
+        "recall": 0.9576719576719577,
+        "f1": 0.09775857412908452
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.7207806706428528,
+          "validation_pr_auc": 0.13572515060420243
+        },
+        {
+          "epoch": 2,
+          "loss": 1.0481994152069092,
+          "validation_pr_auc": 0.12209641948804058
+        },
+        {
+          "epoch": 3,
+          "loss": 0.8995188474655151,
+          "validation_pr_auc": 0.11650103574276413
+        },
+        {
+          "epoch": 4,
+          "loss": 0.7783814668655396,
+          "validation_pr_auc": 0.11321431311118585
+        },
+        {
+          "epoch": 5,
+          "loss": 0.7018847465515137,
+          "validation_pr_auc": 0.11035184272073535
+        },
+        {
+          "epoch": 6,
+          "loss": 0.6684780716896057,
+          "validation_pr_auc": 0.09550608725239092
+        },
+        {
+          "epoch": 7,
+          "loss": 0.6637282967567444,
+          "validation_pr_auc": 0.09367714162256116
+        },
+        {
+          "epoch": 8,
+          "loss": 0.6639412045478821,
+          "validation_pr_auc": 0.09337800820090958
+        },
+        {
+          "epoch": 9,
+          "loss": 0.6665807962417603,
+          "validation_pr_auc": 0.09509574606440724
+        },
+        {
+          "epoch": 10,
+          "loss": 0.6692184805870056,
+          "validation_pr_auc": 0.09713612141288716
+        }
+      ]
+    },
+    {
+      "architecture": "pna",
+      "seed": 42,
+      "parameters": 20574,
+      "device": "cpu",
+      "training_seconds": 1.3767007079999996,
+      "best_validation_pr_auc": 0.3414624118019949,
+      "test": {
+        "pr_auc": 0.3738590256997804,
+        "roc_auc": 0.7241027435202192,
+        "precision": 0.1623246492985972,
+        "recall": 0.42857142857142855,
+        "f1": 0.23546511627906977
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "loss": 0.7486133575439453,
+          "validation_pr_auc": 0.31141578038959067
+        },
+        {
+          "epoch": 2,
+          "loss": 0.7475547790527344,
+          "validation_pr_auc": 0.3211444195697991
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6771587133407593,
+          "validation_pr_auc": 0.33817039426001105
+        },
+        {
+          "epoch": 4,
+          "loss": 0.630838930606842,
+          "validation_pr_auc": 0.3414624118019949
+        },
+        {
+          "epoch": 5,
+          "loss": 0.634960949420929,
+          "validation_pr_auc": 0.34081908644305825
+        },
+        {
+          "epoch": 6,
+          "loss": 0.627119243144989,
+          "validation_pr_auc": 0.3373722863349934
+        },
+        {
+          "epoch": 7,
+          "loss": 0.6104921102523804,
+          "validation_pr_auc": 0.33170693565004095
+        },
+        {
+          "epoch": 8,
+          "loss": 0.6044011116027832,
+          "validation_pr_auc": 0.32649872465910235
+        },
+        {
+          "epoch": 9,
+          "loss": 0.6077499389648438,
+          "validation_pr_auc": 0.3284067460996461
+        },
+        {
+          "epoch": 10,
+          "loss": 0.6027924418449402,
+          "validation_pr_auc": 0.3346018379626857
+        }
+      ]
+    }
+  ],
+  "negative_findings": [
+    "MPS graph execution is not used when host runtime rejects it; CPU is the measured device"
+  ],
+  "architecture_scope": [
+    "appnp",
+    "residual_gcn",
+    "jk",
+    "transformer",
+    "edge_aware",
+    "pna"
+  ]
+}

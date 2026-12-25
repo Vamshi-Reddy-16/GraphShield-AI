@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim train-gnn evaluate-gnn train-amlsim research-suite audit-amlsim mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -39,6 +39,12 @@ demo: data train evaluate
 train-gnn:
 	$(PYTHON) -m ml.gnn_train --dataset amlsim
 
+train-gnn-advanced:
+	$(PYTHON) -m ml.advanced_gnn --epochs 10
+
+train-embeddings:
+	$(PYTHON) -m ml.embeddings
+
 evaluate-gnn:
 	$(PYTHON) -m ml.gnn_train --dataset amlsim --evaluate-only
 
@@ -51,8 +57,17 @@ research-suite:
 audit-amlsim:
 	$(PYTHON) scripts/audit_amlsim.py
 
+audit-elliptic:
+	$(PYTHON) scripts/audit_elliptic.py
+
+audit-protocols:
+	$(PYTHON) -m ml.protocols
+
 fetch-amlsim:
 	$(PYTHON) scripts/fetch_amlsim.py
+
+fetch-elliptic:
+	$(PYTHON) scripts/fetch_elliptic.py
 
 mlops-smoke:
 	$(PYTHON) scripts/mlops_smoke.py
