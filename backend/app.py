@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.core.config import DATA_DIR, REPORT_DIR
+from backend.core.storage import create_review, list_reviews, update_review
 from graph.temporal import bounded_neighbors, build_transaction_graph
 
 logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","message":"%(message)s"}')
@@ -26,6 +27,18 @@ class AnalysisRequest(BaseModel):
     amount: float = Field(gt=0, le=100000000)
     sender: str = Field(min_length=1, max_length=128)
     receiver: str = Field(min_length=1, max_length=128)
+
+
+class ReviewCreate(BaseModel):
+    transaction_id: str = Field(min_length=1, max_length=128)
+    dataset_id: str = Field(min_length=1, max_length=128)
+    state: str = Field(default="pending", pattern="^(pending|needs_evidence|reviewed|dismissed|escalated)$")
+    note: str = Field(default="", max_length=4000)
+
+
+class ReviewUpdate(BaseModel):
+    state: str = Field(pattern="^(pending|needs_evidence|reviewed|dismissed|escalated)$")
+    note: str = Field(default="", max_length=4000)
 
 
 def load_frame():
@@ -59,14 +72,19 @@ def ready():
 @app.get("/v1/datasets")
 def datasets():
     frame = load_frame()
-    return [
+    result = [
         {
             "id": "synthetic_ci_fixture",
             "status": "available" if frame is not None else "missing",
             "rows": len(frame) if frame is not None else 0,
             "labels": "0=non-fraud, 1=fraud, -1=unknown",
+            "category": "synthetic_ci_fixture",
         }
     ]
+    audit = REPORT_DIR / "amlsim_data_audit.json"
+    if audit.exists():
+        result.append({"id": "ibm_amlsim_20k_cycle200", "status": "available", **__import__("json").loads(audit.read_text())})
+    return result
 
 
 @app.get("/v1/transactions/{transaction_id}")
@@ -109,3 +127,34 @@ def classical_report():
     if not path.exists():
         raise HTTPException(404, "benchmark has not been run")
     return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/experiments/gnn")
+def gnn_report():
+    path = REPORT_DIR / "gnn_amlsim_suite.json"
+    if not path.exists(): raise HTTPException(404, "GNN suite has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/experiments/research-suite")
+def research_suite():
+    path = REPORT_DIR / "amlsim_research_suite.json"
+    if not path.exists(): raise HTTPException(404, "research suite has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/reviews")
+def reviews(limit: int = Query(50, ge=1, le=100)):
+    return {"items": list_reviews(limit), "limit": limit}
+
+
+@app.post("/v1/reviews", status_code=201)
+def create_review_route(payload: ReviewCreate):
+    review_id = str(uuid.uuid4()); create_review(review_id, payload.transaction_id, payload.dataset_id, payload.state, payload.note)
+    return {"review_id": review_id, "state": payload.state}
+
+
+@app.patch("/v1/reviews/{review_id}")
+def update_review_route(review_id: str, payload: ReviewUpdate):
+    if update_review(review_id, payload.state, payload.note) == 0: raise HTTPException(404, "review not found")
+    return {"review_id": review_id, "state": payload.state}

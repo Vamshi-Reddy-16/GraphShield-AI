@@ -19,6 +19,31 @@ make dev
 Open `http://127.0.0.1:8000/docs`. The offline fixture is explicitly labelled
 `synthetic_ci_fixture`; generated reports are written under `reports/`.
 
+## Graph research benchmark
+
+```bash
+make setup-graph
+make graph-health
+make audit-amlsim
+make train-gnn
+make train-amlsim
+make research-suite
+```
+
+The repository can acquire the public IBM AMLSim sample into ignored
+`data/raw/` storage using the source recorded in
+`datasets/manifests/amlsim_20k_cycle200.json`. It is a synthetic virtual-world
+AML benchmark, not observed banking telemetry. On the verified Apple Silicon
+runtime, CPU graph message passing and backpropagation passed; MPS was built
+into the wheel but graph execution failed because the host macOS version does
+not meet the runtime requirement, so training falls back to CPU.
+
+The acquired sample contains 20,000 nodes, 117,805 transactions, and 945 fraud
+labels. The transductive temporal-snapshot GNN experiment cuts graph edges at
+transaction time 84 and uses disjoint stratified node masks. The report in
+`reports/gnn_amlsim_suite.json` records measured architecture results and
+training durations.
+
 ## Architecture
 
 ```mermaid

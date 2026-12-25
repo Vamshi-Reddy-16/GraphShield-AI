@@ -1,0 +1,12 @@
+{
+  "dataset_id": "ibm_amlsim_20k_cycle200",
+  "category": "independently_published_synthetic_simulation",
+  "publisher": "IBM-Labs/AMLSim",
+  "source_url": "https://github.com/IBM-Labs/AMLSim/raw/master/sample/20K_cycle200.tgz",
+  "repository_url": "https://github.com/IBM-Labs/AMLSim",
+  "license_context": "AMLSim repository Apache-2.0; verify downstream sample terms before redistribution",
+  "archive_sha256": "da85ffd26f2c0a082f69b038a9bb5ebd2b6e9c0df15707381aeddcfcb572ae20",
+  "raw_data_policy": "downloaded to ignored data/raw; not committed",
+  "synthetic": true,
+  "notes": "Generated virtual-world AML sample; not observed bank telemetry."
+}

@@ -10,6 +10,9 @@ build/
 .env
 data/raw/
 datasets/raw/
+models/
+catboost_info/
+data/*.sqlite3
 reports/*.png
 reports/*.html
 mlruns/

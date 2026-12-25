@@ -14,3 +14,9 @@ financial information. Real-data manifests must record publisher URL, version,
 license, SHA-256, schema, temporal range, label semantics, missingness,
 duplicates, graph counts, and unknown-label counts before use.
 
+The authorized AMLSim sample used for local experiments is stored under
+ignored `data/raw/amlsim/`, with checksum and provenance in
+`datasets/manifests/amlsim_20k_cycle200.json`. It is independently published
+synthetic simulation data. The exact audit is in
+`reports/amlsim_data_audit.json`; it is not committed as raw data.
+

@@ -1,0 +1,26 @@
+.venv/bin/python scripts/environment_audit.py
+{
+  "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+  "architecture": "arm64",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "disk_free_bytes": 51609600000,
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.6.1",
+    "networkx": "3.2.1",
+    "torch": "2.2.2",
+    "torch-geometric": "2.5.3",
+    "xgboost": "2.1.4",
+    "lightgbm": "4.5.0",
+    "catboost": "1.2.8",
+    "optuna": "4.2.1"
+  },
+  "torch": {
+    "version": "2.2.2",
+    "mps_built": true,
+    "mps_available": false
+  },
+  "macos_version": "27.3"
+}

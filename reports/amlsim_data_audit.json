@@ -1,0 +1,30 @@
+{
+  "dataset_id": "ibm_amlsim_20k_cycle200",
+  "source_archive_sha256": "da85ffd26f2c0a082f69b038a9bb5ebd2b6e9c0df15707381aeddcfcb572ae20",
+  "nodes": 20000,
+  "edges": 117805,
+  "node_features": [
+    "nodeid",
+    "isFraud",
+    "init_balance",
+    "fraudStep"
+  ],
+  "edge_features": [
+    "sourceNodeId",
+    "targetNodeId",
+    "value",
+    "time"
+  ],
+  "fraud_nodes": 945,
+  "nonfraud_nodes": 19055,
+  "unknown_labels": 0,
+  "timestamp_min": 1,
+  "timestamp_max": 149,
+  "missing_values": 0,
+  "duplicate_node_ids": 0,
+  "duplicate_edges": 1420,
+  "weak_components": 21,
+  "density": 0.00029065453272663635,
+  "category": "synthetic_simulation",
+  "license_note": "AMLSim repository Apache-2.0; sample is generated virtual-world data"
+}

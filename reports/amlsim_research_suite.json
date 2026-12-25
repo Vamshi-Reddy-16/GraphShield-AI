@@ -1,0 +1,77 @@
+{
+  "dataset": "ibm_amlsim_20k_cycle200",
+  "split": {
+    "cutoff_train": 84.0,
+    "train": 12000,
+    "validation": 4000,
+    "test": 4000,
+    "prevalence": 0.04725
+  },
+  "model": {
+    "training_seconds": 0.5051100000000002,
+    "inference_ms_per_row": 0.0
+  },
+  "calibration": {
+    "sigmoid": {
+      "brier": 0.03958556880511647,
+      "ece": 0.0030966955937290893
+    },
+    "isotonic": {
+      "brier": 0.03974727638756885,
+      "ece": 0.0039798891096869985
+    },
+    "ensemble": {
+      "weight_sigmoid_selected_on_validation": 0.0,
+      "brier": 0.03974727638756885,
+      "ece": 0.0039798891096869985,
+      "pr_auc": 0.23604005581482373,
+      "roc_auc": 0.6876828284595274,
+      "review_capacity": 0.05,
+      "precision_at_capacity": 0.1891891891891892,
+      "recall_at_capacity": 0.3333333333333333
+    }
+  },
+  "anomaly": {
+    "isolation_forest": {
+      "review_rate": 0.047,
+      "known_fraud_recall": 0.10582010582010581,
+      "note": "statistical anomaly is not proof of fraud"
+    },
+    "lof": {
+      "review_rate": 0.05075,
+      "known_fraud_recall": 0.15873015873015872,
+      "note": "statistical anomaly is not proof of fraud"
+    },
+    "one_class_svm": {
+      "review_rate": 0.0545,
+      "known_fraud_recall": 0.06349206349206349,
+      "note": "statistical anomaly is not proof of fraud"
+    }
+  },
+  "explainability": {
+    "method": "validation permutation importance",
+    "model": "hist_gradient_boosting",
+    "features": [
+      {
+        "feature": "log_out_count",
+        "mean_importance": 0.2304755887100464,
+        "std": 0.004017716471233518
+      },
+      {
+        "feature": "log_amount_out",
+        "mean_importance": 0.16544887005653452,
+        "std": 0.008250236468102188
+      },
+      {
+        "feature": "init_balance",
+        "mean_importance": 0.13430478836316925,
+        "std": 0.005821316835267205
+      },
+      {
+        "feature": "log_in_count",
+        "mean_importance": 0.10453560521319179,
+        "std": 0.00899240828274815
+      }
+    ]
+  }
+}

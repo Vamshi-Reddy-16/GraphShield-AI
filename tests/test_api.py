@@ -12,3 +12,14 @@ def test_health_and_bounded_graph():
     result = client.get("/v1/graph/acct-001?depth=1&limit=10")
     assert result.status_code == 200
     assert len(result.json()["nodes"]) <= 10
+
+
+def test_review_lifecycle_and_experiment_routes():
+    write_fixture(DATA_DIR / "synthetic_ci_fixture.csv")
+    client = TestClient(app)
+    created = client.post("/v1/reviews", json={"transaction_id": "tx-0001", "dataset_id": "synthetic_ci_fixture", "note": "needs context"})
+    assert created.status_code == 201
+    review_id = created.json()["review_id"]
+    assert client.patch(f"/v1/reviews/{review_id}", json={"state": "reviewed", "note": "review complete"}).status_code == 200
+    assert client.get("/v1/reviews").json()["items"][0]["state"] == "reviewed"
+    assert client.get("/v1/experiments/gnn").status_code == 200
