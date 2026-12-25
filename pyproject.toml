@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphshield-ai"
+version = "0.1.0"
+description = "Explainable financial fraud detection and graph intelligence platform"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "Vamshi-Reddy-16"}]
+dependencies = [
+  "fastapi>=0.110,<1",
+  "uvicorn[standard]>=0.27,<1",
+  "pydantic>=2.0,<3",
+  "numpy>=1.23,<3",
+  "pandas>=1.5,<3",
+  "scikit-learn>=1.2,<2",
+  "networkx>=3.0,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7,<9", "httpx>=0.24,<1", "ruff>=0.6,<1"]
+gnn = ["torch>=2.1", "torch-geometric>=2.5"]
+tracking = ["mlflow>=2.10,<3", "dvc>=3,<4", "optuna>=3,<5"]
+
+[project.scripts]
+graphshield = "backend.cli:main"
+
+[tool.setuptools]
+packages = ["backend", "backend.api", "backend.core", "ml", "graph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+

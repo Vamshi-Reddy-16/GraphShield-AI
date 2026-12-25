@@ -1,0 +1,111 @@
+import logging
+import uuid
+
+import pandas as pd
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from backend.core.config import DATA_DIR, REPORT_DIR
+from graph.temporal import bounded_neighbors, build_transaction_graph
+
+logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","message":"%(message)s"}')
+app = FastAPI(
+    title="GraphShield-AI", version="0.1.0", description="Research-only fraud intelligence API"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+
+
+class AnalysisRequest(BaseModel):
+    amount: float = Field(gt=0, le=100000000)
+    sender: str = Field(min_length=1, max_length=128)
+    receiver: str = Field(min_length=1, max_length=128)
+
+
+def load_frame():
+    path = DATA_DIR / "synthetic_ci_fixture.csv"
+    if not path.exists():
+        return None
+    return pd.read_csv(path, parse_dates=["timestamp"])
+
+
+@app.middleware("http")
+async def correlation(request: Request, call_next):
+    request.state.correlation_id = request.headers.get("x-correlation-id", str(uuid.uuid4()))
+    response = await call_next(request)
+    response.headers["x-correlation-id"] = request.state.correlation_id
+    return response
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "graphshield-api", "research_only": True}
+
+
+@app.get("/ready")
+def ready():
+    return {
+        "status": "ready" if load_frame() is not None else "degraded",
+        "dataset": "synthetic_ci_fixture",
+    }
+
+
+@app.get("/v1/datasets")
+def datasets():
+    frame = load_frame()
+    return [
+        {
+            "id": "synthetic_ci_fixture",
+            "status": "available" if frame is not None else "missing",
+            "rows": len(frame) if frame is not None else 0,
+            "labels": "0=non-fraud, 1=fraud, -1=unknown",
+        }
+    ]
+
+
+@app.get("/v1/transactions/{transaction_id}")
+def transaction(transaction_id: str):
+    frame = load_frame()
+    if frame is None:
+        raise HTTPException(503, "dataset unavailable")
+    rows = frame[frame.transaction_id == transaction_id]
+    if rows.empty:
+        raise HTTPException(404, "transaction not found")
+    row = rows.iloc[0].to_dict()
+    row["timestamp"] = str(row["timestamp"])
+    return {
+        "transaction": row,
+        "risk": {"status": "insufficient_evidence", "model_available": False},
+    }
+
+
+@app.post("/v1/transactions/analyze")
+def analyze(request: AnalysisRequest):
+    return {
+        "risk_status": "manual_review_required",
+        "model_available": False,
+        "amount": request.amount,
+        "evidence": ["No trained production model is loaded; this is a simulation endpoint."],
+    }
+
+
+@app.get("/v1/graph/{node_id}")
+def graph(node_id: str, depth: int = Query(1, ge=0, le=2), limit: int = Query(50, ge=1, le=100)):
+    frame = load_frame()
+    if frame is None:
+        raise HTTPException(503, "dataset unavailable")
+    return bounded_neighbors(build_transaction_graph(frame), node_id, depth=depth, limit=limit)
+
+
+@app.get("/v1/reports/classical")
+def classical_report():
+    path = REPORT_DIR / "classical_benchmark.json"
+    if not path.exists():
+        raise HTTPException(404, "benchmark has not been run")
+    return __import__("json").loads(path.read_text())

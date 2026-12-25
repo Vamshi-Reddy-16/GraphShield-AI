@@ -1,0 +1,9 @@
+{
+  "dataset_id": "synthetic_ci_fixture",
+  "generated_locally": true,
+  "seed": 42,
+  "rows": 600,
+  "label_semantics": {"0": "non-fraud fixture label", "1": "fraud fixture label", "-1": "unknown"},
+  "license": "MIT project code; generated fixture, no third-party records",
+  "temporal_split": {"train_fraction": 0.6, "validation_fraction": 0.2, "test_fraction": 0.2}
+}
