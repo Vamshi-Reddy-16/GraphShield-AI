@@ -19,8 +19,9 @@ jobs:
       - name: Verify runtime endpoints
         run: |
           curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:8000/health
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:8000/ready
           curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:8000/v1/datasets
-          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:4173/
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:4173/ | grep -q GraphShield-AI
       - if: always()
         run: docker compose logs --no-color
       - if: always()
