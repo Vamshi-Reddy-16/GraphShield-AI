@@ -40,7 +40,9 @@ class AnalysisRequest(BaseModel):
 class ReviewCreate(BaseModel):
     transaction_id: str = Field(min_length=1, max_length=128)
     dataset_id: str = Field(min_length=1, max_length=128)
-    state: str = Field(default="pending", pattern="^(pending|needs_evidence|reviewed|dismissed|escalated)$")
+    state: str = Field(
+        default="pending", pattern="^(pending|needs_evidence|reviewed|dismissed|escalated)$"
+    )
     note: str = Field(default="", max_length=4000)
 
 
@@ -91,10 +93,23 @@ def datasets():
     ]
     audit = REPORT_DIR / "amlsim_data_audit.json"
     if audit.exists():
-        result.append({"id": "ibm_amlsim_20k_cycle200", "status": "available", **__import__("json").loads(audit.read_text())})
+        result.append(
+            {
+                "id": "ibm_amlsim_20k_cycle200",
+                "status": "available",
+                **__import__("json").loads(audit.read_text()),
+            }
+        )
     elliptic_audit = REPORT_DIR / "elliptic_data_audit.json"
     if elliptic_audit.exists():
-        result.append({"id": "elliptic_bitcoin_pyG_mirror", "status": "local_research_only", "category": "restricted_research_dataset", **__import__("json").loads(elliptic_audit.read_text())})
+        result.append(
+            {
+                "id": "elliptic_bitcoin_pyG_mirror",
+                "status": "local_research_only",
+                "category": "restricted_research_dataset",
+                **__import__("json").loads(elliptic_audit.read_text()),
+            }
+        )
     return result
 
 
@@ -143,21 +158,24 @@ def classical_report():
 @app.get("/v1/experiments/gnn")
 def gnn_report():
     path = REPORT_DIR / "gnn_amlsim_suite.json"
-    if not path.exists(): raise HTTPException(404, "GNN suite has not been run")
+    if not path.exists():
+        raise HTTPException(404, "GNN suite has not been run")
     return __import__("json").loads(path.read_text())
 
 
 @app.get("/v1/experiments/gnn-advanced")
 def gnn_advanced_report():
     path = REPORT_DIR / "gnn_advanced_suite.json"
-    if not path.exists(): raise HTTPException(404, "advanced GNN suite has not been run")
+    if not path.exists():
+        raise HTTPException(404, "advanced GNN suite has not been run")
     return __import__("json").loads(path.read_text())
 
 
 @app.get("/v1/experiments/embeddings")
 def embeddings_report():
     path = REPORT_DIR / "embedding_suite.json"
-    if not path.exists(): raise HTTPException(404, "embedding suite has not been run")
+    if not path.exists():
+        raise HTTPException(404, "embedding suite has not been run")
     return __import__("json").loads(path.read_text())
 
 
@@ -180,21 +198,24 @@ def scalability_report():
 @app.get("/v1/experiments/protocol-audit")
 def protocol_audit():
     path = REPORT_DIR / "temporal_protocol_audit.json"
-    if not path.exists(): raise HTTPException(404, "protocol audit has not been run")
+    if not path.exists():
+        raise HTTPException(404, "protocol audit has not been run")
     return __import__("json").loads(path.read_text())
 
 
 @app.get("/v1/experiments/research-suite")
 def research_suite():
     path = REPORT_DIR / "amlsim_research_suite.json"
-    if not path.exists(): raise HTTPException(404, "research suite has not been run")
+    if not path.exists():
+        raise HTTPException(404, "research suite has not been run")
     return __import__("json").loads(path.read_text())
 
 
 @app.get("/v1/experiments/amlsim-classical")
 def amlsim_classical():
     path = REPORT_DIR / "amlsim_classical_benchmark.json"
-    if not path.exists(): raise HTTPException(404, "AMLSim classical benchmark has not been run")
+    if not path.exists():
+        raise HTTPException(404, "AMLSim classical benchmark has not been run")
     return __import__("json").loads(path.read_text())
 
 
@@ -206,19 +227,38 @@ def data_audit(dataset_id: str):
         path = DATA_DIR.parent / "datasets" / "manifests" / "synthetic_ci_fixture.json"
     else:
         raise HTTPException(404, "dataset audit not found")
-    if not path.exists(): raise HTTPException(404, "dataset audit not found")
+    if not path.exists():
+        raise HTTPException(404, "dataset audit not found")
     return __import__("json").loads(path.read_text())
 
 
 @app.get("/v1/models")
 def models():
-    return {"items": [
-        {"id": "synthetic-classical-benchmark", "state": "measured", "artifact": "reports/classical_benchmark.json"},
-        {"id": "amlsim-classical-benchmark", "state": "measured", "artifact": "reports/amlsim_classical_benchmark.json"},
-        {"id": "amlsim-gnn-suite", "state": "measured", "artifact": "reports/gnn_amlsim_suite.json"},
-        {"id": "amlsim-temporal-sage-gru", "state": "measured_retrospective", "artifact": "reports/temporal_gnn_amlsim.json"},
-        {"id": "production-detector", "state": "unavailable", "artifact": None},
-    ]}
+    return {
+        "items": [
+            {
+                "id": "synthetic-classical-benchmark",
+                "state": "measured",
+                "artifact": "reports/classical_benchmark.json",
+            },
+            {
+                "id": "amlsim-classical-benchmark",
+                "state": "measured",
+                "artifact": "reports/amlsim_classical_benchmark.json",
+            },
+            {
+                "id": "amlsim-gnn-suite",
+                "state": "measured",
+                "artifact": "reports/gnn_amlsim_suite.json",
+            },
+            {
+                "id": "amlsim-temporal-sage-gru",
+                "state": "measured_retrospective",
+                "artifact": "reports/temporal_gnn_amlsim.json",
+            },
+            {"id": "production-detector", "state": "unavailable", "artifact": None},
+        ]
+    }
 
 
 @app.get("/v1/reviews")
@@ -229,17 +269,27 @@ def reviews(limit: int = Query(50, ge=1, le=100)):
 @app.post("/v1/reviews", status_code=201)
 def create_review_route(payload: ReviewCreate, request: Request):
     require_api_key(request)
-    review_id = str(uuid.uuid4()); create_review(review_id, payload.transaction_id, payload.dataset_id, payload.state, payload.note)
+    review_id = str(uuid.uuid4())
+    create_review(
+        review_id, payload.transaction_id, payload.dataset_id, payload.state, payload.note
+    )
     return {"review_id": review_id, "state": payload.state}
 
 
 @app.patch("/v1/reviews/{review_id}")
 def update_review_route(review_id: str, payload: ReviewUpdate, request: Request):
     require_api_key(request)
-    if update_review(review_id, payload.state, payload.note) == 0: raise HTTPException(404, "review not found")
+    if update_review(review_id, payload.state, payload.note) == 0:
+        raise HTTPException(404, "review not found")
     return {"review_id": review_id, "state": payload.state}
 
 
 @app.get("/v1/replay")
 def replay(start: int = Query(0, ge=0, le=100000), limit: int = Query(50, ge=1, le=100)):
-    return {"transport": "offline_historical_replay", "simulated": True, "start": start, "limit": limit, "events": replay_events(start, limit)}
+    return {
+        "transport": "offline_historical_replay",
+        "simulated": True,
+        "start": start,
+        "limit": limit,
+        "events": replay_events(start, limit),
+    }
