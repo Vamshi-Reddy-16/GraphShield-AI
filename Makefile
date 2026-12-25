@@ -82,5 +82,5 @@ mlops-smoke:
 	$(PYTHON) scripts/mlops_smoke.py
 
 dvc-repro:
-	DVC_SITE_CACHE_DIR=.dvc/site-cache dvc repro && DVC_SITE_CACHE_DIR=.dvc/site-cache dvc status && DVC_SITE_CACHE_DIR=.dvc/site-cache dvc dag
+	DVC_SITE_CACHE_DIR=.dvc/site-cache $(PYTHON) -m dvc repro && DVC_SITE_CACHE_DIR=.dvc/site-cache $(PYTHON) -m dvc status && DVC_SITE_CACHE_DIR=.dvc/site-cache $(PYTHON) -m dvc dag
 
