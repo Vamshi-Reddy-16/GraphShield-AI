@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -44,6 +44,9 @@ train-gnn-advanced:
 
 train-embeddings:
 	$(PYTHON) -m ml.embeddings
+
+train-elliptic:
+	$(PYTHON) -m ml.elliptic_benchmark
 
 evaluate-gnn:
 	$(PYTHON) -m ml.gnn_train --dataset amlsim --evaluate-only

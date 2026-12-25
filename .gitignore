@@ -13,6 +13,7 @@ datasets/raw/
 models/
 catboost_info/
 data/*.sqlite3
+reports/elliptic_classical_benchmark.json
 reports/*.png
 reports/*.html
 mlruns/
