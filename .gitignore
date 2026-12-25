@@ -16,6 +16,8 @@ data/*.sqlite3
 reports/elliptic_classical_benchmark.json
 reports/scalability_benchmark.json
 reports/temporal_gnn_amlsim.json
+reports/optuna_amlsim.json
+data/optuna_amlsim.db
 reports/*.png
 reports/*.html
 mlruns/

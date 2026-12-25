@@ -19,6 +19,10 @@ make dev
 Open `http://127.0.0.1:8000/docs`. The offline fixture is explicitly labelled
 `synthetic_ci_fixture`; generated reports are written under `reports/`.
 
+The React workstation runs from `frontend/` with `npm ci && npm run dev`.
+The API, SDK, replay, review workflow, model availability contract, and local
+job lifecycle all operate against loopback-only research data.
+
 ## Graph research benchmark
 
 ```bash
@@ -43,6 +47,16 @@ labels. The transductive temporal-snapshot GNN experiment cuts graph edges at
 transaction time 84 and uses disjoint stratified node masks. The report in
 `reports/gnn_amlsim_suite.json` records measured architecture results and
 training durations.
+
+Measured AMLSim results include PNA test PR-AUC `0.374` and TransformerConv
+test PR-AUC `0.354` under that protocol. A separate snapshot GraphSAGE plus GRU
+experiment achieved validation PR-AUC `0.268` and test PR-AUC `0.242`; it is
+retrospective temporal representation learning, not future-fraud prediction.
+
+The local Elliptic audit contains 203,769 nodes, 234,355 edges, 4,545 illicit,
+42,019 licit, and 157,205 unknown labels. Its known-label Extra Trees
+chronological benchmark reached PR-AUC `0.789` on the combined representation.
+Elliptic raw and derived research artifacts remain local-only.
 
 ## Architecture
 
@@ -77,9 +91,24 @@ curl 'http://127.0.0.1:8000/v1/transactions/tx-0001'
 
 The typed Python SDK example is in `sdk/example.py`.
 
+Useful routes include `/v1/datasets`, `/v1/model-registry`, bounded graph
+exploration under `/v1/graph/{node_id}`, experiment reports, `/v1/reviews`, and
+the bounded local job lifecycle under `/v1/jobs`. Unavailable model identifiers
+return an explicit error; the API does not silently substitute a detector.
+
+## Evidence and governance
+
+The experiment registry is in [research/experiment_registry.json](research/experiment_registry.json).
+See [docs/research-limitations.md](docs/research-limitations.md),
+[docs/dataset-governance.md](docs/dataset-governance.md), and
+[docs/release-verification.md](docs/release-verification.md) for evidence
+boundaries, restricted-data policy, and verification commands.
+
 ## Limitations
 
-The initial release is an offline research foundation. GNN, MLflow, DVC,
-Kafka, Redis, and browser workflows are optional work packages and are only
-reported as verified when their dependencies and services actually run.
+This is a research platform, not a banking system. It does not connect to
+financial accounts or execute transactions. Fraud scores are indicators for
+simulated review, not proof of criminal behavior. Browser E2E, Docker runtime,
+Redis/Kafka, and production-grade authentication are only reported as verified
+when those runtimes actually execute.
 

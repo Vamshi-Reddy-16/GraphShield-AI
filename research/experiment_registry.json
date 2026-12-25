@@ -1,0 +1,63 @@
+{
+  "registry_version": "1.0",
+  "metric_convention": "PR-AUC values are average_precision_score, not trapezoidal PR integration.",
+  "experiments": [
+    {
+      "id": "amlsim_classical_temporal_snapshot",
+      "dataset": "ibm_amlsim_20k_cycle200",
+      "dataset_category": "independently_published_synthetic_simulation",
+      "license_status": "simulation; downstream terms must be checked before redistribution",
+      "task": "retrospective node classification",
+      "split": "disjoint stratified node masks; graph edge cutoff at transaction time 84",
+      "seed": 42,
+      "feature_policy": "features and scaling are computed from permitted training context; no operational outcome timing claim",
+      "device": "cpu",
+      "report": "reports/amlsim_classical_benchmark.json",
+      "status": "measured"
+    },
+    {
+      "id": "amlsim_gnn_advanced",
+      "dataset": "ibm_amlsim_20k_cycle200",
+      "dataset_category": "independently_published_synthetic_simulation",
+      "license_status": "simulation; downstream terms must be checked before redistribution",
+      "task": "retrospective transductive graph node classification",
+      "split": "train/validation/test node masks 12000/4000/4000; graph cutoff 84",
+      "seed": 42,
+      "feature_policy": "training-only scaler; protected test used after validation checkpoint selection",
+      "device": "cpu",
+      "report": "reports/gnn_advanced_suite.json",
+      "status": "measured"
+    },
+    {
+      "id": "amlsim_snapshot_sage_gru",
+      "dataset": "ibm_amlsim_20k_cycle200",
+      "dataset_category": "independently_published_synthetic_simulation",
+      "license_status": "simulation; downstream terms must be checked before redistribution",
+      "task": "retrospective temporal representation learning",
+      "split": "three historical snapshots at time cutoffs 64, 84, and 105",
+      "seed": 42,
+      "feature_policy": "no defensible fraud-outcome timestamps; not future-fraud prediction",
+      "device": "cpu",
+      "report": "reports/temporal_gnn_amlsim.json",
+      "status": "measured"
+    },
+    {
+      "id": "elliptic_known_label_local",
+      "dataset": "elliptic_bitcoin_pyG_mirror",
+      "dataset_category": "research_restricted",
+      "license_status": "local research only; raw and derived artifacts are not redistributed",
+      "task": "known-label retrospective chronological classification",
+      "split": "time steps 1-25 train, 26-34 validation, 35-49 test; unknown labels excluded",
+      "seed": 42,
+      "feature_policy": "feature semantics and historical availability are not proven operational",
+      "device": "cpu",
+      "report": "reports/elliptic_classical_benchmark.json",
+      "status": "local_only_not_for_redistribution"
+    }
+  ],
+  "unsupported_claims": [
+    "future operational fraud prediction",
+    "fraud confirmation or criminal attribution",
+    "cross-dataset leaderboard comparisons"
+  ]
+}

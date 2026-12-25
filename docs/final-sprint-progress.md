@@ -7,12 +7,18 @@ Started from remote HEAD `c88d5bc3a881dd489402e9a829c1ec40fbf70b82`.
 - Audited branch, remote, workflows, and the uncommitted MLflow report change.
 - Confirmed the MLflow report change is newline-only and was not committed.
 - Identified the reported Ruff UP035 issue in `graph/scalable.py`.
+- Repaired standard CI lint and made extended research explicitly manual.
+- Added explicit unavailable-model contracts and bounded idempotent local jobs.
+- Added experiment registry, evidence freeze, dataset governance, quickstart,
+  release verification, demo, and interview documentation.
+- Ran a persistent 10-trial LightGBM Optuna study using validation PR-AUC only;
+  best validation PR-AUC was `0.2872036685`.
 
 ## Verification in progress
 
-- Standard CI lint repair and clean-checkout test behavior.
-- Extended research workflow diagnosis.
-- Release documentation and final local verification.
+- Exact post-repair GitHub Actions workflow.
+- Browser and Docker release gates.
+- Final release-candidate documentation and local verification.
 
 ## Blocked or restricted
 

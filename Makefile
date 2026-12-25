@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -34,6 +34,9 @@ test:
 dev:
 	$(PYTHON) -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8000
 
+stop:
+	@echo "No background service is managed by Make; stop the foreground uvicorn process with Ctrl-C."
+
 demo: data train evaluate
 
 train-gnn:
@@ -53,6 +56,9 @@ benchmark-scalability:
 
 train-temporal-gnn:
 	$(PYTHON) -m ml.temporal_gnn
+
+train-optuna:
+	$(PYTHON) -m ml.optuna_benchmark
 
 evaluate-gnn:
 	$(PYTHON) -m ml.gnn_train --dataset amlsim --evaluate-only
