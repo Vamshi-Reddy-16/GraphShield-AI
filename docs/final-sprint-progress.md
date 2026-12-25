@@ -31,4 +31,18 @@ Started from remote HEAD `c88d5bc3a881dd489402e9a829c1ec40fbf70b82`.
 
 ## Commits
 
-This file will be updated as verified packages are completed.
+- `cf1a983` — CI repair, model contracts, and bounded local jobs.
+- `bd3c88f` — evidence registry, governance, documentation, and Optuna.
+- `b292e77` — hosted browser/Docker release-gate workflows.
+- `5d74434` — pinned Ruff, isolated Vitest discovery, non-root frontend image.
+- `6abddb2` — readiness probes and persistent browser services.
+- `79cf4c0` — hosted UI CORS and Docker shell verification fixes.
+- `afab049` — precise Playwright graph-result assertion.
+- `e6f954b` — non-empty frontend response verification.
+
+## Current release decision
+
+Standard CI is green on the latest observed equivalent commit. Browser and
+Docker workflows have run hosted attempts but are not yet both green on the
+latest exact commit. Stable `v1.0.0` is therefore not tagged. The project is an
+honest release candidate until those mandatory runtime gates complete.
