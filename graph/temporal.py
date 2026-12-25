@@ -23,6 +23,14 @@ def chronological_split(frame: pd.DataFrame, train_fraction=0.6, valid_fraction=
     return ordered.iloc[:a].copy(), ordered.iloc[a:b].copy(), ordered.iloc[b:].copy()
 
 
+def validate_split_boundaries(train: pd.DataFrame, valid: pd.DataFrame, test: pd.DataFrame) -> None:
+    ids = [set(x.transaction_id) for x in (train, valid, test)]
+    if ids[0] & ids[1] or ids[0] & ids[2] or ids[1] & ids[2]:
+        raise ValueError("split transaction overlap detected")
+    if not (train.timestamp.max() < valid.timestamp.min() and valid.timestamp.max() < test.timestamp.min()):
+        raise ValueError("temporal split boundary violation")
+
+
 def build_transaction_graph(frame: pd.DataFrame, cutoff=None) -> nx.DiGraph:
     """Build only from events at or before cutoff, preventing future-edge leakage."""
     validate_schema(frame)
@@ -39,6 +47,12 @@ def build_transaction_graph(frame: pd.DataFrame, cutoff=None) -> nx.DiGraph:
             timestamp=row.timestamp.isoformat(),
         )
     return graph
+
+
+def assert_no_future_edges(graph: nx.Graph, cutoff) -> None:
+    cutoff = pd.Timestamp(cutoff)
+    if any(pd.Timestamp(d["timestamp"]) > cutoff for _, _, d in graph.edges(data=True)):
+        raise ValueError("future graph edge detected")
 
 
 def graph_features(frame: pd.DataFrame, cutoff=None) -> pd.DataFrame:

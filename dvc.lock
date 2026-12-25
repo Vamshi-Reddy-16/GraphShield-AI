@@ -20,8 +20,8 @@ stages:
       size: 38701
     - path: graph/temporal.py
       hash: md5
-      md5: 5358e0403fcaacd1b0ccf363aa44a1d8
-      size: 3355
+      md5: 8c4a124b31662c50fcf2981f3efba3ba
+      size: 4059
   benchmark:
     cmd: .venv/bin/python -m backend.cli train
     deps:
@@ -31,8 +31,8 @@ stages:
       size: 38701
     - path: graph/temporal.py
       hash: md5
-      md5: 5358e0403fcaacd1b0ccf363aa44a1d8
-      size: 3355
+      md5: 8c4a124b31662c50fcf2981f3efba3ba
+      size: 4059
     - path: ml/benchmark.py
       hash: md5
       md5: 9271298f9d1a570fed4c270397005bef
@@ -40,5 +40,5 @@ stages:
     outs:
     - path: reports/classical_benchmark.json
       hash: md5
-      md5: ce26aa41fa95f50cd8cc25e21b0ee45e
-      size: 1657
+      md5: 745c6788368014575e9bda46cd99c3a8
+      size: 1651
