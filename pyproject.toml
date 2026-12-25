@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7,<9", "httpx>=0.24,<1", "ruff>=0.6,<1"]
+dev = ["pytest>=7,<9", "httpx>=0.24,<1", "ruff==0.12.0"]
 gnn = ["torch==2.2.2", "torch-geometric==2.5.3"]
 advanced = ["xgboost==2.1.4", "lightgbm==4.5.0", "catboost==1.2.8"]
 tracking = ["mlflow==2.20.3", "dvc==3.59.1", "pathspec==0.12.1", "optuna==4.2.1"]
