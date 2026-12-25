@@ -2,12 +2,13 @@
 
 import hashlib
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from ml.gnn_train import ROOT
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _raw():
