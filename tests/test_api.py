@@ -23,3 +23,5 @@ def test_review_lifecycle_and_experiment_routes():
     assert client.patch(f"/v1/reviews/{review_id}", json={"state": "reviewed", "note": "review complete"}).status_code == 200
     assert client.get("/v1/reviews").json()["items"][0]["state"] == "reviewed"
     assert client.get("/v1/experiments/gnn").status_code == 200
+    assert client.get("/v1/experiments/amlsim-classical").status_code == 200
+    assert client.get("/v1/models").json()["items"][-1]["state"] == "unavailable"

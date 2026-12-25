@@ -143,6 +143,35 @@ def research_suite():
     return __import__("json").loads(path.read_text())
 
 
+@app.get("/v1/experiments/amlsim-classical")
+def amlsim_classical():
+    path = REPORT_DIR / "amlsim_classical_benchmark.json"
+    if not path.exists(): raise HTTPException(404, "AMLSim classical benchmark has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/data/audit/{dataset_id}")
+def data_audit(dataset_id: str):
+    if dataset_id == "ibm_amlsim_20k_cycle200":
+        path = REPORT_DIR / "amlsim_data_audit.json"
+    elif dataset_id == "synthetic_ci_fixture":
+        path = DATA_DIR.parent / "datasets" / "manifests" / "synthetic_ci_fixture.json"
+    else:
+        raise HTTPException(404, "dataset audit not found")
+    if not path.exists(): raise HTTPException(404, "dataset audit not found")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/models")
+def models():
+    return {"items": [
+        {"id": "synthetic-classical-benchmark", "state": "measured", "artifact": "reports/classical_benchmark.json"},
+        {"id": "amlsim-classical-benchmark", "state": "measured", "artifact": "reports/amlsim_classical_benchmark.json"},
+        {"id": "amlsim-gnn-suite", "state": "measured", "artifact": "reports/gnn_amlsim_suite.json"},
+        {"id": "production-detector", "state": "unavailable", "artifact": None},
+    ]}
+
+
 @app.get("/v1/reviews")
 def reviews(limit: int = Query(50, ge=1, le=100)):
     return {"items": list_reviews(limit), "limit": limit}

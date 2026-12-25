@@ -17,3 +17,13 @@ class GraphShieldClient:
             self.base_url + "/v1/transactions/" + transaction_id
         ) as response:
             return json.loads(response.read().decode())
+
+    def gnn_experiment(self) -> dict:
+        with urllib.request.urlopen(self.base_url + "/v1/experiments/gnn") as response:
+            return json.loads(response.read().decode())
+
+    def create_review(self, transaction_id: str, dataset_id: str, note: str = "") -> dict:
+        payload = json.dumps({"transaction_id": transaction_id, "dataset_id": dataset_id, "state": "pending", "note": note}).encode()
+        request = urllib.request.Request(self.base_url + "/v1/reviews", data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(request) as response:
+            return json.loads(response.read().decode())
