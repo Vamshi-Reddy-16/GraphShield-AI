@@ -2,10 +2,9 @@ from fastapi.testclient import TestClient
 
 from backend.app import app
 from backend.core.config import DATA_DIR
-from backend.core.serving import gnn_artifact_health
+from backend.core.serving import artifact_health
 from ml.fixture import write_fixture
 from scripts.build_serving_artifacts import build_artifact
-from scripts.build_serving_suite import build_suite
 
 
 def test_health_and_bounded_graph():
@@ -150,15 +149,15 @@ def test_argon2_session_and_csrf_roles(monkeypatch):
 
 
 def test_governance_register_promote_and_audit(monkeypatch):
-    build_suite()
-    model_id = "synthetic-graphsage-v1"
-    health = gnn_artifact_health(model_id)
+    build_artifact()
+    model_id = "synthetic-logistic-v1"
+    health = artifact_health()
     assert health["available"] is True
     client = TestClient(app)
     payload = {
         "model_id": model_id,
         "version": "v1",
-        "architecture": "GraphSAGE",
+        "architecture": "LogisticRegression",
         "dataset_id": "synthetic_ci_fixture",
         "artifact_sha256": health["checksum"],
         "feature_schema": ["amount", "hour", "sender_degree", "receiver_degree"],
@@ -166,8 +165,8 @@ def test_governance_register_promote_and_audit(monkeypatch):
     }
     registered = client.post("/v1/governance/models", json=payload)
     assert registered.status_code == 201
-    assert client.post("/v1/governance/models/synthetic-graphsage-v1/transition", json={"state": "VALIDATED"}).status_code == 200
-    assert client.post("/v1/governance/models/synthetic-graphsage-v1/transition", json={"state": "CHAMPION"}).status_code == 200
+    assert client.post(f"/v1/governance/models/{model_id}/transition", json={"state": "VALIDATED"}).status_code == 200
+    assert client.post(f"/v1/governance/models/{model_id}/transition", json={"state": "CHAMPION"}).status_code == 200
     models = client.get("/v1/governance/models").json()["items"]
     record = next(item for item in models if item["model_id"] == model_id)
     assert record["state"] == "CHAMPION"
