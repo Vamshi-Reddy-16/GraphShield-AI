@@ -63,7 +63,8 @@ def login(email: str, password: str) -> tuple[str, str, dict] | None:
             PASSWORDS.verify(row["password_hash"], password)
         except (VerifyMismatchError, ValueError):
             return None
-        token = secrets.token_urlsafe(32); csrf = secrets.token_urlsafe(24)
+        token = secrets.token_urlsafe(32)
+        csrf = secrets.token_urlsafe(24)
         expires = datetime.now(timezone.utc) + timedelta(hours=8)
         pg.auth_session_insert(_digest(token), row["user_id"], _digest(csrf), expires.isoformat())
         return token, csrf, {"user_id": row["user_id"], "email": row["email"], "role": row["role"]}
