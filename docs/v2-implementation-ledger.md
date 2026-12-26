@@ -28,7 +28,26 @@ tag. Measurements are local or hosted only when explicitly stated.
   connection, constraints, idempotent ingestion, and bounded neighbor queries.
 - Redis-backed at-least-once job queue and independent worker passed in hosted
   CI, including completion and idempotent duplicate submission.
-- 18 backend tests, Ruff, frontend unit tests, production build, and diff check.
+- Five serving-capable synthetic GNN artifacts: GCN, GraphSAGE, GATv2, PNA,
+  and TransformerConv.  Each is trained through the same deterministic
+  pipeline, loaded from a checksum-validated state dictionary, and invoked by
+  its own architecture-specific inference path.
+- Serving-suite benchmark executed locally on the 120-node synthetic graph.
+  Warm p50/p95 milliseconds: GCN 27.93/30.62, GraphSAGE 27.62/28.55,
+  GATv2 30.88/39.31, PNA 30.87/33.08, TransformerConv 36.86/47.66.
+- Generalized GNNExplainer service with architecture-aware loading, bounded
+  context, cache keys, feature/edge evidence and explicit limitations.
+- Auditable SQLite model lifecycle records with trusted artifact checks,
+  promotion events, champion archiving, rollback-ready states, and a frontend
+  model-operations view.
+- Bounded PSI drift endpoint with insufficient-data and controlled-shift
+  states; monitoring now reports per-model status counts and score samples.
+- Typed, idempotent local `TransactionObserved` event transport with bounded
+  retention, duplicate detection, synthetic GNN scoring and event metrics.
+- Optional PostgreSQL SQLAlchemy health capability is exposed with an honest
+  `health_probe_only` scope; SQLite remains the supported application store.
+- 24 backend tests, 2 optional skips, Ruff, frontend unit tests, production
+  build, and diff check passed locally after the integration changes.
 
 ## Commits
 
@@ -39,14 +58,29 @@ tag. Measurements are local or hosted only when explicitly stated.
 - `6ff4114` — integrated verified GNNExplainer workflows.
 - `65f65e8` — added hosted Neo4j service integration contracts.
 - `4827598` — added optional Redis queue and independent worker execution.
+- `7453dce` — added five serving-capable synthetic GNN architectures and
+  latency benchmarking.
+
+## Current integration boundary
+
+The public serving artifacts are trained only on the deterministic synthetic
+fixture.  Historical AMLSim and Elliptic measurements remain research-only and
+are not inherited by these artifacts.  Neo4j and Redis have hosted service
+verification.  PostgreSQL is optional and currently limited to a safe health
+probe; full repository parity is not claimed.  Kafka-compatible broker
+execution and external Gemini calls are not enabled.  The default event
+transport is a deterministic local implementation with idempotency and bounded
+retention.
 
 ## Explicitly unavailable or not yet verified
 
 - Neo4j service-backed execution: optional adapter exists; no local Neo4j runtime.
-- Redis independent worker and Kafka-compatible broker: not enabled in this package.
+- Kafka-compatible broker: not enabled; deterministic local event transport is
+  implemented and verified instead.
 - PostgreSQL persistence parity: SQLite remains the supported local store.
 - External Gemini provider: intentionally not configured; local assistant works without keys.
-- SHAP/GNNExplainer execution: research artifact integration remains future work.
+- SHAP is not configured as a serving dependency. GNNExplainer is executed for
+  the supported synthetic GNN path and remains bounded research evidence.
 
 ## Hosted verification
 

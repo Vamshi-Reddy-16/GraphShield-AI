@@ -13,9 +13,12 @@ from backend.core import redis_jobs
 from backend.core.auth import csrf_valid, login, register, revoke, session
 from backend.core.config import DATA_DIR, REPORT_DIR
 from backend.core.copilot import answer as copilot_answer
+from backend.core.drift import psi
+from backend.core.events import TransactionObserved, events
 from backend.core.explanations import explain_gnn
 from backend.core.jobs import manager
 from backend.core.monitoring import monitor
+from backend.core.postgres import health as postgres_health
 from backend.core.replay import replay_events
 from backend.core.serving import (
     ArtifactError,
@@ -30,7 +33,11 @@ from backend.core.storage import (
     create_review,
     get_case,
     list_cases,
+    list_model_records,
     list_reviews,
+    model_events,
+    register_model,
+    transition_model,
     update_case,
     update_review,
 )
@@ -156,6 +163,30 @@ class ExplanationRequest(BaseModel):
     node_id: str = Field(min_length=1, max_length=128)
     observation_cutoff: Union[str, None] = Field(default=None, max_length=64)
     epochs: int = Field(default=10, ge=1, le=30)
+
+
+class ModelRegistrationRequest(BaseModel):
+    model_id: str = Field(min_length=1, max_length=128)
+    version: str = Field(min_length=1, max_length=64)
+    architecture: str = Field(min_length=1, max_length=64)
+    dataset_id: str = Field(min_length=1, max_length=128)
+    artifact_sha256: str = Field(min_length=64, max_length=64)
+    feature_schema: list[str] = Field(min_length=1, max_length=100)
+    validation_evidence: dict = Field(min_length=1)
+    mlflow_run_id: Union[str, None] = Field(default=None, max_length=128)
+
+
+class ModelTransitionRequest(BaseModel):
+    state: str = Field(pattern="^(EXPERIMENTAL|CANDIDATE|VALIDATED|CHAMPION|CHALLENGER|ARCHIVED|REJECTED)$")
+
+
+class DriftRequest(BaseModel):
+    reference: list[float] = Field(min_length=1, max_length=1000)
+    current: list[float] = Field(min_length=1, max_length=1000)
+
+
+class EventRequest(TransactionObserved):
+    pass
 
 
 def load_frame():
@@ -622,6 +653,75 @@ def gnn_explanation(payload: ExplanationRequest):
 @app.get("/v1/monitoring")
 def monitoring():
     return monitor.snapshot()
+
+
+@app.post("/v1/monitoring/drift")
+def monitoring_drift(payload: DriftRequest):
+    return psi(payload.reference, payload.current)
+
+
+@app.get("/v1/events")
+def event_metrics():
+    return events.snapshot()
+
+
+@app.post("/v1/events/transaction", status_code=202)
+def transaction_event(payload: EventRequest):
+    def process(event):
+        result = {"transaction_id": event.transaction_id, "dataset_id": event.dataset_id}
+        if event.node_id:
+            model_id = "synthetic-graphsage-v1"
+            try:
+                scored = infer_gnn(event.node_id, model_id=model_id)
+                monitor.record(model_id, scored["inference_ms"], score=scored.get("risk_score"))
+                result["inference"] = scored
+            except (ArtifactError, ValueError) as exc:
+                result["inference_unavailable"] = type(exc).__name__
+        return result
+
+    return events.publish(payload, process)
+
+
+@app.get("/v1/infrastructure/postgresql")
+def postgresql_status():
+    return postgres_health()
+
+
+@app.get("/v1/governance/models")
+def governance_models():
+    return {"items": list_model_records(), "states": ["EXPERIMENTAL", "CANDIDATE", "VALIDATED", "CHAMPION", "CHALLENGER", "ARCHIVED", "REJECTED"]}
+
+
+@app.post("/v1/governance/models", status_code=201)
+def governance_register(payload: ModelRegistrationRequest, request: Request):
+    actor = require_review_actor(request)
+    if actor.get("role") not in {"administrator", "researcher", "demo"}:
+        raise HTTPException(403, "model registration requires researcher or administrator role")
+    if payload.model_id in {f"synthetic-{architecture}-v1" for architecture in ARCHITECTURES}:
+        health = gnn_artifact_health(payload.model_id)
+    elif payload.model_id == "synthetic-logistic-v1":
+        health = artifact_health()
+    else:
+        raise HTTPException(400, "model is not a configured trusted serving artifact")
+    if not health.get("available") or health.get("checksum") != payload.artifact_sha256:
+        raise HTTPException(400, "artifact validation failed")
+    register_model(payload.model_id, payload.version, payload.architecture, payload.dataset_id, payload.artifact_sha256, payload.feature_schema, payload.validation_evidence, payload.mlflow_run_id, actor.get("email", actor.get("role", "local_demo")))
+    return {"model_id": payload.model_id, "state": "EXPERIMENTAL"}
+
+
+@app.post("/v1/governance/models/{model_id}/transition")
+def governance_transition(model_id: str, payload: ModelTransitionRequest, request: Request):
+    actor = require_review_actor(request)
+    if actor.get("role") not in {"administrator", "researcher", "demo"}:
+        raise HTTPException(403, "model promotion requires researcher or administrator role")
+    if transition_model(model_id, payload.state, actor.get("email", actor.get("role", "local_demo"))) == 0:
+        raise HTTPException(404, "model governance record not found")
+    return {"model_id": model_id, "state": payload.state}
+
+
+@app.get("/v1/governance/models/{model_id}/events")
+def governance_events(model_id: str):
+    return {"items": model_events(model_id)}
 
 
 @app.get("/v1/replay")

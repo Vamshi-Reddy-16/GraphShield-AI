@@ -2,8 +2,10 @@ from fastapi.testclient import TestClient
 
 from backend.app import app
 from backend.core.config import DATA_DIR
+from backend.core.serving import gnn_artifact_health
 from ml.fixture import write_fixture
 from scripts.build_serving_artifacts import build_artifact
+from scripts.build_serving_suite import build_suite
 
 
 def test_health_and_bounded_graph():
@@ -145,3 +147,49 @@ def test_argon2_session_and_csrf_roles(monkeypatch):
     assert client.post("/v1/reviews", json=payload, headers={"x-csrf-token": csrf}).status_code == 201
     assert client.post("/v1/auth/logout").status_code == 200
     assert client.get("/v1/auth/me").status_code == 401
+
+
+def test_governance_register_promote_and_audit(monkeypatch):
+    build_suite()
+    model_id = "synthetic-graphsage-v1"
+    health = gnn_artifact_health(model_id)
+    assert health["available"] is True
+    client = TestClient(app)
+    payload = {
+        "model_id": model_id,
+        "version": "v1",
+        "architecture": "GraphSAGE",
+        "dataset_id": "synthetic_ci_fixture",
+        "artifact_sha256": health["checksum"],
+        "feature_schema": ["amount", "hour", "sender_degree", "receiver_degree"],
+        "validation_evidence": {"pr_auc": 0.5},
+    }
+    registered = client.post("/v1/governance/models", json=payload)
+    assert registered.status_code == 201
+    assert client.post("/v1/governance/models/synthetic-graphsage-v1/transition", json={"state": "VALIDATED"}).status_code == 200
+    assert client.post("/v1/governance/models/synthetic-graphsage-v1/transition", json={"state": "CHAMPION"}).status_code == 200
+    models = client.get("/v1/governance/models").json()["items"]
+    record = next(item for item in models if item["model_id"] == model_id)
+    assert record["state"] == "CHAMPION"
+    assert client.get(f"/v1/governance/models/{model_id}/events").json()["items"]
+    payload["artifact_sha256"] = "0" * 64
+    assert client.post("/v1/governance/models", json=payload).status_code == 400
+
+
+def test_drift_endpoint_distinguishes_insufficient_and_shifted_data():
+    client = TestClient(app)
+    assert client.post("/v1/monitoring/drift", json={"reference": [1, 2], "current": [1, 2]}).json()["status"] == "insufficient_data"
+    stable = client.post("/v1/monitoring/drift", json={"reference": list(range(20)), "current": list(range(20))}).json()
+    shifted = client.post("/v1/monitoring/drift", json={"reference": list(range(20)), "current": [100 + item for item in range(20)]}).json()
+    assert stable["status"] == "stable_reference"
+    assert shifted["status"] == "shift_detected"
+
+
+def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
+    client = TestClient(app)
+    event = {"event_id": "evt-test-1", "transaction_id": "tx-0001", "node_id": "acct-001"}
+    first = client.post("/v1/events/transaction", json=event)
+    second = client.post("/v1/events/transaction", json=event)
+    assert first.status_code == 202 and first.json()["status"] in {"completed", "accepted"}
+    assert second.json()["status"] == "duplicate"
+    assert client.get("/v1/events").json()["counts"]["duplicates"] >= 1

@@ -1,11 +1,14 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph setup-postgres graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
 setup-graph:
 	$(PYTHON) -m pip install -e '.[dev,gnn,advanced]'
+
+setup-postgres:
+	$(PYTHON) -m pip install -e '.[dev,postgres]'
 
 graph-health:
 	$(PYTHON) scripts/graph_health.py
@@ -72,6 +75,9 @@ start-worker:
 
 worker-smoke:
 	GRAPHSHIELD_JOB_BACKEND=redis $(PYTHON) -m pytest -q tests/test_redis_worker.py
+
+postgres-smoke:
+	$(PYTHON) -c "from backend.core.postgres import health; print(health())"
 
 demo: data build-artifacts train evaluate
 

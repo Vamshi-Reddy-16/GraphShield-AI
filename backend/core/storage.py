@@ -22,6 +22,12 @@ def connect():
     conn.execute(
         "CREATE TABLE IF NOT EXISTS case_events (event_id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT NOT NULL, event_type TEXT NOT NULL, actor TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)"
     )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS model_records (model_id TEXT PRIMARY KEY, version TEXT NOT NULL, architecture TEXT NOT NULL, state TEXT NOT NULL, dataset_id TEXT NOT NULL, artifact_sha256 TEXT NOT NULL, feature_schema TEXT NOT NULL, validation_evidence TEXT NOT NULL, mlflow_run_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)"
+    )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS model_events (event_id INTEGER PRIMARY KEY AUTOINCREMENT, model_id TEXT NOT NULL, event_type TEXT NOT NULL, actor TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)"
+    )
     conn.commit()
     return conn
 
@@ -126,6 +132,58 @@ def case_events(case_id, project_id):
     conn = connect()
     exists = conn.execute("SELECT 1 FROM cases WHERE case_id=? AND project_id=?", (case_id, project_id)).fetchone()
     rows = [dict(row) for row in conn.execute("SELECT * FROM case_events WHERE case_id=? ORDER BY event_id", (case_id,))] if exists else []
+    conn.close()
+    for row in rows:
+        row["payload"] = json.loads(row["payload"])
+    return rows
+
+
+MODEL_STATES = {"EXPERIMENTAL", "CANDIDATE", "VALIDATED", "CHAMPION", "CHALLENGER", "ARCHIVED", "REJECTED"}
+
+
+def register_model(model_id, version, architecture, dataset_id, artifact_sha256, feature_schema, validation_evidence, mlflow_run_id=None, actor="local_demo"):
+    now = datetime.now(timezone.utc).isoformat()
+    conn = connect()
+    conn.execute(
+        "INSERT OR REPLACE INTO model_records VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        (model_id, version, architecture, "EXPERIMENTAL", dataset_id, artifact_sha256, json.dumps(feature_schema), json.dumps(validation_evidence), mlflow_run_id, now, now),
+    )
+    conn.execute("INSERT INTO model_events(model_id,event_type,actor,payload,created_at) VALUES (?,?,?,?,?)", (model_id, "registered", actor, json.dumps({"state": "EXPERIMENTAL"}), now))
+    conn.commit()
+    conn.close()
+
+
+def list_model_records():
+    conn = connect()
+    rows = [dict(row) for row in conn.execute("SELECT * FROM model_records ORDER BY updated_at DESC")]
+    conn.close()
+    for row in rows:
+        row["feature_schema"] = json.loads(row["feature_schema"])
+        row["validation_evidence"] = json.loads(row["validation_evidence"])
+    return rows
+
+
+def transition_model(model_id, state, actor="local_demo"):
+    if state not in MODEL_STATES:
+        raise ValueError("invalid model lifecycle state")
+    now = datetime.now(timezone.utc).isoformat()
+    conn = connect()
+    row = conn.execute("SELECT state FROM model_records WHERE model_id=?", (model_id,)).fetchone()
+    if row is None:
+        conn.close()
+        return 0
+    if state == "CHAMPION":
+        conn.execute("UPDATE model_records SET state='ARCHIVED',updated_at=? WHERE state='CHAMPION'", (now,))
+    conn.execute("UPDATE model_records SET state=?,updated_at=? WHERE model_id=?", (state, now, model_id))
+    conn.execute("INSERT INTO model_events(model_id,event_type,actor,payload,created_at) VALUES (?,?,?,?,?)", (model_id, "state_changed", actor, json.dumps({"state": state}), now))
+    conn.commit()
+    conn.close()
+    return 1
+
+
+def model_events(model_id):
+    conn = connect()
+    rows = [dict(row) for row in conn.execute("SELECT * FROM model_events WHERE model_id=? ORDER BY event_id", (model_id,))]
     conn.close()
     for row in rows:
         row["payload"] = json.loads(row["payload"])
