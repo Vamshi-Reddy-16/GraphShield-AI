@@ -1,0 +1,4718 @@
+{
+  "dataset": "permitted_graphshield_documentation",
+  "question_count": 100,
+  "development_evaluation_split": "first 50 development, final 50 evaluation",
+  "metrics": {
+    "lexical": {
+      "provider": "lexical",
+      "recall_at_1": 0.22727272727272727,
+      "recall_at_3": 0.5,
+      "recall_at_5": 0.7727272727272727,
+      "mrr": 0.4196969696969697,
+      "citation_precision": 0.22727272727272724,
+      "mean_latency_ms": 2.1559599799999773,
+      "p95_latency_ms": 6.583939799999593
+    },
+    "semantic": {
+      "provider": "semantic",
+      "recall_at_1": 0.3181818181818182,
+      "recall_at_3": 0.45454545454545453,
+      "recall_at_5": 0.5454545454545454,
+      "mrr": 0.39166666666666666,
+      "citation_precision": 0.1818181818181818,
+      "mean_latency_ms": 327.18080172000003,
+      "p95_latency_ms": 421.42051660000163
+    },
+    "graph": {
+      "provider": "graph",
+      "recall_at_1": 0.18181818181818182,
+      "recall_at_3": 0.36363636363636365,
+      "recall_at_5": 0.45454545454545453,
+      "mrr": 0.28874458874458875,
+      "citation_precision": 0.16666666666666663,
+      "mean_latency_ms": 0.5221416999995654,
+      "p95_latency_ms": 0.3683795000016587
+    },
+    "hybrid": {
+      "provider": "hybrid",
+      "recall_at_1": 0.22727272727272727,
+      "recall_at_3": 0.5,
+      "recall_at_5": 0.7727272727272727,
+      "mrr": 0.4196969696969697,
+      "citation_precision": 0.22727272727272724,
+      "mean_latency_ms": 329.8589033999995,
+      "p95_latency_ms": 422.7837932000017
+    }
+  },
+  "abstention": {
+    "unanswerable_questions": 6,
+    "abstained": 0
+  },
+  "records": [
+    {
+      "question_id": "q-001",
+      "question": "dataset provenance in GraphShield iteration 1",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 11.092290999999976,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance"
+      ],
+      "semantic_latency_ms": 162.5427909999999,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1572080000000753,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 173.79228999999998,
+      "abstained": false
+    },
+    {
+      "question_id": "q-002",
+      "question": "temporal leakage evaluation in GraphShield iteration 1",
+      "expected": [
+        "evaluation",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 0.5447080000000604,
+      "semantic": [
+        "interview-guide",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 305.74229200000013,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3076249999998115,
+      "hybrid": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 306.594625,
+      "abstained": false
+    },
+    {
+      "question_id": "q-003",
+      "question": "GraphSAGE architecture in GraphShield iteration 1",
+      "expected": [
+        "interview-guide",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 1.175417000000012,
+      "semantic": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 329.7911250000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15054100000000403,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 331.1170830000001,
+      "abstained": false
+    },
+    {
+      "question_id": "q-004",
+      "question": "model registry lifecycle in GraphShield iteration 1",
+      "expected": [
+        "model-registry",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.4897499999998445,
+      "semantic": [
+        "model-registry",
+        "README",
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 321.8897919999999,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2977910000003803,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 322.6773330000001,
+      "abstained": false
+    },
+    {
+      "question_id": "q-005",
+      "question": "security and authorization in GraphShield iteration 1",
+      "expected": [
+        "security",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.5934590000000739,
+      "semantic": [
+        "v2-implementation-ledger",
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README"
+      ],
+      "semantic_latency_ms": 318.132125,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.295749999999817,
+      "hybrid": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 319.02133399999985,
+      "abstained": false
+    },
+    {
+      "question_id": "q-006",
+      "question": "research limitations in GraphShield iteration 1",
+      "expected": [
+        "research-limitations",
+        "README"
+      ],
+      "answerable": true,
+      "category": "limitations",
+      "lexical": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.1482909999998014,
+      "semantic": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 296.4330830000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3009169999996786,
+      "hybrid": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 297.8822909999996,
+      "abstained": false
+    },
+    {
+      "question_id": "q-007",
+      "question": "Docker runtime quickstart in GraphShield iteration 1",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.9972910000000113,
+      "semantic": [
+        "release-verification",
+        "final-sprint-progress",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 346.80995800000017,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15091700000002817,
+      "hybrid": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 347.95816600000023,
+      "abstained": false
+    },
+    {
+      "question_id": "q-008",
+      "question": "Neo4j graph backend in GraphShield iteration 1",
+      "expected": [
+        "architecture",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "lexical_latency_ms": 0.5654999999999966,
+      "semantic": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 312.13316699999984,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15054200000008677,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "hybrid_latency_ms": 312.8492089999999,
+      "abstained": false
+    },
+    {
+      "question_id": "q-009",
+      "question": "calibration and uncertainty in GraphShield iteration 1",
+      "expected": [
+        "evaluation",
+        "advanced-research"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 0.5184160000002436,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "interview-guide",
+        "evaluation"
+      ],
+      "semantic_latency_ms": 326.17887500000006,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15237500000075954,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 326.84966600000104,
+      "abstained": false
+    },
+    {
+      "question_id": "q-010",
+      "question": "restricted Elliptic data in GraphShield iteration 1",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.5025830000002784,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "research-limitations"
+      ],
+      "semantic_latency_ms": 289.2906249999996,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2973329999997887,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 290.0905409999997,
+      "abstained": false
+    },
+    {
+      "question_id": "q-011",
+      "question": "unsupported quantum banking forecast in GraphShield iteration 1",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 13.097000000000136,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README",
+        "security"
+      ],
+      "semantic_latency_ms": 467.89041600000036,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1531670000005647,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 481.1405830000011,
+      "abstained": false
+    },
+    {
+      "question_id": "q-012",
+      "question": "unavailable criminal certainty guarantee in GraphShield iteration 1",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 0.5620830000001575,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README"
+      ],
+      "semantic_latency_ms": 334.1022499999999,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29395799999942795,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 334.95829099999946,
+      "abstained": false
+    },
+    {
+      "question_id": "q-013",
+      "question": "Redis worker semantics in GraphShield iteration 1",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "lexical_latency_ms": 1.1083750000002723,
+      "semantic": [
+        "research-limitations",
+        "evidence-matrix",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 475.9709170000006,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29799999999990945,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "hybrid_latency_ms": 477.37729200000075,
+      "abstained": false
+    },
+    {
+      "question_id": "q-014",
+      "question": "SHAP explanation limitations in GraphShield iteration 1",
+      "expected": [
+        "advanced-research",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "explainability",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 4.458209000000046,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 260.5592080000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.6674589999997593,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 265.684876,
+      "abstained": false
+    },
+    {
+      "question_id": "q-015",
+      "question": "DVC reproducibility in GraphShield iteration 1",
+      "expected": [
+        "quickstart",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "mlops",
+      "lexical": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 23.50199999999969,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix"
+      ],
+      "semantic_latency_ms": 296.1894580000006,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15887500000033583,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 319.85033300000066,
+      "abstained": false
+    },
+    {
+      "question_id": "q-016",
+      "question": "Kafka event transport in GraphShield iteration 1",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 0.5782500000002244,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 307.49645900000024,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3458339999999893,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 308.4205430000004,
+      "abstained": false
+    },
+    {
+      "question_id": "q-017",
+      "question": "synthetic fixture scope in GraphShield iteration 1",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.2068329999994631,
+      "semantic": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 296.950292,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15237499999987136,
+      "hybrid": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 298.30949999999933,
+      "abstained": false
+    },
+    {
+      "question_id": "q-018",
+      "question": "human review boundary in GraphShield iteration 1",
+      "expected": [
+        "security",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "lexical_latency_ms": 0.4924169999993566,
+      "semantic": [
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 336.36708299999987,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2989170000002872,
+      "hybrid": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 337.15841699999953,
+      "abstained": false
+    },
+    {
+      "question_id": "q-019",
+      "question": "graph neural network benchmark in GraphShield iteration 1",
+      "expected": [
+        "advanced-research",
+        "evidence-matrix"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.1196660000001302,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "README"
+      ],
+      "semantic_latency_ms": 352.07804099999953,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15308299999983177,
+      "hybrid": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 353.35078999999945,
+      "abstained": false
+    },
+    {
+      "question_id": "q-020",
+      "question": "API startup instructions in GraphShield iteration 1",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 0.5460419999998578,
+      "semantic": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture"
+      ],
+      "semantic_latency_ms": 329.0437500000003,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.4472499999996771,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 330.03704199999976,
+      "abstained": false
+    },
+    {
+      "question_id": "q-021",
+      "question": "model scores proof of wrongdoing in GraphShield iteration 1",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 1.0497919999998828,
+      "semantic": [
+        "README",
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 330.18079200000017,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 1.7362500000004388,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 332.96683400000046,
+      "abstained": false
+    },
+    {
+      "question_id": "q-022",
+      "question": "Apple Silicon CPU fallback in GraphShield iteration 1",
+      "expected": [
+        "advanced-research",
+        "environment-audit"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.5973749999993458,
+      "semantic": [
+        "README",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 307.7155000000005,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2953750000003197,
+      "hybrid": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 309.60825000000017,
+      "abstained": false
+    },
+    {
+      "question_id": "q-023",
+      "question": "dataset license restrictions in GraphShield iteration 1",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "lexical_latency_ms": 1.1060839999998962,
+      "semantic": [
+        "data-audit",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 343.42554100000024,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1519580000000076,
+      "hybrid": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "hybrid_latency_ms": 344.6835830000001,
+      "abstained": false
+    },
+    {
+      "question_id": "q-024",
+      "question": "investigation case workflow in GraphShield iteration 1",
+      "expected": [
+        "architecture",
+        "security"
+      ],
+      "answerable": true,
+      "category": "investigation",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 0.5523749999998273,
+      "semantic": [
+        "evidence-matrix",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 317.00266700000054,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1489170000006368,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 317.70395900000096,
+      "abstained": false
+    },
+    {
+      "question_id": "q-025",
+      "question": "frontend research workstation in GraphShield iteration 1",
+      "expected": [
+        "README",
+        "architecture"
+      ],
+      "answerable": true,
+      "category": "ui",
+      "lexical": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.5510410000013621,
+      "semantic": [
+        "README",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "quickstart",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 343.98258399999906,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.151499999999416,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 344.68512499999986,
+      "abstained": false
+    },
+    {
+      "question_id": "q-026",
+      "question": "dataset provenance in GraphShield iteration 2",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.5630419999995695,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance"
+      ],
+      "semantic_latency_ms": 294.95516699999945,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2923329999990898,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 295.8105419999981,
+      "abstained": false
+    },
+    {
+      "question_id": "q-027",
+      "question": "temporal leakage evaluation in GraphShield iteration 2",
+      "expected": [
+        "evaluation",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 1.064916000000693,
+      "semantic": [
+        "interview-guide",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 301.71608300000054,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2995000000005632,
+      "hybrid": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 303.08049900000174,
+      "abstained": false
+    },
+    {
+      "question_id": "q-028",
+      "question": "GraphSAGE architecture in GraphShield iteration 2",
+      "expected": [
+        "interview-guide",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 1.0902920000006588,
+      "semantic": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 317.0167500000005,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.30270899999962353,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 318.4097510000008,
+      "abstained": false
+    },
+    {
+      "question_id": "q-029",
+      "question": "model registry lifecycle in GraphShield iteration 2",
+      "expected": [
+        "model-registry",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.9737919999999178,
+      "semantic": [
+        "model-registry",
+        "README",
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 339.74754199999956,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29795800000087524,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 341.0192920000004,
+      "abstained": false
+    },
+    {
+      "question_id": "q-030",
+      "question": "security and authorization in GraphShield iteration 2",
+      "expected": [
+        "security",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.7865420000001677,
+      "semantic": [
+        "v2-implementation-ledger",
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README"
+      ],
+      "semantic_latency_ms": 334.7569999999997,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2990419999999716,
+      "hybrid": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 335.8425839999999,
+      "abstained": false
+    },
+    {
+      "question_id": "q-031",
+      "question": "research limitations in GraphShield iteration 2",
+      "expected": [
+        "research-limitations",
+        "README"
+      ],
+      "answerable": true,
+      "category": "limitations",
+      "lexical": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.1925420000000742,
+      "semantic": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 300.991208000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15441599999910238,
+      "hybrid": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 302.3381660000002,
+      "abstained": false
+    },
+    {
+      "question_id": "q-032",
+      "question": "Docker runtime quickstart in GraphShield iteration 2",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.5629579999997247,
+      "semantic": [
+        "release-verification",
+        "final-sprint-progress",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 343.52958300000046,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.14920899999992798,
+      "hybrid": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 344.24175000000014,
+      "abstained": false
+    },
+    {
+      "question_id": "q-033",
+      "question": "Neo4j graph backend in GraphShield iteration 2",
+      "expected": [
+        "architecture",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "lexical_latency_ms": 0.5726250000002153,
+      "semantic": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 314.3906249999997,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.6313329999994011,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "hybrid_latency_ms": 315.5945829999993,
+      "abstained": false
+    },
+    {
+      "question_id": "q-034",
+      "question": "calibration and uncertainty in GraphShield iteration 2",
+      "expected": [
+        "evaluation",
+        "advanced-research"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 1.555041000001367,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "interview-guide",
+        "evaluation"
+      ],
+      "semantic_latency_ms": 324.8675829999996,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15083300000107158,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 326.57345700000207,
+      "abstained": false
+    },
+    {
+      "question_id": "q-035",
+      "question": "restricted Elliptic data in GraphShield iteration 2",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.5129579999998413,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "research-limitations"
+      ],
+      "semantic_latency_ms": 299.85070799999926,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 1.250208000000086,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 301.6138739999992,
+      "abstained": false
+    },
+    {
+      "question_id": "q-036",
+      "question": "unsupported quantum banking forecast in GraphShield iteration 2",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.2652499999994404,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README",
+        "security"
+      ],
+      "semantic_latency_ms": 295.4788749999988,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29750000000028365,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 297.04162499999853,
+      "abstained": false
+    },
+    {
+      "question_id": "q-037",
+      "question": "unavailable criminal certainty guarantee in GraphShield iteration 2",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 1.5961659999987887,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README"
+      ],
+      "semantic_latency_ms": 319.582582999999,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15066699999977118,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 321.32941599999754,
+      "abstained": false
+    },
+    {
+      "question_id": "q-038",
+      "question": "Redis worker semantics in GraphShield iteration 2",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "lexical_latency_ms": 13.65729099999946,
+      "semantic": [
+        "research-limitations",
+        "evidence-matrix",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 303.1143749999998,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2961250000002025,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "hybrid_latency_ms": 317.0677909999995,
+      "abstained": false
+    },
+    {
+      "question_id": "q-039",
+      "question": "SHAP explanation limitations in GraphShield iteration 2",
+      "expected": [
+        "advanced-research",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "explainability",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 15.625374999999053,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 289.8195000000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.296334000001508,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 305.7412090000007,
+      "abstained": false
+    },
+    {
+      "question_id": "q-040",
+      "question": "DVC reproducibility in GraphShield iteration 2",
+      "expected": [
+        "quickstart",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "mlops",
+      "lexical": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.0839579999988302,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix"
+      ],
+      "semantic_latency_ms": 300.56520900000015,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1482909999985793,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 301.7974579999976,
+      "abstained": false
+    },
+    {
+      "question_id": "q-041",
+      "question": "Kafka event transport in GraphShield iteration 2",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 0.5509169999999841,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 318.99812500000024,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3711249999991395,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 319.92016699999937,
+      "abstained": false
+    },
+    {
+      "question_id": "q-042",
+      "question": "synthetic fixture scope in GraphShield iteration 2",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.2340829999999414,
+      "semantic": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 351.6857910000013,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2974170000005216,
+      "hybrid": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 353.21729100000175,
+      "abstained": false
+    },
+    {
+      "question_id": "q-043",
+      "question": "human review boundary in GraphShield iteration 2",
+      "expected": [
+        "security",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "lexical_latency_ms": 2.249875000000401,
+      "semantic": [
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 310.59245899999866,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15224999999929878,
+      "hybrid": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 312.9945839999983,
+      "abstained": false
+    },
+    {
+      "question_id": "q-044",
+      "question": "graph neural network benchmark in GraphShield iteration 2",
+      "expected": [
+        "advanced-research",
+        "evidence-matrix"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.589707999999689,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "README"
+      ],
+      "semantic_latency_ms": 342.1421670000004,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3127499999990846,
+      "hybrid": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 343.0446249999992,
+      "abstained": false
+    },
+    {
+      "question_id": "q-045",
+      "question": "API startup instructions in GraphShield iteration 2",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.351165999999182,
+      "semantic": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture"
+      ],
+      "semantic_latency_ms": 317.53549999999996,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29616700000012486,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 319.1828329999993,
+      "abstained": false
+    },
+    {
+      "question_id": "q-046",
+      "question": "model scores proof of wrongdoing in GraphShield iteration 2",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 0.9677079999992344,
+      "semantic": [
+        "README",
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 327.0879169999983,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 16.418500000000336,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 344.47412499999785,
+      "abstained": false
+    },
+    {
+      "question_id": "q-047",
+      "question": "Apple Silicon CPU fallback in GraphShield iteration 2",
+      "expected": [
+        "advanced-research",
+        "environment-audit"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.5543330000014066,
+      "semantic": [
+        "README",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 313.1747090000019,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15387499999874876,
+      "hybrid": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 314.88291700000207,
+      "abstained": false
+    },
+    {
+      "question_id": "q-048",
+      "question": "dataset license restrictions in GraphShield iteration 2",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "lexical_latency_ms": 0.567708000001943,
+      "semantic": [
+        "data-audit",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 290.5084169999981,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 12.507374999998433,
+      "hybrid": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "hybrid_latency_ms": 303.5834999999985,
+      "abstained": false
+    },
+    {
+      "question_id": "q-049",
+      "question": "investigation case workflow in GraphShield iteration 2",
+      "expected": [
+        "architecture",
+        "security"
+      ],
+      "answerable": true,
+      "category": "investigation",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 1.385958000000187,
+      "semantic": [
+        "evidence-matrix",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 296.2208339999996,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1522500000028515,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 297.75904200000264,
+      "abstained": false
+    },
+    {
+      "question_id": "q-050",
+      "question": "frontend research workstation in GraphShield iteration 2",
+      "expected": [
+        "README",
+        "architecture"
+      ],
+      "answerable": true,
+      "category": "ui",
+      "lexical": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.5477089999992302,
+      "semantic": [
+        "README",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "quickstart",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 314.80941599999926,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.14908300000016084,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 315.50620799999865,
+      "abstained": false
+    },
+    {
+      "question_id": "q-051",
+      "question": "dataset provenance in GraphShield iteration 3",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.5537089999982925,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance"
+      ],
+      "semantic_latency_ms": 342.0986670000019,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3781670000009285,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 343.03054300000116,
+      "abstained": false
+    },
+    {
+      "question_id": "q-052",
+      "question": "temporal leakage evaluation in GraphShield iteration 3",
+      "expected": [
+        "evaluation",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 3.151042000002491,
+      "semantic": [
+        "interview-guide",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 364.71812499999953,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15091699999914,
+      "hybrid": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 368.02008400000113,
+      "abstained": false
+    },
+    {
+      "question_id": "q-053",
+      "question": "GraphSAGE architecture in GraphShield iteration 3",
+      "expected": [
+        "interview-guide",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 0.5569999999970321,
+      "semantic": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 340.1778329999985,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.14691699999858088,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 340.8817499999941,
+      "abstained": false
+    },
+    {
+      "question_id": "q-054",
+      "question": "model registry lifecycle in GraphShield iteration 3",
+      "expected": [
+        "model-registry",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.48258400000023016,
+      "semantic": [
+        "model-registry",
+        "README",
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 306.31837500000006,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3069579999994687,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 307.1079169999997,
+      "abstained": false
+    },
+    {
+      "question_id": "q-055",
+      "question": "security and authorization in GraphShield iteration 3",
+      "expected": [
+        "security",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.0920829999996329,
+      "semantic": [
+        "v2-implementation-ledger",
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README"
+      ],
+      "semantic_latency_ms": 266.26841699999915,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.14970799999858286,
+      "hybrid": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 267.5102079999973,
+      "abstained": false
+    },
+    {
+      "question_id": "q-056",
+      "question": "research limitations in GraphShield iteration 3",
+      "expected": [
+        "research-limitations",
+        "README"
+      ],
+      "answerable": true,
+      "category": "limitations",
+      "lexical": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 0.549124999999151,
+      "semantic": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 346.46225000000186,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.30316599999835603,
+      "hybrid": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 347.3145409999994,
+      "abstained": false
+    },
+    {
+      "question_id": "q-057",
+      "question": "Docker runtime quickstart in GraphShield iteration 3",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.0552500000002851,
+      "semantic": [
+        "release-verification",
+        "final-sprint-progress",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 301.96941700000224,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15029100000063522,
+      "hybrid": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 303.17495800000313,
+      "abstained": false
+    },
+    {
+      "question_id": "q-058",
+      "question": "Neo4j graph backend in GraphShield iteration 3",
+      "expected": [
+        "architecture",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "lexical_latency_ms": 0.5658749999994939,
+      "semantic": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 453.03891700000065,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3074169999983667,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "hybrid_latency_ms": 453.9122089999985,
+      "abstained": false
+    },
+    {
+      "question_id": "q-059",
+      "question": "calibration and uncertainty in GraphShield iteration 3",
+      "expected": [
+        "evaluation",
+        "advanced-research"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 1.1295000000011157,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "interview-guide",
+        "evaluation"
+      ],
+      "semantic_latency_ms": 379.7039170000005,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.41329199999751154,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 381.24670899999916,
+      "abstained": false
+    },
+    {
+      "question_id": "q-060",
+      "question": "restricted Elliptic data in GraphShield iteration 3",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.1102919999999017,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "research-limitations"
+      ],
+      "semantic_latency_ms": 330.1937499999994,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15224999999929878,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 331.4562919999986,
+      "abstained": false
+    },
+    {
+      "question_id": "q-061",
+      "question": "unsupported quantum banking forecast in GraphShield iteration 3",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.5511250000012069,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README",
+        "security"
+      ],
+      "semantic_latency_ms": 280.9138749999995,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29320900000229244,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 281.75820900000303,
+      "abstained": false
+    },
+    {
+      "question_id": "q-062",
+      "question": "unavailable criminal certainty guarantee in GraphShield iteration 3",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 1.1077499999991858,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README"
+      ],
+      "semantic_latency_ms": 292.81124999999975,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 13.033708999998339,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 306.9527089999973,
+      "abstained": false
+    },
+    {
+      "question_id": "q-063",
+      "question": "Redis worker semantics in GraphShield iteration 3",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "lexical_latency_ms": 1.229083999998437,
+      "semantic": [
+        "research-limitations",
+        "evidence-matrix",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 297.4375839999972,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29458299999873816,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "hybrid_latency_ms": 298.9612509999944,
+      "abstained": false
+    },
+    {
+      "question_id": "q-064",
+      "question": "SHAP explanation limitations in GraphShield iteration 3",
+      "expected": [
+        "advanced-research",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "explainability",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 1.1299160000000086,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 408.79783400000133,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15124999999827082,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 410.0789999999996,
+      "abstained": false
+    },
+    {
+      "question_id": "q-065",
+      "question": "DVC reproducibility in GraphShield iteration 3",
+      "expected": [
+        "quickstart",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "mlops",
+      "lexical": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.49970900000317897,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix"
+      ],
+      "semantic_latency_ms": 482.81387499999795,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.32579200000171227,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 483.6393760000028,
+      "abstained": false
+    },
+    {
+      "question_id": "q-066",
+      "question": "Kafka event transport in GraphShield iteration 3",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 4.0947080000002245,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 303.0588750000014,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.30849999999915667,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 307.4620830000008,
+      "abstained": false
+    },
+    {
+      "question_id": "q-067",
+      "question": "synthetic fixture scope in GraphShield iteration 3",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.1488329999984614,
+      "semantic": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 343.7670829999995,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3031249999985164,
+      "hybrid": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 345.21904099999654,
+      "abstained": false
+    },
+    {
+      "question_id": "q-068",
+      "question": "human review boundary in GraphShield iteration 3",
+      "expected": [
+        "security",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "lexical_latency_ms": 1.0656249999989598,
+      "semantic": [
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 343.6899589999989,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.33270800000195777,
+      "hybrid": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 345.0882919999998,
+      "abstained": false
+    },
+    {
+      "question_id": "q-069",
+      "question": "graph neural network benchmark in GraphShield iteration 3",
+      "expected": [
+        "advanced-research",
+        "evidence-matrix"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.1462500000014586,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "README"
+      ],
+      "semantic_latency_ms": 308.66075000000137,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.320500000000834,
+      "hybrid": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 310.1275000000037,
+      "abstained": false
+    },
+    {
+      "question_id": "q-070",
+      "question": "API startup instructions in GraphShield iteration 3",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.2632080000010149,
+      "semantic": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture"
+      ],
+      "semantic_latency_ms": 316.92999999999927,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29866699999914204,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 318.49187499999937,
+      "abstained": false
+    },
+    {
+      "question_id": "q-071",
+      "question": "model scores proof of wrongdoing in GraphShield iteration 3",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 1.0722080000000744,
+      "semantic": [
+        "README",
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 321.71745800000195,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2924590000006333,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 323.0821250000027,
+      "abstained": false
+    },
+    {
+      "question_id": "q-072",
+      "question": "Apple Silicon CPU fallback in GraphShield iteration 3",
+      "expected": [
+        "advanced-research",
+        "environment-audit"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.131958999998517,
+      "semantic": [
+        "README",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 324.0520000000018,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15037500000047999,
+      "hybrid": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 325.3343340000008,
+      "abstained": false
+    },
+    {
+      "question_id": "q-073",
+      "question": "dataset license restrictions in GraphShield iteration 3",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "lexical_latency_ms": 0.5559589999997172,
+      "semantic": [
+        "data-audit",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 333.8596670000022,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29808300000055965,
+      "hybrid": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "hybrid_latency_ms": 334.7137090000025,
+      "abstained": false
+    },
+    {
+      "question_id": "q-074",
+      "question": "investigation case workflow in GraphShield iteration 3",
+      "expected": [
+        "architecture",
+        "security"
+      ],
+      "answerable": true,
+      "category": "investigation",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 1.0746659999973929,
+      "semantic": [
+        "evidence-matrix",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 318.2994159999986,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.341792000000396,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 319.71587399999635,
+      "abstained": false
+    },
+    {
+      "question_id": "q-075",
+      "question": "frontend research workstation in GraphShield iteration 3",
+      "expected": [
+        "README",
+        "architecture"
+      ],
+      "answerable": true,
+      "category": "ui",
+      "lexical": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.1147089999994364,
+      "semantic": [
+        "README",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "quickstart",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 293.45329200000236,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2981660000003217,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 294.8661670000021,
+      "abstained": false
+    },
+    {
+      "question_id": "q-076",
+      "question": "dataset provenance in GraphShield iteration 4",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.141042000000425,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance"
+      ],
+      "semantic_latency_ms": 290.2224999999987,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29466700000213564,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 291.6582090000013,
+      "abstained": false
+    },
+    {
+      "question_id": "q-077",
+      "question": "temporal leakage evaluation in GraphShield iteration 4",
+      "expected": [
+        "evaluation",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 1.0442909999994754,
+      "semantic": [
+        "interview-guide",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 321.2903330000003,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.33874999999738975,
+      "hybrid": [
+        "interview-guide",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "evaluation",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 322.6733739999972,
+      "abstained": false
+    },
+    {
+      "question_id": "q-078",
+      "question": "GraphSAGE architecture in GraphShield iteration 4",
+      "expected": [
+        "interview-guide",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 2.8047080000028757,
+      "semantic": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 302.5598340000002,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15345799999977316,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "README",
+        "architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 305.51800000000287,
+      "abstained": false
+    },
+    {
+      "question_id": "q-079",
+      "question": "model registry lifecycle in GraphShield iteration 4",
+      "expected": [
+        "model-registry",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.4827079999998318,
+      "semantic": [
+        "model-registry",
+        "README",
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 362.30950000000206,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.30058299999780047,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "governance",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 363.0927909999997,
+      "abstained": false
+    },
+    {
+      "question_id": "q-080",
+      "question": "security and authorization in GraphShield iteration 4",
+      "expected": [
+        "security",
+        "governance"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.1137090000019612,
+      "semantic": [
+        "v2-implementation-ledger",
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README"
+      ],
+      "semantic_latency_ms": 293.328583000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3035840000009671,
+      "hybrid": [
+        "security",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-architecture",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 294.74587600000393,
+      "abstained": false
+    },
+    {
+      "question_id": "q-081",
+      "question": "research limitations in GraphShield iteration 4",
+      "expected": [
+        "research-limitations",
+        "README"
+      ],
+      "answerable": true,
+      "category": "limitations",
+      "lexical": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 8.620583999999099,
+      "semantic": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 315.9085839999989,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29600000000229443,
+      "hybrid": [
+        "README",
+        "research-limitations",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 324.8251680000003,
+      "abstained": false
+    },
+    {
+      "question_id": "q-082",
+      "question": "Docker runtime quickstart in GraphShield iteration 4",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.0527079999995692,
+      "semantic": [
+        "release-verification",
+        "final-sprint-progress",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 291.35562499999776,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15191699999661523,
+      "hybrid": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "release-verification",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 292.56024999999397,
+      "abstained": false
+    },
+    {
+      "question_id": "q-083",
+      "question": "Neo4j graph backend in GraphShield iteration 4",
+      "expected": [
+        "architecture",
+        "v2-architecture"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "lexical_latency_ms": 18.854582999999536,
+      "semantic": [
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 301.953000000001,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3564170000025513,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "final-sprint-progress",
+        "README",
+        "release-verification"
+      ],
+      "hybrid_latency_ms": 321.16400000000306,
+      "abstained": false
+    },
+    {
+      "question_id": "q-084",
+      "question": "calibration and uncertainty in GraphShield iteration 4",
+      "expected": [
+        "evaluation",
+        "advanced-research"
+      ],
+      "answerable": true,
+      "category": "methodology",
+      "lexical": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 0.8697499999996694,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "interview-guide",
+        "evaluation"
+      ],
+      "semantic_latency_ms": 317.7435000000024,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2912080000001538,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "evaluation",
+        "final-sprint-progress",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 318.90445800000225,
+      "abstained": false
+    },
+    {
+      "question_id": "q-085",
+      "question": "restricted Elliptic data in GraphShield iteration 4",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 0.9754579999992075,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "research-limitations"
+      ],
+      "semantic_latency_ms": 345.1980419999998,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3273329999977648,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "dataset-governance",
+        "data-audit",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 346.50083299999676,
+      "abstained": false
+    },
+    {
+      "question_id": "q-086",
+      "question": "unsupported quantum banking forecast in GraphShield iteration 4",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.1851659999990716,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "README",
+        "security"
+      ],
+      "semantic_latency_ms": 291.3326670000025,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.30424999999922875,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "security",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 292.8220830000008,
+      "abstained": false
+    },
+    {
+      "question_id": "q-087",
+      "question": "unavailable criminal certainty guarantee in GraphShield iteration 4",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 1.133875000000728,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README"
+      ],
+      "semantic_latency_ms": 431.748166000002,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2965830000007941,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 433.17862400000354,
+      "abstained": false
+    },
+    {
+      "question_id": "q-088",
+      "question": "Redis worker semantics in GraphShield iteration 4",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "lexical_latency_ms": 1.080084000001591,
+      "semantic": [
+        "research-limitations",
+        "evidence-matrix",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 301.08458300000154,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.1485829999978705,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "research-limitations",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "interview-guide"
+      ],
+      "hybrid_latency_ms": 302.313250000001,
+      "abstained": false
+    },
+    {
+      "question_id": "q-089",
+      "question": "SHAP explanation limitations in GraphShield iteration 4",
+      "expected": [
+        "advanced-research",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "explainability",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 0.563292000002491,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 357.82387499999754,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2986659999990593,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-architecture",
+        "research-limitations",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 358.6858329999991,
+      "abstained": false
+    },
+    {
+      "question_id": "q-090",
+      "question": "DVC reproducibility in GraphShield iteration 4",
+      "expected": [
+        "quickstart",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "mlops",
+      "lexical": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.0794579999995335,
+      "semantic": [
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix"
+      ],
+      "semantic_latency_ms": 300.1533750000007,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.30237500000040995,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "release-verification",
+        "final-sprint-progress",
+        "evidence-matrix",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 301.5352080000007,
+      "abstained": false
+    },
+    {
+      "question_id": "q-091",
+      "question": "Kafka event transport in GraphShield iteration 4",
+      "expected": [
+        "v2-architecture",
+        "release-verification"
+      ],
+      "answerable": true,
+      "category": "infrastructure",
+      "lexical": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "lexical_latency_ms": 1.1940409999979806,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 335.0664999999999,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3065830000004155,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "README",
+        "architecture",
+        "v2-architecture",
+        "final-sprint-progress"
+      ],
+      "hybrid_latency_ms": 336.56712399999833,
+      "abstained": false
+    },
+    {
+      "question_id": "q-092",
+      "question": "synthetic fixture scope in GraphShield iteration 4",
+      "expected": [
+        "README",
+        "dataset-governance"
+      ],
+      "answerable": true,
+      "category": "provenance",
+      "lexical": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 0.9202500000000668,
+      "semantic": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 333.1313329999972,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.15012499999755846,
+      "hybrid": [
+        "dataset-governance",
+        "v2-implementation-ledger",
+        "README",
+        "final-sprint-progress",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 334.2017079999948,
+      "abstained": false
+    },
+    {
+      "question_id": "q-093",
+      "question": "human review boundary in GraphShield iteration 4",
+      "expected": [
+        "security",
+        "research-limitations"
+      ],
+      "answerable": true,
+      "category": "security",
+      "lexical": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "lexical_latency_ms": 0.46850000000020486,
+      "semantic": [
+        "governance",
+        "interview-guide",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 302.94574999999924,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.14816699999897764,
+      "hybrid": [
+        "governance",
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "interview-guide",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 303.56241699999845,
+      "abstained": false
+    },
+    {
+      "question_id": "q-094",
+      "question": "graph neural network benchmark in GraphShield iteration 4",
+      "expected": [
+        "advanced-research",
+        "evidence-matrix"
+      ],
+      "answerable": true,
+      "category": "models",
+      "lexical": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 0.5608330000015371,
+      "semantic": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "README"
+      ],
+      "semantic_latency_ms": 323.6524159999981,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.2955420000034792,
+      "hybrid": [
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "evaluation",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 324.5087910000031,
+      "abstained": false
+    },
+    {
+      "question_id": "q-095",
+      "question": "API startup instructions in GraphShield iteration 4",
+      "expected": [
+        "quickstart",
+        "demo-guide"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "lexical_latency_ms": 1.2091669999989563,
+      "semantic": [
+        "v2-implementation-ledger",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture"
+      ],
+      "semantic_latency_ms": 311.9131249999967,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29904199999464254,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "architecture",
+        "README",
+        "demo-guide"
+      ],
+      "hybrid_latency_ms": 313.4213339999903,
+      "abstained": false
+    },
+    {
+      "question_id": "q-096",
+      "question": "model scores proof of wrongdoing in GraphShield iteration 4",
+      "expected": [],
+      "answerable": false,
+      "category": "unanswerable",
+      "lexical": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "lexical_latency_ms": 29.07679100000138,
+      "semantic": [
+        "README",
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 294.75800000000163,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.3200409999948306,
+      "hybrid": [
+        "model-registry",
+        "v2-implementation-ledger",
+        "research-limitations",
+        "interview-guide",
+        "governance"
+      ],
+      "hybrid_latency_ms": 324.15483199999784,
+      "abstained": false
+    },
+    {
+      "question_id": "q-097",
+      "question": "Apple Silicon CPU fallback in GraphShield iteration 4",
+      "expected": [
+        "advanced-research",
+        "environment-audit"
+      ],
+      "answerable": true,
+      "category": "operations",
+      "lexical": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "lexical_latency_ms": 1.282625000001758,
+      "semantic": [
+        "README",
+        "v2-architecture",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 324.26570799999865,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.16220900000263327,
+      "hybrid": [
+        "v2-architecture",
+        "README",
+        "v2-implementation-ledger",
+        "final-sprint-progress",
+        "research-limitations"
+      ],
+      "hybrid_latency_ms": 325.71054200000304,
+      "abstained": false
+    },
+    {
+      "question_id": "q-098",
+      "question": "dataset license restrictions in GraphShield iteration 4",
+      "expected": [
+        "dataset-governance",
+        "data-audit"
+      ],
+      "answerable": true,
+      "category": "governance",
+      "lexical": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "lexical_latency_ms": 0.5729159999958711,
+      "semantic": [
+        "data-audit",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "final-sprint-progress"
+      ],
+      "semantic_latency_ms": 294.14812499999954,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.14779199999992443,
+      "hybrid": [
+        "data-audit",
+        "v2-implementation-ledger",
+        "dataset-governance",
+        "final-sprint-progress",
+        "README"
+      ],
+      "hybrid_latency_ms": 294.86883299999533,
+      "abstained": false
+    },
+    {
+      "question_id": "q-099",
+      "question": "investigation case workflow in GraphShield iteration 4",
+      "expected": [
+        "architecture",
+        "security"
+      ],
+      "answerable": true,
+      "category": "investigation",
+      "lexical": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "lexical_latency_ms": 0.5114160000019297,
+      "semantic": [
+        "evidence-matrix",
+        "README",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 324.9518339999966,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.31645899999688254,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "v2-architecture",
+        "evidence-matrix",
+        "README",
+        "architecture"
+      ],
+      "hybrid_latency_ms": 325.7797089999954,
+      "abstained": false
+    },
+    {
+      "question_id": "q-100",
+      "question": "frontend research workstation in GraphShield iteration 4",
+      "expected": [
+        "README",
+        "architecture"
+      ],
+      "answerable": true,
+      "category": "ui",
+      "lexical": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "lexical_latency_ms": 1.5678749999992192,
+      "semantic": [
+        "README",
+        "final-sprint-progress",
+        "v2-implementation-ledger",
+        "quickstart",
+        "v2-implementation-ledger"
+      ],
+      "semantic_latency_ms": 288.9825419999994,
+      "graph": [
+        "dataset-governance",
+        "README",
+        "research-limitations",
+        "data-audit",
+        "demo-guide",
+        "final-sprint-progress",
+        "governance",
+        "model-registry",
+        "v2-implementation-ledger"
+      ],
+      "graph_latency_ms": 0.29475000000189766,
+      "hybrid": [
+        "v2-implementation-ledger",
+        "quickstart",
+        "final-sprint-progress",
+        "README",
+        "v2-architecture"
+      ],
+      "hybrid_latency_ms": 290.8451670000005,
+      "abstained": false
+    }
+  ],
+  "limitations": "Retrieval relevance is not answer correctness; expected sources are manually specified project-document references."
+}

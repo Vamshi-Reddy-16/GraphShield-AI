@@ -226,6 +226,14 @@ def test_v3_agent_requires_auth_when_application_auth_is_enabled(monkeypatch):
     assert response.status_code == 401
 
 
+def test_v3_research_pdf_export_contract():
+    client = TestClient(app)
+    response = client.get("/v1/reports/research.pdf")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.content.startswith(b"%PDF-")
+
+
 def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
     client = TestClient(app)
     event = {"event_id": "evt-test-1", "transaction_id": "tx-0001", "node_id": "acct-001"}

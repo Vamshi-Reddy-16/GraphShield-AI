@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: graphshield-frontend
+  namespace: graphshield
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: graphshield-frontend}
+  template:
+    metadata: {labels: {app: graphshield-frontend}}
+    spec:
+      securityContext: {runAsNonRoot: true}
+      containers:
+        - name: frontend
+          image: graphshield-ai-frontend:local
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 5, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 10, periodSeconds: 20}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 500m, memory: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: graphshield-frontend, namespace: graphshield}
+spec:
+  selector: {app: graphshield-frontend}
+  ports: [{port: 8080, targetPort: 8080}]

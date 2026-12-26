@@ -1,0 +1,1 @@
+{"title":"GraphShield Overview","schemaVersion":39,"version":1,"panels":[{"type":"timeseries","title":"HTTP requests","targets":[{"expr":"sum by (status) (rate(graphshield_http_requests_total[5m]))"}]},{"type":"timeseries","title":"Model latency","targets":[{"expr":"graphshield_model_inference_ms"}]}],"templating":{"list":[]}}

@@ -1,0 +1,416 @@
+{
+  "dataset": "synthetic_ci_fixture",
+  "champion": "synthetic-graphsage-v1",
+  "challenger": "synthetic-pna-v1",
+  "events": 40,
+  "failed_events": 0,
+  "processing_seconds": 2.213293125,
+  "metrics": {
+    "labeled_count": 39
+  },
+  "mean_disagreement": 0.17769249639259238,
+  "records": [
+    {
+      "transaction_id": "tx-0000",
+      "node_id": "acct-005",
+      "label": -1,
+      "champion_score": 0.6350257992744446,
+      "challenger_score": 0.8401064872741699,
+      "champion_ms": 80.07254199999991,
+      "challenger_ms": 59.074209000000266,
+      "disagreement": 0.20508068799972534
+    },
+    {
+      "transaction_id": "tx-0001",
+      "node_id": "acct-046",
+      "label": 0,
+      "champion_score": 0.6259337067604065,
+      "challenger_score": 0.08146663010120392,
+      "champion_ms": 26.76400000000001,
+      "challenger_ms": 27.91599999999983,
+      "disagreement": 0.5444670766592026
+    },
+    {
+      "transaction_id": "tx-0002",
+      "node_id": "acct-039",
+      "label": 0,
+      "champion_score": 0.7534847259521484,
+      "challenger_score": 0.7618629932403564,
+      "champion_ms": 25.863708000000152,
+      "challenger_ms": 27.209124999999723,
+      "disagreement": 0.008378267288208008
+    },
+    {
+      "transaction_id": "tx-0003",
+      "node_id": "acct-026",
+      "label": 0,
+      "champion_score": 0.7285429239273071,
+      "challenger_score": 0.6288467049598694,
+      "champion_ms": 25.920916000000016,
+      "challenger_ms": 27.502874999999705,
+      "disagreement": 0.09969621896743774
+    },
+    {
+      "transaction_id": "tx-0004",
+      "node_id": "acct-025",
+      "label": 0,
+      "champion_score": 0.004039021208882332,
+      "challenger_score": 2.9802544304402545e-05,
+      "champion_ms": 25.929709000000134,
+      "challenger_ms": 27.271041999999746,
+      "disagreement": 0.004009218664577929
+    },
+    {
+      "transaction_id": "tx-0005",
+      "node_id": "acct-051",
+      "label": 0,
+      "champion_score": 0.002311518881469965,
+      "challenger_score": 1.8764124368880752e-12,
+      "champion_ms": 25.527749999999738,
+      "challenger_ms": 27.890082999999954,
+      "disagreement": 0.0023115188795935528
+    },
+    {
+      "transaction_id": "tx-0006",
+      "node_id": "acct-005",
+      "label": 0,
+      "champion_score": 0.6350257992744446,
+      "challenger_score": 0.8401064872741699,
+      "champion_ms": 26.727666999999844,
+      "challenger_ms": 27.72320799999939,
+      "disagreement": 0.20508068799972534
+    },
+    {
+      "transaction_id": "tx-0007",
+      "node_id": "acct-041",
+      "label": 0,
+      "champion_score": 0.10251355916261673,
+      "challenger_score": 3.7254572816891596e-05,
+      "champion_ms": 25.846167000000086,
+      "challenger_ms": 27.363041999999282,
+      "disagreement": 0.10247630458979984
+    },
+    {
+      "transaction_id": "tx-0008",
+      "node_id": "acct-012",
+      "label": 0,
+      "champion_score": 4.282472332306497e-07,
+      "challenger_score": 0.0,
+      "champion_ms": 25.597957999999643,
+      "challenger_ms": 27.17579099999945,
+      "disagreement": 4.282472332306497e-07
+    },
+    {
+      "transaction_id": "tx-0009",
+      "node_id": "acct-005",
+      "label": 0,
+      "champion_score": 0.6350257992744446,
+      "challenger_score": 0.8401064872741699,
+      "champion_ms": 25.60541699999952,
+      "challenger_ms": 26.71333400000009,
+      "disagreement": 0.20508068799972534
+    },
+    {
+      "transaction_id": "tx-0010",
+      "node_id": "acct-031",
+      "label": 0,
+      "champion_score": 0.10320427268743515,
+      "challenger_score": 3.2776974023818184e-08,
+      "champion_ms": 25.741416999999878,
+      "challenger_ms": 27.610541999999683,
+      "disagreement": 0.10320423991046113
+    },
+    {
+      "transaction_id": "tx-0011",
+      "node_id": "acct-058",
+      "label": 0,
+      "champion_score": 0.026616372168064117,
+      "challenger_score": 0.2517872750759125,
+      "champion_ms": 26.199000000000083,
+      "challenger_ms": 27.4149579999996,
+      "disagreement": 0.22517090290784836
+    },
+    {
+      "transaction_id": "tx-0012",
+      "node_id": "acct-044",
+      "label": 0,
+      "champion_score": 0.6222172379493713,
+      "challenger_score": 0.8216548562049866,
+      "champion_ms": 26.03795799999986,
+      "challenger_ms": 29.253540999999217,
+      "disagreement": 0.19943761825561523
+    },
+    {
+      "transaction_id": "tx-0013",
+      "node_id": "acct-045",
+      "label": 0,
+      "champion_score": 0.26153382658958435,
+      "challenger_score": 0.7608835697174072,
+      "champion_ms": 25.991374999999373,
+      "challenger_ms": 27.58191700000001,
+      "disagreement": 0.4993497431278229
+    },
+    {
+      "transaction_id": "tx-0014",
+      "node_id": "acct-043",
+      "label": 0,
+      "champion_score": 0.3047625422477722,
+      "challenger_score": 0.6817324161529541,
+      "champion_ms": 26.06987500000013,
+      "challenger_ms": 27.171499999999682,
+      "disagreement": 0.3769698739051819
+    },
+    {
+      "transaction_id": "tx-0015",
+      "node_id": "acct-047",
+      "label": 0,
+      "champion_score": 0.6847051382064819,
+      "challenger_score": 0.763209879398346,
+      "champion_ms": 25.281291999999844,
+      "challenger_ms": 26.97016699999999,
+      "disagreement": 0.07850474119186401
+    },
+    {
+      "transaction_id": "tx-0016",
+      "node_id": "acct-030",
+      "label": 0,
+      "champion_score": 0.36578458547592163,
+      "challenger_score": 0.6911305785179138,
+      "champion_ms": 25.463667000000356,
+      "challenger_ms": 26.804457999999975,
+      "disagreement": 0.3253459930419922
+    },
+    {
+      "transaction_id": "tx-0017",
+      "node_id": "acct-007",
+      "label": 0,
+      "champion_score": 0.4609982669353485,
+      "challenger_score": 0.7933375835418701,
+      "champion_ms": 24.998957999999405,
+      "challenger_ms": 26.6270000000004,
+      "disagreement": 0.3323393166065216
+    },
+    {
+      "transaction_id": "tx-0018",
+      "node_id": "acct-050",
+      "label": 0,
+      "champion_score": 0.5429311394691467,
+      "challenger_score": 0.6496685743331909,
+      "champion_ms": 25.06862500000029,
+      "challenger_ms": 26.778250000000448,
+      "disagreement": 0.10673743486404419
+    },
+    {
+      "transaction_id": "tx-0019",
+      "node_id": "acct-027",
+      "label": 0,
+      "champion_score": 0.57746821641922,
+      "challenger_score": 0.7338705062866211,
+      "champion_ms": 25.14879199999953,
+      "challenger_ms": 26.9615829999994,
+      "disagreement": 0.15640228986740112
+    },
+    {
+      "transaction_id": "tx-0020",
+      "node_id": "acct-030",
+      "label": 0,
+      "champion_score": 0.36578458547592163,
+      "challenger_score": 0.6911305785179138,
+      "champion_ms": 25.2630000000007,
+      "challenger_ms": 26.598791999999705,
+      "disagreement": 0.3253459930419922
+    },
+    {
+      "transaction_id": "tx-0021",
+      "node_id": "acct-022",
+      "label": 0,
+      "champion_score": 0.0032838506158441305,
+      "challenger_score": 1.0530649872345522e-14,
+      "champion_ms": 25.182499999999663,
+      "challenger_ms": 26.873333000000166,
+      "disagreement": 0.0032838506158336
+    },
+    {
+      "transaction_id": "tx-0022",
+      "node_id": "acct-010",
+      "label": 0,
+      "champion_score": 0.6936076879501343,
+      "challenger_score": 0.8105271458625793,
+      "champion_ms": 25.180916000000053,
+      "challenger_ms": 26.55479199999977,
+      "disagreement": 0.11691945791244507
+    },
+    {
+      "transaction_id": "tx-0023",
+      "node_id": "acct-055",
+      "label": 0,
+      "champion_score": 0.7982827425003052,
+      "challenger_score": 0.7291939854621887,
+      "champion_ms": 25.026249999999806,
+      "challenger_ms": 27.220625,
+      "disagreement": 0.06908875703811646
+    },
+    {
+      "transaction_id": "tx-0024",
+      "node_id": "acct-046",
+      "label": 0,
+      "champion_score": 0.6259337067604065,
+      "challenger_score": 0.08146663010120392,
+      "champion_ms": 25.939250000000413,
+      "challenger_ms": 27.230540999999775,
+      "disagreement": 0.5444670766592026
+    },
+    {
+      "transaction_id": "tx-0025",
+      "node_id": "acct-038",
+      "label": 0,
+      "champion_score": 0.2457267940044403,
+      "challenger_score": 0.5578670501708984,
+      "champion_ms": 25.56195799999994,
+      "challenger_ms": 27.359500000000203,
+      "disagreement": 0.31214025616645813
+    },
+    {
+      "transaction_id": "tx-0026",
+      "node_id": "acct-024",
+      "label": 0,
+      "champion_score": 0.18269552290439606,
+      "challenger_score": 0.6638892889022827,
+      "champion_ms": 26.051041000000552,
+      "challenger_ms": 27.78941700000015,
+      "disagreement": 0.48119376599788666
+    },
+    {
+      "transaction_id": "tx-0027",
+      "node_id": "acct-049",
+      "label": 0,
+      "champion_score": 0.7875291109085083,
+      "challenger_score": 0.8215699791908264,
+      "champion_ms": 26.074874999999942,
+      "challenger_ms": 27.619583999999975,
+      "disagreement": 0.034040868282318115
+    },
+    {
+      "transaction_id": "tx-0028",
+      "node_id": "acct-032",
+      "label": 0,
+      "champion_score": 0.03686248138546944,
+      "challenger_score": 0.014342610724270344,
+      "champion_ms": 26.42070899999993,
+      "challenger_ms": 27.355208000000353,
+      "disagreement": 0.022519870661199093
+    },
+    {
+      "transaction_id": "tx-0029",
+      "node_id": "acct-026",
+      "label": 0,
+      "champion_score": 0.7285429239273071,
+      "challenger_score": 0.6288467049598694,
+      "champion_ms": 26.00262500000028,
+      "challenger_ms": 27.259082999999684,
+      "disagreement": 0.09969621896743774
+    },
+    {
+      "transaction_id": "tx-0030",
+      "node_id": "acct-027",
+      "label": 0,
+      "champion_score": 0.57746821641922,
+      "challenger_score": 0.7338705062866211,
+      "champion_ms": 25.738958999999895,
+      "challenger_ms": 27.500834000000474,
+      "disagreement": 0.15640228986740112
+    },
+    {
+      "transaction_id": "tx-0031",
+      "node_id": "acct-013",
+      "label": 0,
+      "champion_score": 0.00012669003626797348,
+      "challenger_score": 2.6323605316790115e-21,
+      "champion_ms": 26.169417000000195,
+      "challenger_ms": 27.472333000000404,
+      "disagreement": 0.00012669003626797348
+    },
+    {
+      "transaction_id": "tx-0032",
+      "node_id": "acct-005",
+      "label": 0,
+      "champion_score": 0.6350257992744446,
+      "challenger_score": 0.8401064872741699,
+      "champion_ms": 25.656416999999543,
+      "challenger_ms": 27.367917000000297,
+      "disagreement": 0.20508068799972534
+    },
+    {
+      "transaction_id": "tx-0033",
+      "node_id": "acct-033",
+      "label": 0,
+      "champion_score": 0.23707148432731628,
+      "challenger_score": 0.7053347229957581,
+      "champion_ms": 26.184332999999782,
+      "challenger_ms": 27.23458299999937,
+      "disagreement": 0.4682632386684418
+    },
+    {
+      "transaction_id": "tx-0034",
+      "node_id": "acct-053",
+      "label": 0,
+      "champion_score": 0.1823865920305252,
+      "challenger_score": 0.5201345086097717,
+      "champion_ms": 25.704499999999797,
+      "challenger_ms": 27.46241699999974,
+      "disagreement": 0.3377479165792465
+    },
+    {
+      "transaction_id": "tx-0035",
+      "node_id": "acct-003",
+      "label": 0,
+      "champion_score": 0.012026077136397362,
+      "challenger_score": 2.5932988154686575e-22,
+      "champion_ms": 26.654125000000306,
+      "challenger_ms": 27.868125000000354,
+      "disagreement": 0.012026077136397362
+    },
+    {
+      "transaction_id": "tx-0036",
+      "node_id": "acct-051",
+      "label": 0,
+      "champion_score": 0.002311518881469965,
+      "challenger_score": 1.8764124368880752e-12,
+      "champion_ms": 26.00699999999989,
+      "challenger_ms": 27.755749999999857,
+      "disagreement": 0.0023115188795935528
+    },
+    {
+      "transaction_id": "tx-0037",
+      "node_id": "acct-049",
+      "label": 0,
+      "champion_score": 0.7875291109085083,
+      "challenger_score": 0.8215699791908264,
+      "champion_ms": 26.007541000000245,
+      "challenger_ms": 27.347583000000064,
+      "disagreement": 0.034040868282318115
+    },
+    {
+      "transaction_id": "tx-0038",
+      "node_id": "acct-016",
+      "label": 0,
+      "champion_score": 0.8069759011268616,
+      "challenger_score": 0.7040745615959167,
+      "champion_ms": 25.703709000000075,
+      "challenger_ms": 27.41024999999997,
+      "disagreement": 0.10290133953094482
+    },
+    {
+      "transaction_id": "tx-0039",
+      "node_id": "acct-037",
+      "label": 0,
+      "champion_score": 5.9862406487809494e-05,
+      "challenger_score": 3.5418734461938016e-23,
+      "champion_ms": 25.355625000000437,
+      "challenger_ms": 26.536667000000236,
+      "disagreement": 5.9862406487809494e-05
+    }
+  ],
+  "promotion": "challenger does not replace champion automatically; explicit governance transition required",
+  "limitations": "Synthetic replay only; no operational outcome timing claim."
+}

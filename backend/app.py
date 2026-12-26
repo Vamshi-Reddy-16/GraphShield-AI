@@ -6,7 +6,7 @@ from typing import Union
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
 from backend.core import agents, redis_jobs
@@ -22,6 +22,8 @@ from backend.core.knowledge import graph_neighborhood as knowledge_neighborhood
 from backend.core.knowledge import health as knowledge_health
 from backend.core.knowledge import search as knowledge_search
 from backend.core.monitoring import monitor
+from backend.core.pdf_reports import investigation as investigation_pdf
+from backend.core.pdf_reports import research as research_pdf
 from backend.core.postgres import health as postgres_health
 from backend.core.replay import replay_events
 from backend.core.semantic import health as semantic_health
@@ -405,6 +407,22 @@ def temporal_gnn_report():
     return __import__("json").loads(path.read_text())
 
 
+@app.get("/v1/experiments/graphrag-evaluation")
+def graphrag_evaluation_report():
+    path = REPORT_DIR / "graphrag_evaluation.json"
+    if not path.exists():
+        raise HTTPException(404, "Graph RAG evaluation has not been run")
+    return __import__("json").loads(path.read_text())
+
+
+@app.get("/v1/evaluation/continuous")
+def continuous_evaluation_report():
+    path = REPORT_DIR / "continuous_evaluation.json"
+    if not path.exists():
+        raise HTTPException(404, "continuous evaluation has not been run")
+    return __import__("json").loads(path.read_text())
+
+
 @app.get("/v1/experiments/scalability")
 def scalability_report():
     path = REPORT_DIR / "scalability_benchmark.json"
@@ -656,6 +674,34 @@ def case_event_route(case_id: str, project_id: str = Query("local-demo", min_len
     if get_case(case_id, project_id) is None:
         raise HTTPException(404, "case not found")
     return {"items": case_events(case_id, project_id)}
+
+
+@app.get("/v1/cases/{case_id}/report.pdf")
+def case_report_pdf(case_id: str, request: Request, project_id: str = Query("local-demo", min_length=1, max_length=128)):
+    require_review_actor(request)
+    case = get_case(case_id, project_id)
+    if case is None:
+        raise HTTPException(404, "case not found")
+    try:
+        content = investigation_pdf(case, case_events(case_id, project_id))
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return Response(content=content, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{case_id}.pdf"'})
+
+
+@app.get("/v1/reports/research.pdf")
+def research_report_pdf(request: Request):
+    require_review_actor(request)
+    payload = {}
+    for name in ("v3_graph_research", "heterogeneous_synthetic", "link_prediction_synthetic", "graphrag_evaluation", "continuous_evaluation"):
+        path = REPORT_DIR / f"{name}.json"
+        if path.exists():
+            payload[name] = __import__("json").loads(path.read_text())
+    try:
+        content = research_pdf(payload)
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return Response(content=content, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="graphshield-v3-research.pdf"'})
 
 
 @app.post("/v1/copilot/query")

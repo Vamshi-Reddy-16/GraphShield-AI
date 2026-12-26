@@ -19,6 +19,7 @@ dependencies = [
   "scikit-learn>=1.2,<2",
   "networkx>=3.0,<4",
   "argon2-cffi>=23,<26",
+  "reportlab>=4,<5",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +30,7 @@ workers = ["redis>=5,<6"]
 postgres = ["sqlalchemy>=2,<3", "psycopg[binary]>=3,<4"]
 xai = ["shap>=0.45,<1"]
 semantic = ["sentence-transformers>=3,<4"]
+pdf = ["reportlab>=4,<5"]
 kafka = ["kafka-python>=2,<3"]
 advanced = ["xgboost==2.1.4", "lightgbm==4.5.0", "catboost==1.2.8"]
 tracking = ["mlflow==2.20.3", "dvc==3.59.1", "pathspec==0.12.1", "optuna==4.2.1"]
