@@ -61,6 +61,11 @@ def test_model_contract_and_local_job_lifecycle(monkeypatch):
         gnn = client.post("/v1/inference", json={"model_id": "synthetic-graphsage-v1", "node_id": "acct-001"})
         assert gnn.status_code == 200
         assert gnn.json()["graph_context"]["mode"] == "full_snapshot"
+        batch = client.post(
+            "/v1/inference/batch",
+            json={"requests": [{"model_id": "synthetic-logistic-v1", "transaction_id": "tx-0001"}, {"model_id": "synthetic-graphsage-v1", "node_id": "acct-001"}]},
+        )
+        assert batch.status_code == 200 and batch.json()["count"] == 2
     else:
         assert gnn_health.json()["available"] is False
     response = client.post(

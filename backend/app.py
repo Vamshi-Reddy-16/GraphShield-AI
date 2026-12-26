@@ -110,6 +110,10 @@ class InferenceRequest(BaseModel):
     context_limit: int = Field(default=50, ge=1, le=100)
 
 
+class BatchInferenceRequest(BaseModel):
+    requests: list[InferenceRequest] = Field(min_length=1, max_length=100)
+
+
 class RegisterRequest(BaseModel):
     email: str = Field(min_length=3, max_length=256)
     password: str = Field(min_length=12, max_length=256)
@@ -426,6 +430,12 @@ def model_registry():
     return {
         "items": [
             {
+                "id": "synthetic-logistic-v1",
+                "state": "active_offline_demo" if artifact_health()["available"] else "unavailable",
+                "serving_capable": artifact_health()["available"],
+                "reason": None if artifact_health()["available"] else artifact_health()["reason"],
+            },
+            {
                 "id": "amlsim-classical-benchmark",
                 "state": "measured",
                 "serving_capable": False,
@@ -496,6 +506,29 @@ def inference(payload: InferenceRequest):
     except ArtifactError as exc:
         monitor.record(payload.model_id, 0, "unavailable_or_invalid")
         raise HTTPException(503, str(exc)) from exc
+
+
+@app.post("/v1/inference/batch")
+def batch_inference(payload: BatchInferenceRequest):
+    results = []
+    for item in payload.requests:
+        try:
+            if item.model_id == "synthetic-graphsage-v1":
+                if not item.node_id:
+                    raise HTTPException(422, "node_id is required for graph model inference")
+                result = infer_gnn(item.node_id, item.observation_cutoff, item.context_depth, item.context_limit)
+            elif item.model_id == "synthetic-logistic-v1":
+                if not item.transaction_id:
+                    raise HTTPException(422, "transaction_id is required for classical model inference")
+                result = timed_infer(item.transaction_id)
+            else:
+                raise HTTPException(404, "requested model is unavailable; no substitution performed")
+            monitor.record(item.model_id, result["inference_ms"])
+            results.append(result)
+        except ArtifactError as exc:
+            monitor.record(item.model_id, 0, "unavailable_or_invalid")
+            raise HTTPException(503, str(exc)) from exc
+    return {"items": results, "count": len(results)}
 
 
 @app.get("/v1/reviews")
