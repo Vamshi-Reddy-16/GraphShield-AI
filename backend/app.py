@@ -49,6 +49,7 @@ from backend.core.storage import (
     update_case,
     update_review,
 )
+from backend.core.telemetry import instrument_app
 from backend.core.trust import assess as assess_evidence
 from backend.core.trust import validate_citations
 from graph.repository import configured_repository
@@ -57,7 +58,7 @@ from scripts.build_serving_suite import ARCHITECTURES
 
 logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","message":"%(message)s"}')
 app = FastAPI(
-    title="GraphShield-AI", version="4.0.0", description="Research-only fraud intelligence API"
+    title="GraphShield-AI", version="4.1.0", description="Research-only fraud intelligence API"
 )
 app.add_middleware(
     CORSMiddleware,
@@ -71,6 +72,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+TELEMETRY_STATUS = instrument_app(app)
 
 
 def require_api_key(request: Request):
@@ -240,6 +242,11 @@ def health():
 @app.get("/metrics", response_class=PlainTextResponse)
 def metrics():
     return monitor.prometheus()
+
+
+@app.get("/v1/system/telemetry")
+def telemetry_status():
+    return {"service": "graphshield-api", "telemetry": TELEMETRY_STATUS, "privacy": "request bodies and identifiers are excluded"}
 
 
 @app.get("/ready")

@@ -243,6 +243,14 @@ def test_v4_graph_rag_abstains_on_unsupported_query():
     assert body["answerability"]["reason"] == "insufficient_corpus_support"
 
 
+def test_v41_telemetry_status_is_explicit_and_safe():
+    response = TestClient(app).get("/v1/system/telemetry")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["telemetry"]["available"] is False
+    assert "identifiers" in body["privacy"]
+
+
 def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
     client = TestClient(app)
     event = {"event_id": "evt-test-1", "transaction_id": "tx-0001", "node_id": "acct-001"}

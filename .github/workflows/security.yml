@@ -1,0 +1,35 @@
+name: security-supply-chain
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["pyproject.toml", "frontend/package*.json", "Dockerfile", "frontend/Dockerfile", ".github/workflows/security.yml"]
+
+permissions: {contents: read}
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python -m pip install --upgrade pip pip-audit cyclonedx-bom
+      - run: python -m pip install -e .
+      - name: Python dependency audit
+        run: pip-audit --format json --output /tmp/pip-audit.json || true
+      - name: Python SBOM
+        run: cyclonedx-py environment --output-format json --output-file /tmp/python-sbom.json
+      - name: Node dependency audit and SBOM
+        working-directory: frontend
+        run: |
+          npm audit --audit-level=high --json > /tmp/npm-audit.json || true
+          npx --yes @cyclonedx/cyclonedx-npm --output-format json --output-file /tmp/node-sbom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphshield-security-reports
+          path: /tmp/*-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphshield-sbom
+          path: /tmp/*-sbom.json

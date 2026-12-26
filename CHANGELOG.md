@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.1.0 - 2026-12-26
+
+- Added an optional Prometheus/Grafana Compose observability profile with health checks,
+  bounded retention and provisioned dashboards.
+- Added guarded OpenTelemetry FastAPI instrumentation and an explicit telemetry status API.
+- Added disposable kind, Terraform validation, and dependency/SBOM hosted workflows.
+- Added non-destructive SQLite backup, checksum and integrity verification.
+
+Infrastructure workflows remain separate from standard offline verification. They do not
+provision paid resources or claim production cloud deployment.
+
 ## v4.0.0 - 2026-12-26
 
 - Added deterministic evidence sufficiency and citation validation to Graph RAG.

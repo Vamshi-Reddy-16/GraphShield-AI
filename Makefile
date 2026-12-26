@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph setup-postgres setup-xai setup-embeddings build-knowledge-index semantic-search-smoke evaluate-graphrag continuous-evaluation generate-research-pdf graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke kafka-smoke hetero-research link-research transformer-research v3-research
+.PHONY: setup setup-graph setup-postgres setup-xai setup-embeddings build-knowledge-index semantic-search-smoke evaluate-graphrag continuous-evaluation generate-research-pdf graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke kafka-smoke hetero-research link-research transformer-research v3-research backup-verify telemetry-smoke
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -166,4 +166,10 @@ mlops-smoke:
 
 dvc-repro:
 	DVC_SITE_CACHE_DIR=.dvc/site-cache $(PYTHON) -m dvc repro && DVC_SITE_CACHE_DIR=.dvc/site-cache $(PYTHON) -m dvc status && DVC_SITE_CACHE_DIR=.dvc/site-cache $(PYTHON) -m dvc dag
+
+backup-verify:
+	$(PYTHON) scripts/backup_verify.py
+
+telemetry-smoke:
+	$(PYTHON) -c "from backend.app import app; from fastapi.testclient import TestClient; print(TestClient(app).get('/v1/system/telemetry').json())"
 

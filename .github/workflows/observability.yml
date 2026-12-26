@@ -1,0 +1,40 @@
+name: observability-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["docker-compose.yml", "infra/**", "backend/core/monitoring.py", "backend/app.py"]
+
+permissions: {contents: read}
+
+jobs:
+  prometheus-grafana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+      - run: docker compose --profile observability up --build -d
+      - name: Wait for services
+        run: |
+          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:8000/health
+          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:9090/-/ready
+          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:3000/api/health
+      - name: Generate synthetic traffic
+        run: |
+          curl --fail http://127.0.0.1:8000/ready
+          curl --fail http://127.0.0.1:8000/metrics
+          sleep 20
+      - name: Verify Prometheus scrape and query
+        run: |
+          curl --fail http://127.0.0.1:9090/api/v1/targets | tee /tmp/targets.json
+          grep -q '"health":"up"' /tmp/targets.json
+          curl --fail --get http://127.0.0.1:9090/api/v1/query --data-urlencode 'query=graphshield_http_requests_total' | grep -q 'success'
+      - name: Verify Grafana datasource and dashboard API
+        run: |
+          curl --fail -u admin:local-only-password http://127.0.0.1:3000/api/datasources/name/GraphShield%20Prometheus
+          curl --fail -u admin:local-only-password http://127.0.0.1:3000/api/search | grep -q 'GraphShield Overview'
+      - if: always()
+        run: docker compose --profile observability logs --no-color
+      - if: always()
+        run: docker compose --profile observability down -v

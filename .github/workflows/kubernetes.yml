@@ -1,0 +1,31 @@
+name: kubernetes-runtime
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["infra/k8s/**", "Dockerfile", "frontend/Dockerfile", ".github/workflows/kubernetes.yml"]
+
+permissions: {contents: read}
+
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1.10.0
+        with: {version: v0.24.0}
+      - run: docker build -t graphshield-ai-backend:local .
+      - run: docker build -t graphshield-ai-frontend:local frontend
+      - run: kind load docker-image graphshield-ai-backend:local graphshield-ai-frontend:local
+      - run: kubectl apply -k infra/k8s/base
+      - run: kubectl -n graphshield rollout status deployment/graphshield-backend --timeout=180s
+      - run: kubectl -n graphshield rollout status deployment/graphshield-frontend --timeout=180s
+      - name: Verify service routing and inference
+        run: |
+          kubectl -n graphshield port-forward service/graphshield-backend 18000:8000 >/tmp/graphshield-port-forward.log 2>&1 &
+          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:18000/health
+          curl --fail http://127.0.0.1:18000/v1/models
+          curl --fail -X POST http://127.0.0.1:18000/v1/inference -H 'content-type: application/json' -d '{"model_id":"synthetic-graphsage-v1","node_id":"acct-001"}'
+      - if: always()
+        run: kubectl -n graphshield get pods,events -o wide

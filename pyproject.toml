@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphshield-ai"
-version = "4.0.0"
+version = "4.1.0"
 description = "Explainable financial fraud detection and graph intelligence platform"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -34,6 +34,7 @@ pdf = ["reportlab>=4,<5"]
 kafka = ["kafka-python>=2,<3"]
 advanced = ["xgboost==2.1.4", "lightgbm==4.5.0", "catboost==1.2.8"]
 tracking = ["mlflow==2.20.3", "dvc==3.59.1", "pathspec==0.12.1", "optuna==4.2.1"]
+observability = ["opentelemetry-api>=1.25,<2", "opentelemetry-sdk>=1.25,<2", "opentelemetry-instrumentation-fastapi>=0.46b0,<1", "opentelemetry-exporter-otlp-proto-http>=1.25,<2"]
 
 [project.scripts]
 graphshield = "backend.cli:main"

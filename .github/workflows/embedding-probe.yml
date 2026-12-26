@@ -1,0 +1,36 @@
+name: optional-transformer-embedding-probe
+
+on:
+  workflow_dispatch:
+
+permissions: {contents: read}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python -m pip install -e '.[semantic]'
+      - name: Attempt authorized public model acquisition
+        run: |
+          python - <<'PY' | tee /tmp/embedding-probe.json
+          import json, time
+          result = {"model_id": "sentence-transformers/all-MiniLM-L6-v2", "status": "unavailable"}
+          started = time.perf_counter()
+          try:
+              from sentence_transformers import SentenceTransformer
+              model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+              vectors = model.encode(["GraphShield synthetic retrieval probe"], normalize_embeddings=True)
+              result.update({"status": "available", "dimensions": int(vectors.shape[1]), "runtime_ms": (time.perf_counter() - started) * 1000, "device": str(model.device)})
+          except Exception as exc:
+              result.update({"error_type": type(exc).__name__, "error": str(exc)[:300]})
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transformer-embedding-probe
+          path: /tmp/embedding-probe.json
