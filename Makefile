@@ -77,7 +77,7 @@ worker-smoke:
 	GRAPHSHIELD_JOB_BACKEND=redis $(PYTHON) -m pytest -q tests/test_redis_worker.py
 
 postgres-smoke:
-	$(PYTHON) -c "from backend.core.postgres import health; print(health())"
+	$(PYTHON) scripts/postgres_smoke.py
 
 demo: data build-artifacts train evaluate
 
