@@ -14,8 +14,8 @@ def main():
     processed = transport.consume_one(lambda item: {"transaction_id": item.transaction_id, "simulated": True})
     if not processed or processed["status"] != "completed":
         raise SystemExit("Kafka-compatible event was not consumed")
-    duplicate = transport._seen.add(event.event_id)
-    print({"published": published, "processed": processed, "delivery": "at_least_once_with_consumer_deduplication", "duplicate_tracking": duplicate is None})
+    duplicate_result = transport.consume_one(lambda item: {"transaction_id": item.transaction_id})
+    print({"published": published, "processed": processed, "duplicate": duplicate_result, "delivery": "at_least_once_with_consumer_deduplication"})
 
 
 if __name__ == "__main__":

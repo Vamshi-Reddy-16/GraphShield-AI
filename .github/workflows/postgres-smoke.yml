@@ -33,6 +33,10 @@ jobs:
         env:
           DATABASE_URL: postgresql+psycopg://postgres:test-password@127.0.0.1:5432/graphshield
         run: python scripts/postgres_smoke.py
+      - name: Reset disposable schema for application repository test
+        env:
+          PGPASSWORD: test-password
+        run: psql -h 127.0.0.1 -U postgres -d graphshield -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
       - name: Verify application repositories against PostgreSQL
         env:
           DATABASE_URL: postgresql+psycopg://postgres:test-password@127.0.0.1:5432/graphshield

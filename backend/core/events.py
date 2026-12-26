@@ -72,7 +72,7 @@ class KafkaEventTransport:
         except ImportError as exc:  # pragma: no cover - optional integration
             raise RuntimeError("Kafka transport unavailable; install the kafka optional extra") from exc
         self._producer = KafkaProducer(bootstrap_servers=bootstrap_servers, value_serializer=lambda value: value.model_dump_json().encode())
-        self._consumer = KafkaConsumer(topic, bootstrap_servers=bootstrap_servers, group_id=group_id, auto_offset_reset="latest", enable_auto_commit=False, value_deserializer=lambda value: TransactionObserved.model_validate_json(value.decode()))
+        self._consumer = KafkaConsumer(topic, bootstrap_servers=bootstrap_servers, group_id=group_id, auto_offset_reset="earliest", enable_auto_commit=False, value_deserializer=lambda value: TransactionObserved.model_validate_json(value.decode()))
         self.topic = topic
         self._seen: set[str] = set()
 
