@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import app
@@ -192,3 +193,15 @@ def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
     assert first.status_code == 202 and first.json()["status"] in {"completed", "accepted"}
     assert second.json()["status"] == "duplicate"
     assert client.get("/v1/events").json()["counts"]["duplicates"] >= 1
+
+
+def test_shap_classical_explanation_contract():
+    pytest.importorskip("shap")
+    write_fixture(DATA_DIR / "synthetic_ci_fixture.csv")
+    build_artifact()
+    response = TestClient(app).post("/v1/explanations/classical", json={"transaction_id": "tx-0001"})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["method"] == "SHAP LinearExplainer"
+    assert payload["model_version"] == "1.0.0"
+    assert len(payload["feature_contributions"]) == 3

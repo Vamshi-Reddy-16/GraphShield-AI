@@ -7,6 +7,11 @@ from backend.core.config import ROOT
 DB_PATH = ROOT / "data" / "graphshield.sqlite3"
 
 
+def _pg():
+    from backend.core import postgres_store
+    return postgres_store if postgres_store.enabled() else None
+
+
 def connect():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -33,6 +38,8 @@ def connect():
 
 
 def create_review(review_id, transaction_id, dataset_id, state, note):
+    if pg := _pg():
+        return pg.create_review(review_id, transaction_id, dataset_id, state, note)
     now = datetime.now(timezone.utc).isoformat()
     conn = connect()
     conn.execute(
@@ -48,6 +55,8 @@ def create_review(review_id, transaction_id, dataset_id, state, note):
 
 
 def update_review(review_id, state, note):
+    if pg := _pg():
+        return pg.update_review(review_id, state, note)
     now = datetime.now(timezone.utc).isoformat()
     conn = connect()
     cur = conn.execute(
@@ -64,6 +73,8 @@ def update_review(review_id, state, note):
 
 
 def list_reviews(limit):
+    if pg := _pg():
+        return pg.list_reviews(limit)
     conn = connect()
     rows = [
         dict(x)
@@ -77,6 +88,8 @@ CASE_STATES = {"OPEN", "UNDER_REVIEW", "NEEDS_EVIDENCE", "RESOLVED", "DISMISSED"
 
 
 def create_case(case_id, project_id, title, node_id, dataset_id, status, priority, tags, evidence, assigned_to=None):
+    if pg := _pg():
+        return pg.create_case(case_id, project_id, title, node_id, dataset_id, status, priority, tags, evidence, assigned_to)
     if status not in CASE_STATES:
         raise ValueError("invalid case state")
     now = datetime.now(timezone.utc).isoformat()
@@ -94,6 +107,8 @@ def create_case(case_id, project_id, title, node_id, dataset_id, status, priorit
 
 
 def list_cases(project_id, limit=50, offset=0):
+    if pg := _pg():
+        return pg.list_cases(project_id, limit, offset)
     conn = connect()
     rows = [dict(row) for row in conn.execute("SELECT * FROM cases WHERE project_id=? ORDER BY updated_at DESC LIMIT ? OFFSET ?", (project_id, limit, offset))]
     conn.close()
@@ -104,6 +119,8 @@ def list_cases(project_id, limit=50, offset=0):
 
 
 def get_case(case_id, project_id):
+    if pg := _pg():
+        return pg.get_case(case_id, project_id)
     conn = connect()
     row = conn.execute("SELECT * FROM cases WHERE case_id=? AND project_id=?", (case_id, project_id)).fetchone()
     conn.close()
@@ -116,6 +133,8 @@ def get_case(case_id, project_id):
 
 
 def update_case(case_id, project_id, status, note, actor):
+    if pg := _pg():
+        return pg.update_case(case_id, project_id, status, note, actor)
     if status not in CASE_STATES:
         raise ValueError("invalid case state")
     now = datetime.now(timezone.utc).isoformat()
@@ -129,6 +148,8 @@ def update_case(case_id, project_id, status, note, actor):
 
 
 def case_events(case_id, project_id):
+    if pg := _pg():
+        return pg.case_events(case_id, project_id)
     conn = connect()
     exists = conn.execute("SELECT 1 FROM cases WHERE case_id=? AND project_id=?", (case_id, project_id)).fetchone()
     rows = [dict(row) for row in conn.execute("SELECT * FROM case_events WHERE case_id=? ORDER BY event_id", (case_id,))] if exists else []
@@ -142,6 +163,8 @@ MODEL_STATES = {"EXPERIMENTAL", "CANDIDATE", "VALIDATED", "CHAMPION", "CHALLENGE
 
 
 def register_model(model_id, version, architecture, dataset_id, artifact_sha256, feature_schema, validation_evidence, mlflow_run_id=None, actor="local_demo"):
+    if pg := _pg():
+        return pg.register_model(model_id, version, architecture, dataset_id, artifact_sha256, feature_schema, validation_evidence, mlflow_run_id, actor)
     now = datetime.now(timezone.utc).isoformat()
     conn = connect()
     conn.execute(
@@ -154,6 +177,8 @@ def register_model(model_id, version, architecture, dataset_id, artifact_sha256,
 
 
 def list_model_records():
+    if pg := _pg():
+        return pg.list_model_records()
     conn = connect()
     rows = [dict(row) for row in conn.execute("SELECT * FROM model_records ORDER BY updated_at DESC")]
     conn.close()
@@ -164,6 +189,8 @@ def list_model_records():
 
 
 def transition_model(model_id, state, actor="local_demo"):
+    if pg := _pg():
+        return pg.transition_model(model_id, state, actor)
     if state not in MODEL_STATES:
         raise ValueError("invalid model lifecycle state")
     now = datetime.now(timezone.utc).isoformat()
@@ -182,6 +209,8 @@ def transition_model(model_id, state, actor="local_demo"):
 
 
 def model_events(model_id):
+    if pg := _pg():
+        return pg.model_events(model_id)
     conn = connect()
     rows = [dict(row) for row in conn.execute("SELECT * FROM model_events WHERE model_id=? ORDER BY event_id", (model_id,))]
     conn.close()

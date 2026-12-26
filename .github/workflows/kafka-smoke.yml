@@ -1,0 +1,35 @@
+name: kafka-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['backend/core/events.py', 'scripts/kafka_smoke.py', 'pyproject.toml']
+
+permissions: {contents: read}
+
+jobs:
+  kafka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      broker:
+        image: redpandadata/redpanda:v24.3.1
+        ports:
+          - 9092:9092
+        options: >-
+          --health-cmd "curl -fsS http://localhost:9644/v1/status/ready"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+        env:
+          REDPANDA_NODE_ID: 0
+          REDPANDA_SEEDS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -e '.[kafka]'
+      - name: Produce and consume a synthetic event
+        env:
+          GRAPHSHIELD_KAFKA_BOOTSTRAP: 127.0.0.1:9092
+        run: python scripts/kafka_smoke.py

@@ -44,8 +44,14 @@ tag. Measurements are local or hosted only when explicitly stated.
   states; monitoring now reports per-model status counts and score samples.
 - Typed, idempotent local `TransactionObserved` event transport with bounded
   retention, duplicate detection, synthetic GNN scoring and event metrics.
-- Optional PostgreSQL SQLAlchemy health capability is exposed with an honest
-  `health_probe_only` scope; SQLite remains the supported application store.
+- Optional PostgreSQL SQLAlchemy Core persistence covers users, sessions,
+  reviews, cases, case events, model registry records, and job records. SQLite
+  remains the supported offline default.
+- Optional Kafka-compatible producer/consumer adapter has a hosted Redpanda
+  smoke workflow. Delivery is at-least-once with consumer-side duplicate
+  tracking; exactly-once is not claimed.
+- Actual SHAP `LinearExplainer` execution is exposed through the classical
+  explanation API and React workspace.
 - 24 backend tests, 2 optional skips, Ruff, frontend unit tests, production
   build, and diff check passed locally after the integration changes.
 
@@ -67,20 +73,20 @@ The public serving artifacts are trained only on the deterministic synthetic
 fixture.  Historical AMLSim and Elliptic measurements remain research-only and
 are not inherited by these artifacts.  Neo4j and Redis have hosted service
 verification.  PostgreSQL is optional and currently limited to a safe health
-probe; full repository parity is not claimed.  Kafka-compatible broker
-execution and external Gemini calls are not enabled.  The default event
-transport is a deterministic local implementation with idempotency and bounded
-retention.
+  core application repositories are service-tested. Kafka-compatible broker
+  execution is optional and the default event transport remains deterministic
+  local processing. External Gemini calls are not enabled.
 
 ## Explicitly unavailable or not yet verified
 
 - Neo4j service-backed execution: optional adapter exists; no local Neo4j runtime.
-- Kafka-compatible broker: not enabled; deterministic local event transport is
-  implemented and verified instead.
-- PostgreSQL persistence parity: SQLite remains the supported local store.
+- Kafka-compatible broker: optional service mode; deterministic local event
+  transport remains the offline fallback.
+- PostgreSQL full enterprise parity is not claimed; core application records
+  are covered by the optional SQLAlchemy store.
 - External Gemini provider: intentionally not configured; local assistant works without keys.
-- SHAP is not configured as a serving dependency. GNNExplainer is executed for
-  the supported synthetic GNN path and remains bounded research evidence.
+- SHAP is optional. GNNExplainer is executed for the supported synthetic GNN
+  path and remains bounded research evidence.
 
 ## Hosted verification
 

@@ -43,6 +43,13 @@ local evidence assistant with no external provider or credential requirement.
 See [docs/v2-architecture.md](docs/v2-architecture.md) and the
 [v2 implementation ledger](docs/v2-implementation-ledger.md).
 
+The v2 serving suite includes independently loaded synthetic GCN, GraphSAGE,
+GATv2, PNA and TransformerConv artifacts with checksum validation. The
+explanation API supports bounded GNNExplainer and optional SHAP explanations
+for the trusted synthetic logistic artifact. PostgreSQL persistence and a
+Kafka-compatible event transport are optional service modes; SQLite and the
+deterministic local event transport remain the offline defaults.
+
 ## Graph research benchmark
 
 ```bash

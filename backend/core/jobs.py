@@ -52,6 +52,7 @@ class LocalJobManager:
             self._jobs[job.job_id] = job
             if idempotency_key:
                 self._keys[idempotency_key] = job.job_id
+        self._persist(job, {"start": start, "limit": limit})
         job.future = self._executor.submit(self._run, job.job_id, start, limit)
         return job
 
@@ -59,15 +60,30 @@ class LocalJobManager:
         with self._lock:
             job = self._jobs[job_id]
             job.status = "running"
+        self._persist(job, {"start": start, "limit": limit})
         try:
             result = {"events": replay_events(start, limit), "start": start, "limit": limit, "simulated": True}
             with self._lock:
                 job.status = "completed"
                 job.result = result
+            self._persist(job, {"start": start, "limit": limit}, result=result)
         except (RuntimeError, ValueError, OSError) as exc:
             with self._lock:
                 job.status = "failed"
                 job.error = f"job execution failed: {type(exc).__name__}"
+            self._persist(job, {"start": start, "limit": limit}, error=job.error)
+
+    @staticmethod
+    def _persist(job, payload, result=None, error=None):
+        try:
+            from backend.core import postgres_store
+            if postgres_store.enabled():
+                if result is None and error is None and job.status == "queued":
+                    postgres_store.job_save(job.job_id, job.task, job.status, payload, idempotency_key=job.idempotency_key, created_at=job.created_at)
+                else:
+                    postgres_store.job_update(job.job_id, job.status, result=result, error=error)
+        except (ImportError, RuntimeError, OSError):
+            pass
 
     def get(self, job_id: str) -> Job | None:
         with self._lock:

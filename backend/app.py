@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from backend.core import redis_jobs
 from backend.core.auth import csrf_valid, login, register, revoke, session
+from backend.core.classical_explanations import explain_logistic
 from backend.core.config import DATA_DIR, REPORT_DIR
 from backend.core.copilot import answer as copilot_answer
 from backend.core.drift import psi
@@ -163,6 +164,10 @@ class ExplanationRequest(BaseModel):
     node_id: str = Field(min_length=1, max_length=128)
     observation_cutoff: Union[str, None] = Field(default=None, max_length=64)
     epochs: int = Field(default=10, ge=1, le=30)
+
+
+class ClassicalExplanationRequest(BaseModel):
+    transaction_id: str = Field(min_length=1, max_length=128)
 
 
 class ModelRegistrationRequest(BaseModel):
@@ -646,6 +651,14 @@ def gnn_explanation(payload: ExplanationRequest):
         raise HTTPException(404, "requested explanation model is unavailable")
     try:
         return explain_gnn(payload.node_id, cutoff=payload.observation_cutoff, epochs=payload.epochs, model_id=payload.model_id)
+    except ArtifactError as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
+@app.post("/v1/explanations/classical")
+def classical_explanation(payload: ClassicalExplanationRequest):
+    try:
+        return explain_logistic(payload.transaction_id)
     except ArtifactError as exc:
         raise HTTPException(503, str(exc)) from exc
 

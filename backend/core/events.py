@@ -61,3 +61,37 @@ class LocalEventTransport:
 
 
 events = LocalEventTransport()
+
+
+class KafkaEventTransport:
+    """Optional Kafka-compatible transport with at-least-once consumption."""
+
+    def __init__(self, bootstrap_servers: str, topic: str = "graphshield.transaction.observed", group_id: str = "graphshield-worker"):
+        try:
+            from kafka import KafkaConsumer, KafkaProducer
+        except ImportError as exc:  # pragma: no cover - optional integration
+            raise RuntimeError("Kafka transport unavailable; install the kafka optional extra") from exc
+        self._producer = KafkaProducer(bootstrap_servers=bootstrap_servers, value_serializer=lambda value: value.model_dump_json().encode())
+        self._consumer = KafkaConsumer(topic, bootstrap_servers=bootstrap_servers, group_id=group_id, auto_offset_reset="latest", enable_auto_commit=False, value_deserializer=lambda value: TransactionObserved.model_validate_json(value.decode()))
+        self.topic = topic
+        self._seen: set[str] = set()
+
+    def publish(self, event: TransactionObserved):
+        future = self._producer.send(self.topic, event)
+        metadata = future.get(timeout=10)
+        self._producer.flush()
+        return {"event_id": event.event_id, "status": "published", "transport": "kafka_compatible", "partition": metadata.partition, "offset": metadata.offset}
+
+    def consume_one(self, processor):
+        records = self._consumer.poll(timeout_ms=5000, max_records=1)
+        for messages in records.values():
+            for message in messages:
+                event = message.value
+                if event.event_id in self._seen:
+                    self._consumer.commit()
+                    return {"event_id": event.event_id, "status": "duplicate"}
+                result = processor(event)
+                self._seen.add(event.event_id)
+                self._consumer.commit()
+                return {"event_id": event.event_id, "status": "completed", "processing": result}
+        return None

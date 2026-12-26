@@ -1,0 +1,20 @@
+name: xai-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['backend/core/classical_explanations.py', 'backend/app.py', 'tests/test_api.py', 'pyproject.toml']
+
+permissions: {contents: read}
+
+jobs:
+  shap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -e '.[dev,xai]'
+      - run: python -m backend.cli data
+      - run: python -m pytest -q tests/test_api.py -k shap

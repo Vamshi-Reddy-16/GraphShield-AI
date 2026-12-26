@@ -12,5 +12,7 @@
 | API review persistence | yes | yes | yes | SQLite immutable event rows |
 | React workstation | yes | build/test | no | Browser host unavailable in this environment |
 | Playwright/screenshots | no | no | no | Not claimed; browser access host unavailable |
-| Kafka/Redis | no | no | no | Optional services remain unavailable |
+| Redis independent worker | yes | yes | service workflow | At-least-once semantics |
+| Kafka-compatible events | yes | optional service workflow | service workflow | Redpanda smoke; no exactly-once claim |
+| PostgreSQL core repositories | yes | optional service workflow | service workflow | SQLAlchemy Core store; SQLite remains default |
 
