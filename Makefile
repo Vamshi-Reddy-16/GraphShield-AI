@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn validate-serving-artifacts benchmark-inference serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -43,11 +43,20 @@ build-artifacts: data
 train-serving-gnn: data
 	$(PYTHON) scripts/build_gnn_serving_artifacts.py
 
+train-serving-suite: data
+	$(PYTHON) scripts/build_serving_suite.py
+
 validate-serving-artifacts: build-artifacts train-serving-gnn
 	$(PYTHON) -c "from backend.core.serving import artifact_health, gnn_artifact_health; print({'classical': artifact_health(), 'graph': gnn_artifact_health()})"
 
+validate-serving-suite: build-artifacts train-serving-suite
+	$(PYTHON) -c "from backend.core.serving import gnn_artifact_health; from scripts.build_serving_suite import ARCHITECTURES; print({name: gnn_artifact_health('synthetic-' + name + '-v1') for name in ARCHITECTURES})"
+
 benchmark-inference: validate-serving-artifacts
 	$(PYTHON) -c "from backend.core.serving import timed_infer, infer_gnn; print(timed_infer('tx-0001')); print(infer_gnn('acct-001'))"
+
+benchmark-serving-suite: validate-serving-suite
+	PYTHONPATH=. $(PYTHON) scripts/benchmark_serving.py
 
 serving-smoke: validate-serving-artifacts
 	$(PYTHON) -c "from fastapi.testclient import TestClient; from backend.app import app; c=TestClient(app); print(c.post('/v1/inference', json={'model_id':'synthetic-graphsage-v1','node_id':'acct-001'}).json())"

@@ -8,22 +8,28 @@ from threading import Lock
 import numpy as np
 
 from backend.core.serving import (
-    GNN_WEIGHTS,
     ArtifactError,
+    _gnn_paths,
     load_frame_for_gnn,
     load_gnn_manifest,
 )
-from ml.serving_gnn import ServingGraphSAGE, graph_runtime_available, torch
+from ml.serving_gnn import create_serving_model, graph_runtime_available, torch
 from scripts.build_gnn_serving_artifacts import FEATURE_SCHEMA, build_graph
+from scripts.build_serving_suite import ARCHITECTURES, edge_features
 
 _CACHE: dict[tuple, dict] = {}
 _LOCK = Lock()
 
 
-def _load_model(manifest):
-    model = ServingGraphSAGE(len(FEATURE_SCHEMA), manifest["hidden_channels"])
+def _load_model(manifest, weights_path):
+    model = create_serving_model(
+        manifest["architecture"],
+        len(FEATURE_SCHEMA),
+        manifest["hidden_channels"],
+        degree_histogram=manifest.get("degree_histogram"),
+    )
     try:
-        state = torch.load(GNN_WEIGHTS, map_location="cpu", weights_only=True)
+        state = torch.load(weights_path, map_location="cpu", weights_only=True)
         model.load_state_dict(state)
     except (RuntimeError, OSError, EOFError, TypeError) as exc:
         raise ArtifactError(f"GNN explanation artifact could not be loaded safely: {type(exc).__name__}") from exc
@@ -31,13 +37,16 @@ def _load_model(manifest):
     return model
 
 
-def explain_gnn(node_id: str, cutoff: str | None = None, epochs: int = 10) -> dict:
+def explain_gnn(node_id: str, cutoff: str | None = None, epochs: int = 10, model_id: str = "synthetic-graphsage-v1") -> dict:
     """Run GNNExplainer on a bounded synthetic graph and cache the result."""
     if not graph_runtime_available():
         raise ArtifactError("GNN explanation runtime unavailable")
     if epochs < 1 or epochs > 30:
         raise ArtifactError("explanation epochs must be between 1 and 30")
-    manifest = load_gnn_manifest()
+    if model_id not in {f"synthetic-{architecture}-v1" for architecture in ARCHITECTURES}:
+        raise ArtifactError("requested explanation model is unavailable")
+    manifest = load_gnn_manifest(model_id)
+    _manifest_path, weights_path = _gnn_paths(model_id)
     key = (manifest["version"], manifest["artifact_sha256"], manifest["dataset_id"], cutoff, node_id, epochs)
     with _LOCK:
         if key in _CACHE:
@@ -55,7 +64,7 @@ def explain_gnn(node_id: str, cutoff: str | None = None, epochs: int = 10) -> di
     scale = np.asarray(manifest["feature_scales"], dtype="float32")
     x = torch.tensor((raw_x - mean) / scale, dtype=torch.float32)
     edges = torch.tensor(edge_index, dtype=torch.long)
-    model = _load_model(manifest)
+    model = _load_model(manifest, weights_path)
     try:
         from torch_geometric.explain import Explainer, GNNExplainer
 
@@ -71,7 +80,10 @@ def explain_gnn(node_id: str, cutoff: str | None = None, epochs: int = 10) -> di
                 "return_type": "raw",
             },
         )
-        explanation = explainer(x, edges, index=target)
+        if manifest["architecture"].lower() == "transformerconv":
+            explanation = explainer(x, edges, edge_attr=torch.tensor(edge_features(frame), dtype=torch.float32), index=target)
+        else:
+            explanation = explainer(x, edges, index=target)
     except (RuntimeError, ValueError, ImportError) as exc:
         raise ArtifactError(f"GNNExplainer execution failed: {type(exc).__name__}") from exc
     feature_mask = explanation.node_mask[target].detach().abs().tolist()

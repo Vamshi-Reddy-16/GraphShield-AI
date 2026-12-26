@@ -36,6 +36,7 @@ from backend.core.storage import (
 )
 from graph.repository import configured_repository
 from graph.temporal import bounded_neighbors, build_transaction_graph
+from scripts.build_serving_suite import ARCHITECTURES
 
 logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","message":"%(message)s"}')
 app = FastAPI(
@@ -391,7 +392,11 @@ def data_audit(dataset_id: str):
 
 @app.get("/v1/models")
 def models():
-    gnn_health = gnn_artifact_health()
+    serving_models = []
+    for architecture in ARCHITECTURES:
+        model_id = f"synthetic-{architecture}-v1"
+        health = gnn_artifact_health(model_id)
+        serving_models.append({"id": model_id, "state": "active_offline_demo" if health["available"] else "unavailable", "serving_capable": health["available"], "architecture": architecture, "artifact": f"models/{model_id}.{{json,pt}}", "reason": None if health["available"] else health["reason"]})
     return {
         "items": [
             {
@@ -420,14 +425,7 @@ def models():
                 "serving_capable": artifact_health()["available"],
                 "artifact": "models/synthetic_logistic_v1.json",
             },
-            {
-                "id": "synthetic-graphsage-v1",
-                "state": "active_offline_demo" if gnn_health["available"] else "unavailable",
-                "serving_capable": gnn_health["available"],
-                "architecture": "GraphSAGE",
-                "artifact": "models/synthetic_graphsage_v1.{json,pt}",
-                "reason": None if gnn_health["available"] else gnn_health["reason"],
-            },
+            *serving_models,
             {"id": "production-detector", "state": "unavailable", "artifact": None},
         ]
     }
@@ -435,7 +433,11 @@ def models():
 
 @app.get("/v1/model-registry")
 def model_registry():
-    gnn_health = gnn_artifact_health()
+    serving_models = []
+    for architecture in ARCHITECTURES:
+        model_id = f"synthetic-{architecture}-v1"
+        health = gnn_artifact_health(model_id)
+        serving_models.append({"id": model_id, "state": "active_offline_demo" if health["available"] else "unavailable", "serving_capable": health["available"], "reason": None if health["available"] else health["reason"]})
     return {
         "items": [
             {
@@ -462,12 +464,7 @@ def model_registry():
                 "serving_capable": False,
                 "reason": "no production detector is configured",
             },
-            {
-                "id": "synthetic-graphsage-v1",
-                "state": "active_offline_demo" if gnn_health["available"] else "unavailable",
-                "serving_capable": gnn_health["available"],
-                "reason": None if gnn_health["available"] else gnn_health["reason"],
-            },
+            *serving_models,
         ],
         "policy": "Only configured trusted artifacts may become serving-capable; unavailable identifiers are never substituted.",
     }
@@ -483,8 +480,8 @@ def model_detail(model_id: str):
 
 @app.get("/v1/models/{model_id}/health")
 def model_health(model_id: str):
-    if model_id == "synthetic-graphsage-v1":
-        return gnn_artifact_health()
+    if model_id in {f"synthetic-{architecture}-v1" for architecture in ARCHITECTURES}:
+        return gnn_artifact_health(model_id)
     if model_id != "synthetic-logistic-v1":
         raise HTTPException(404, "model identifier unavailable")
     return artifact_health()
@@ -492,7 +489,7 @@ def model_health(model_id: str):
 
 @app.post("/v1/inference")
 def inference(payload: InferenceRequest):
-    if payload.model_id == "synthetic-graphsage-v1":
+    if payload.model_id in {f"synthetic-{architecture}-v1" for architecture in ARCHITECTURES}:
         if not payload.node_id:
             raise HTTPException(422, "node_id is required for graph model inference")
         try:
@@ -501,6 +498,7 @@ def inference(payload: InferenceRequest):
                 cutoff=payload.observation_cutoff,
                 depth=payload.context_depth,
                 limit=payload.context_limit,
+                model_id=payload.model_id,
             )
         except ArtifactError as exc:
             raise HTTPException(503, str(exc)) from exc
@@ -522,10 +520,10 @@ def batch_inference(payload: BatchInferenceRequest):
     results = []
     for item in payload.requests:
         try:
-            if item.model_id == "synthetic-graphsage-v1":
+            if item.model_id in {f"synthetic-{architecture}-v1" for architecture in ARCHITECTURES}:
                 if not item.node_id:
                     raise HTTPException(422, "node_id is required for graph model inference")
-                result = infer_gnn(item.node_id, item.observation_cutoff, item.context_depth, item.context_limit)
+                result = infer_gnn(item.node_id, item.observation_cutoff, item.context_depth, item.context_limit, item.model_id)
             elif item.model_id == "synthetic-logistic-v1":
                 if not item.transaction_id:
                     raise HTTPException(422, "transaction_id is required for classical model inference")
@@ -613,10 +611,10 @@ def copilot_query(payload: CopilotRequest, request: Request):
 
 @app.post("/v1/explanations/gnn")
 def gnn_explanation(payload: ExplanationRequest):
-    if payload.model_id != "synthetic-graphsage-v1":
+    if payload.model_id not in {f"synthetic-{architecture}-v1" for architecture in ARCHITECTURES}:
         raise HTTPException(404, "requested explanation model is unavailable")
     try:
-        return explain_gnn(payload.node_id, cutoff=payload.observation_cutoff, epochs=payload.epochs)
+        return explain_gnn(payload.node_id, cutoff=payload.observation_cutoff, epochs=payload.epochs, model_id=payload.model_id)
     except ArtifactError as exc:
         raise HTTPException(503, str(exc)) from exc
 

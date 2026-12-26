@@ -7,6 +7,7 @@ from backend.core.serving import ArtifactError, infer_gnn, load_artifact
 from ml.fixture import write_fixture
 from ml.serving_gnn import graph_runtime_available
 from scripts.build_gnn_serving_artifacts import build_artifact as build_gnn_artifact
+from scripts.build_serving_suite import ARCHITECTURES, build_suite
 
 
 def test_serving_artifact_rejects_missing_and_corrupt_files(tmp_path):
@@ -30,3 +31,15 @@ def test_graphsage_serving_uses_real_graph_context():
     bounded = infer_gnn("acct-001", depth=1, limit=20)
     assert bounded["graph_context"]["mode"] == "bounded_subgraph_approximation"
     assert bounded["graph_context"]["nodes_scored"] <= 20
+
+
+def test_every_serving_architecture_executes_its_own_model():
+    if not graph_runtime_available():
+        pytest.skip("optional graph runtime is not installed")
+    build_suite()
+    from backend.core.serving import infer_gnn
+
+    for architecture in ARCHITECTURES:
+        result = infer_gnn("acct-001", model_id=f"synthetic-{architecture}-v1")
+        assert result["model_id"] == f"synthetic-{architecture}-v1"
+        assert 0 <= result["risk_score"] <= 1

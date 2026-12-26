@@ -12,9 +12,10 @@ import numpy as np
 import pandas as pd
 
 from backend.core.config import DATA_DIR, ROOT
-from ml.serving_gnn import ServingGraphSAGE, graph_runtime_available, torch
+from ml.serving_gnn import create_serving_model, graph_runtime_available, torch
 from scripts.build_gnn_serving_artifacts import FEATURE_SCHEMA, build_graph
 from scripts.build_serving_artifacts import feature_frame
+from scripts.build_serving_suite import ARCHITECTURES, edge_features
 
 ARTIFACT = ROOT / "models/synthetic_logistic_v1.json"
 GNN_MANIFEST = ROOT / "models/synthetic_graphsage_v1.json"
@@ -87,22 +88,29 @@ def timed_infer(transaction_id: str) -> dict:
     return result
 
 
-def load_gnn_manifest() -> dict:
+def _gnn_paths(model_id: str):
+    if model_id not in {f"synthetic-{name}-v1" for name in ARCHITECTURES}:
+        raise ArtifactError("requested graph model is not registered")
+    return ROOT / f"models/{model_id}.json", ROOT / f"models/{model_id}.pt"
+
+
+def load_gnn_manifest(model_id: str = "synthetic-graphsage-v1") -> dict:
     if not graph_runtime_available():
         raise ArtifactError("GNN runtime unavailable; install the optional graph dependencies")
-    if not GNN_MANIFEST.exists() or not GNN_WEIGHTS.exists():
-        raise ArtifactError("GraphSAGE serving artifact unavailable; run make train-serving-gnn")
-    manifest = json.loads(GNN_MANIFEST.read_text())
-    if manifest.get("artifact_sha256") != hashlib.sha256(GNN_WEIGHTS.read_bytes()).hexdigest():
-        raise ArtifactError("GraphSAGE serving artifact checksum mismatch")
+    manifest_path, weights_path = _gnn_paths(model_id)
+    if not manifest_path.exists() or not weights_path.exists():
+        raise ArtifactError(f"{model_id} serving artifact unavailable; run make train-serving-suite")
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("artifact_sha256") != hashlib.sha256(weights_path.read_bytes()).hexdigest():
+        raise ArtifactError(f"{model_id} serving artifact checksum mismatch")
     if manifest.get("feature_schema") != FEATURE_SCHEMA:
         raise ArtifactError("GraphSAGE serving feature schema is incompatible")
     return manifest
 
 
-def gnn_artifact_health() -> dict:
+def gnn_artifact_health(model_id: str = "synthetic-graphsage-v1") -> dict:
     try:
-        manifest = load_gnn_manifest()
+        manifest = load_gnn_manifest(model_id)
         return {
             "available": True,
             "model_id": manifest["model_id"],
@@ -115,10 +123,12 @@ def gnn_artifact_health() -> dict:
         return {"available": False, "reason": str(exc)}
 
 
-def infer_gnn(node_id: str, cutoff: str | None = None, depth: int | None = None, limit: int = 50) -> dict:
+def infer_gnn(node_id: str, cutoff: str | None = None, depth: int | None = None, limit: int = 50, model_id: str = "synthetic-graphsage-v1") -> dict:
     started = time.perf_counter()
-    manifest = load_gnn_manifest()
+    manifest = load_gnn_manifest(model_id)
+    _manifest_path, weights_path = _gnn_paths(model_id)
     frame = load_frame_for_gnn()
+    frame_for_edges = frame if cutoff is None else frame[frame.timestamp <= pd.Timestamp(cutoff)]
     nodes, raw_x, edge_index, _labels = build_graph(frame, cutoff=cutoff)
     if node_id not in nodes:
         raise ArtifactError("node not found in compatible graph snapshot")
@@ -157,18 +167,27 @@ def infer_gnn(node_id: str, cutoff: str | None = None, depth: int | None = None,
         context_features = features
     else:
         context_features = features[context_nodes]
-    model = ServingGraphSAGE(len(FEATURE_SCHEMA), manifest["hidden_channels"])
+    model = create_serving_model(
+        manifest["architecture"],
+        len(FEATURE_SCHEMA),
+        manifest["hidden_channels"],
+        degree_histogram=manifest.get("degree_histogram"),
+    )
+    edge_attrs = torch.tensor(edge_features(frame_for_edges), dtype=torch.float32)
+    if context_mode == "bounded_subgraph_approximation":
+        edge_attrs = edge_attrs[: edge_index.shape[1]]
     try:
-        state = torch.load(GNN_WEIGHTS, map_location="cpu", weights_only=True)
+        state = torch.load(weights_path, map_location="cpu", weights_only=True)
         model.load_state_dict(state)
     except (RuntimeError, OSError, EOFError, TypeError) as exc:
         raise ArtifactError(f"GraphSAGE artifact could not be loaded safely: {type(exc).__name__}") from exc
     model.eval()
     with torch.no_grad():
-        logits = model(
-            torch.tensor(context_features, dtype=torch.float32),
-            torch.tensor(edge_index, dtype=torch.long),
-        )
+        model_edges = torch.tensor(edge_index, dtype=torch.long)
+        if manifest["architecture"].lower() == "transformerconv":
+            logits = model(torch.tensor(context_features, dtype=torch.float32), model_edges, edge_attrs)
+        else:
+            logits = model(torch.tensor(context_features, dtype=torch.float32), model_edges)
         score = float(logits.softmax(dim=1)[selected, 1].item())
     return {
         "model_id": manifest["model_id"],
