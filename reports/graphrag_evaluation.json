@@ -10,8 +10,8 @@
       "recall_at_5": 0.7727272727272727,
       "mrr": 0.4196969696969697,
       "citation_precision": 0.22727272727272724,
-      "mean_latency_ms": 2.1559599799999773,
-      "p95_latency_ms": 6.583939799999593
+      "mean_latency_ms": 1.8175341799995692,
+      "p95_latency_ms": 2.0514482499988764
     },
     "semantic": {
       "provider": "semantic",
@@ -20,8 +20,8 @@
       "recall_at_5": 0.5454545454545454,
       "mrr": 0.39166666666666666,
       "citation_precision": 0.1818181818181818,
-      "mean_latency_ms": 327.18080172000003,
-      "p95_latency_ms": 421.42051660000163
+      "mean_latency_ms": 352.9801450599999,
+      "p95_latency_ms": 502.0871309499979
     },
     "graph": {
       "provider": "graph",
@@ -30,8 +30,8 @@
       "recall_at_5": 0.45454545454545453,
       "mrr": 0.28874458874458875,
       "citation_precision": 0.16666666666666663,
-      "mean_latency_ms": 0.5221416999995654,
-      "p95_latency_ms": 0.3683795000016587
+      "mean_latency_ms": 0.26780338000016,
+      "p95_latency_ms": 0.37570799999979687
     },
     "hybrid": {
       "provider": "hybrid",
@@ -40,13 +40,16 @@
       "recall_at_5": 0.7727272727272727,
       "mrr": 0.4196969696969697,
       "citation_precision": 0.22727272727272724,
-      "mean_latency_ms": 329.8589033999995,
-      "p95_latency_ms": 422.7837932000017
+      "mean_latency_ms": 355.0654826199997,
+      "p95_latency_ms": 503.23104414999943
     }
   },
   "abstention": {
     "unanswerable_questions": 6,
-    "abstained": 0
+    "abstained": 4,
+    "correct_abstention_rate": 0.3333333333333333,
+    "incorrect_abstention_rate": 0.045454545454545456,
+    "answerability_f1": 0.9333333333333333
   },
   "records": [
     {
@@ -65,7 +68,7 @@
         "README",
         "research-limitations"
       ],
-      "lexical_latency_ms": 11.092290999999976,
+      "lexical_latency_ms": 6.907167000000047,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -73,7 +76,7 @@
         "final-sprint-progress",
         "dataset-governance"
       ],
-      "semantic_latency_ms": 162.5427909999999,
+      "semantic_latency_ms": 79.65850000000007,
       "graph": [
         "dataset-governance",
         "README",
@@ -85,7 +88,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1572080000000753,
+      "graph_latency_ms": 0.16124999999989065,
       "hybrid": [
         "v2-implementation-ledger",
         "dataset-governance",
@@ -93,7 +96,21 @@
         "README",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 173.79228999999998,
+      "hybrid_latency_ms": 86.72691700000001,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "matched_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09235211307912808
+      },
       "abstained": false
     },
     {
@@ -112,7 +129,7 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 0.5447080000000604,
+      "lexical_latency_ms": 0.519750000000041,
       "semantic": [
         "interview-guide",
         "research-limitations",
@@ -120,7 +137,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 305.74229200000013,
+      "semantic_latency_ms": 313.23704200000014,
       "graph": [
         "dataset-governance",
         "README",
@@ -132,7 +149,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3076249999998115,
+      "graph_latency_ms": 0.29512499999984065,
       "hybrid": [
         "interview-guide",
         "v2-implementation-ledger",
@@ -140,7 +157,23 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 306.594625,
+      "hybrid_latency_ms": 314.051917,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "matched_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07951995559581033
+      },
       "abstained": false
     },
     {
@@ -159,7 +192,7 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 1.175417000000012,
+      "lexical_latency_ms": 0.6190409999999869,
       "semantic": [
         "v2-architecture",
         "README",
@@ -167,7 +200,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 329.7911250000001,
+      "semantic_latency_ms": 312.27758400000005,
       "graph": [
         "dataset-governance",
         "README",
@@ -179,7 +212,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15054100000000403,
+      "graph_latency_ms": 0.3026669999999232,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -187,7 +220,21 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 331.1170830000001,
+      "hybrid_latency_ms": 313.19929199999996,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "matched_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13508820734491378
+      },
       "abstained": false
     },
     {
@@ -206,7 +253,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.4897499999998445,
+      "lexical_latency_ms": 0.5234589999998374,
       "semantic": [
         "model-registry",
         "README",
@@ -214,7 +261,7 @@
         "interview-guide",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 321.8897919999999,
+      "semantic_latency_ms": 285.0085419999997,
       "graph": [
         "dataset-governance",
         "README",
@@ -226,7 +273,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2977910000003803,
+      "graph_latency_ms": 0.3162500000000179,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -234,7 +281,23 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 322.6773330000001,
+      "hybrid_latency_ms": 285.84825099999955,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "matched_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.12700901580462712
+      },
       "abstained": false
     },
     {
@@ -253,7 +316,7 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.5934590000000739,
+      "lexical_latency_ms": 0.5628340000001231,
       "semantic": [
         "v2-implementation-ledger",
         "security",
@@ -261,7 +324,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "semantic_latency_ms": 318.132125,
+      "semantic_latency_ms": 313.3966669999997,
       "graph": [
         "dataset-governance",
         "README",
@@ -273,7 +336,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.295749999999817,
+      "graph_latency_ms": 0.15520800000023982,
       "hybrid": [
         "security",
         "v2-implementation-ledger",
@@ -281,7 +344,22 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 319.02133399999985,
+      "hybrid_latency_ms": 314.11470900000006,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "authorization",
+          "security"
+        ],
+        "matched_terms": [
+          "and",
+          "security"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.09069734978837092
+      },
       "abstained": false
     },
     {
@@ -300,7 +378,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.1482909999998014,
+      "lexical_latency_ms": 1.633374999999937,
       "semantic": [
         "README",
         "research-limitations",
@@ -308,7 +386,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 296.4330830000001,
+      "semantic_latency_ms": 347.1351669999998,
       "graph": [
         "dataset-governance",
         "README",
@@ -320,7 +398,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3009169999996786,
+      "graph_latency_ms": 0.149874999999966,
       "hybrid": [
         "README",
         "research-limitations",
@@ -328,7 +406,21 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 297.8822909999996,
+      "hybrid_latency_ms": 348.9184169999997,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "limitations",
+          "research"
+        ],
+        "matched_terms": [
+          "limitations",
+          "research"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.1176769320821638
+      },
       "abstained": false
     },
     {
@@ -347,7 +439,7 @@
         "release-verification",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.9972910000000113,
+      "lexical_latency_ms": 0.4708749999999817,
       "semantic": [
         "release-verification",
         "final-sprint-progress",
@@ -355,7 +447,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 346.80995800000017,
+      "semantic_latency_ms": 357.4562499999998,
       "graph": [
         "dataset-governance",
         "README",
@@ -367,7 +459,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15091700000002817,
+      "graph_latency_ms": 0.16300000000013526,
       "hybrid": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -375,7 +467,23 @@
         "release-verification",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 347.95816600000023,
+      "hybrid_latency_ms": 358.0901249999999,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "matched_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.11995277759898688
+      },
       "abstained": false
     },
     {
@@ -394,7 +502,7 @@
         "README",
         "release-verification"
       ],
-      "lexical_latency_ms": 0.5654999999999966,
+      "lexical_latency_ms": 0.551750000000073,
       "semantic": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -402,7 +510,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 312.13316699999984,
+      "semantic_latency_ms": 286.726625,
       "graph": [
         "dataset-governance",
         "README",
@@ -414,7 +522,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15054200000008677,
+      "graph_latency_ms": 0.3054589999997859,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -422,7 +530,23 @@
         "README",
         "release-verification"
       ],
-      "hybrid_latency_ms": 312.8492089999999,
+      "hybrid_latency_ms": 287.5838339999999,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "matched_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.16603806111655028
+      },
       "abstained": false
     },
     {
@@ -441,7 +565,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 0.5184160000002436,
+      "lexical_latency_ms": 0.5722079999999075,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -449,7 +573,7 @@
         "interview-guide",
         "evaluation"
       ],
-      "semantic_latency_ms": 326.17887500000006,
+      "semantic_latency_ms": 351.271042,
       "graph": [
         "dataset-governance",
         "README",
@@ -461,7 +585,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15237500000075954,
+      "graph_latency_ms": 0.15366699999974642,
       "hybrid": [
         "v2-implementation-ledger",
         "evaluation",
@@ -469,7 +593,23 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 326.84966600000104,
+      "hybrid_latency_ms": 351.9969169999997,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "matched_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.0726711611342401
+      },
       "abstained": false
     },
     {
@@ -488,7 +628,7 @@
         "data-audit",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.5025830000002784,
+      "lexical_latency_ms": 0.4772920000002401,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -496,7 +636,7 @@
         "dataset-governance",
         "research-limitations"
       ],
-      "semantic_latency_ms": 289.2906249999996,
+      "semantic_latency_ms": 338.1209169999999,
       "graph": [
         "dataset-governance",
         "README",
@@ -508,7 +648,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2973329999997887,
+      "graph_latency_ms": 0.15179199999959536,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -516,7 +656,23 @@
         "data-audit",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 290.0905409999997,
+      "hybrid_latency_ms": 338.75000099999977,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "matched_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08955813974150618
+      },
       "abstained": false
     },
     {
@@ -532,7 +688,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 13.097000000000136,
+      "lexical_latency_ms": 0.5146670000000242,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -540,7 +696,7 @@
         "README",
         "security"
       ],
-      "semantic_latency_ms": 467.89041600000036,
+      "semantic_latency_ms": 470.9117919999999,
       "graph": [
         "dataset-governance",
         "README",
@@ -552,7 +708,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1531670000005647,
+      "graph_latency_ms": 0.3002080000005236,
       "hybrid": [
         "v2-implementation-ledger",
         "security",
@@ -560,8 +716,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 481.1405830000011,
-      "abstained": false
+      "hybrid_latency_ms": 471.7266670000004,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "banking",
+          "forecast",
+          "quantum",
+          "unsupported"
+        ],
+        "matched_terms": [
+          "banking"
+        ],
+        "query_coverage": 0.25,
+        "top_score": 0.1048463796760519
+      },
+      "abstained": true
     },
     {
       "question_id": "q-012",
@@ -576,7 +747,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 0.5620830000001575,
+      "lexical_latency_ms": 1.2468749999996476,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -584,7 +755,7 @@
         "research-limitations",
         "README"
       ],
-      "semantic_latency_ms": 334.1022499999999,
+      "semantic_latency_ms": 407.0101660000001,
       "graph": [
         "dataset-governance",
         "README",
@@ -596,7 +767,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29395799999942795,
+      "graph_latency_ms": 0.3057499999998825,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -604,7 +775,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 334.95829099999946,
+      "hybrid_latency_ms": 408.5627909999996,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "certainty",
+          "criminal",
+          "guarantee",
+          "unavailable"
+        ],
+        "matched_terms": [
+          "criminal",
+          "unavailable"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.10048252629965652
+      },
       "abstained": false
     },
     {
@@ -623,7 +810,7 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "lexical_latency_ms": 1.1083750000002723,
+      "lexical_latency_ms": 1.2502919999999307,
       "semantic": [
         "research-limitations",
         "evidence-matrix",
@@ -631,7 +818,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 475.9709170000006,
+      "semantic_latency_ms": 292.42754099999945,
       "graph": [
         "dataset-governance",
         "README",
@@ -643,7 +830,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29799999999990945,
+      "graph_latency_ms": 0.3042500000001169,
       "hybrid": [
         "v2-implementation-ledger",
         "research-limitations",
@@ -651,7 +838,23 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "hybrid_latency_ms": 477.37729200000075,
+      "hybrid_latency_ms": 293.98208299999953,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "matched_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09598295871452611
+      },
       "abstained": false
     },
     {
@@ -670,7 +873,7 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 4.458209000000046,
+      "lexical_latency_ms": 1.3608339999997554,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -678,7 +881,7 @@
         "final-sprint-progress",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 260.5592080000001,
+      "semantic_latency_ms": 309.95345799999984,
       "graph": [
         "dataset-governance",
         "README",
@@ -690,7 +893,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.6674589999997593,
+      "graph_latency_ms": 0.2957080000003387,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -698,7 +901,23 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 265.684876,
+      "hybrid_latency_ms": 311.6099999999999,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "matched_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.109509801519636
+      },
       "abstained": false
     },
     {
@@ -717,7 +936,7 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 23.50199999999969,
+      "lexical_latency_ms": 3.3128329999998485,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -725,7 +944,7 @@
         "final-sprint-progress",
         "evidence-matrix"
       ],
-      "semantic_latency_ms": 296.1894580000006,
+      "semantic_latency_ms": 337.0385000000002,
       "graph": [
         "dataset-governance",
         "README",
@@ -737,7 +956,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15887500000033583,
+      "graph_latency_ms": 1.111833000000395,
       "hybrid": [
         "v2-implementation-ledger",
         "release-verification",
@@ -745,7 +964,20 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 319.85033300000066,
+      "hybrid_latency_ms": 341.46316600000046,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dvc",
+          "reproducibility"
+        ],
+        "matched_terms": [
+          "dvc"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.08923611584066149
+      },
       "abstained": false
     },
     {
@@ -764,7 +996,7 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 0.5782500000002244,
+      "lexical_latency_ms": 1.1655000000008187,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -772,7 +1004,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 307.49645900000024,
+      "semantic_latency_ms": 286.116292,
       "graph": [
         "dataset-governance",
         "README",
@@ -784,7 +1016,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3458339999999893,
+      "graph_latency_ms": 0.3045419999994081,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -792,7 +1024,23 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 308.4205430000004,
+      "hybrid_latency_ms": 287.5863340000002,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "matched_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13924012214196912
+      },
       "abstained": false
     },
     {
@@ -811,7 +1059,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.2068329999994631,
+      "lexical_latency_ms": 1.167249999999953,
       "semantic": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -819,7 +1067,7 @@
         "README",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 296.950292,
+      "semantic_latency_ms": 447.095,
       "graph": [
         "dataset-governance",
         "README",
@@ -831,7 +1079,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15237499999987136,
+      "graph_latency_ms": 0.30745900000006543,
       "hybrid": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -839,7 +1087,23 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 298.30949999999933,
+      "hybrid_latency_ms": 448.56970900000005,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "matched_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09961182876210327
+      },
       "abstained": false
     },
     {
@@ -858,7 +1122,7 @@
         "interview-guide",
         "architecture"
       ],
-      "lexical_latency_ms": 0.4924169999993566,
+      "lexical_latency_ms": 1.1285420000000101,
       "semantic": [
         "governance",
         "interview-guide",
@@ -866,7 +1130,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 336.36708299999987,
+      "semantic_latency_ms": 438.29866699999974,
       "graph": [
         "dataset-governance",
         "README",
@@ -878,7 +1142,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2989170000002872,
+      "graph_latency_ms": 0.161374999999353,
       "hybrid": [
         "governance",
         "v2-implementation-ledger",
@@ -886,7 +1150,23 @@
         "interview-guide",
         "architecture"
       ],
-      "hybrid_latency_ms": 337.15841699999953,
+      "hybrid_latency_ms": 439.58858399999906,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "matched_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08474342578918434
+      },
       "abstained": false
     },
     {
@@ -905,7 +1185,7 @@
         "evaluation",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.1196660000001302,
+      "lexical_latency_ms": 0.5322090000001722,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -913,7 +1193,7 @@
         "v2-implementation-ledger",
         "README"
       ],
-      "semantic_latency_ms": 352.07804099999953,
+      "semantic_latency_ms": 297.6396250000004,
       "graph": [
         "dataset-governance",
         "README",
@@ -925,7 +1205,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15308299999983177,
+      "graph_latency_ms": 0.30179200000013395,
       "hybrid": [
         "README",
         "v2-implementation-ledger",
@@ -933,7 +1213,25 @@
         "evaluation",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 353.35078999999945,
+      "hybrid_latency_ms": 298.47362600000076,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "matched_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07614818616239054
+      },
       "abstained": false
     },
     {
@@ -952,7 +1250,7 @@
         "README",
         "demo-guide"
       ],
-      "lexical_latency_ms": 0.5460419999998578,
+      "lexical_latency_ms": 13.681457999999758,
       "semantic": [
         "v2-implementation-ledger",
         "README",
@@ -960,7 +1258,7 @@
         "final-sprint-progress",
         "architecture"
       ],
-      "semantic_latency_ms": 329.0437500000003,
+      "semantic_latency_ms": 305.6690420000008,
       "graph": [
         "dataset-governance",
         "README",
@@ -972,7 +1270,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.4472499999996771,
+      "graph_latency_ms": 0.2964580000002215,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -980,8 +1278,22 @@
         "README",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 330.03704199999976,
-      "abstained": false
+      "hybrid_latency_ms": 319.6469580000007,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "api",
+          "instructions",
+          "startup"
+        ],
+        "matched_terms": [
+          "api"
+        ],
+        "query_coverage": 0.3333333333333333,
+        "top_score": 0.12898817350996178
+      },
+      "abstained": true
     },
     {
       "question_id": "q-021",
@@ -996,7 +1308,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 1.0497919999998828,
+      "lexical_latency_ms": 1.5325420000005252,
       "semantic": [
         "README",
         "model-registry",
@@ -1004,7 +1316,7 @@
         "research-limitations",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 330.18079200000017,
+      "semantic_latency_ms": 334.84566600000056,
       "graph": [
         "dataset-governance",
         "README",
@@ -1016,7 +1328,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 1.7362500000004388,
+      "graph_latency_ms": 0.15374999999906436,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -1024,7 +1336,25 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 332.96683400000046,
+      "hybrid_latency_ms": 336.53195800000015,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "matched_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09172585265977452
+      },
       "abstained": false
     },
     {
@@ -1043,7 +1373,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.5973749999993458,
+      "lexical_latency_ms": 0.5621250000000799,
       "semantic": [
         "README",
         "v2-architecture",
@@ -1051,7 +1381,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 307.7155000000005,
+      "semantic_latency_ms": 418.853167,
       "graph": [
         "dataset-governance",
         "README",
@@ -1063,7 +1393,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2953750000003197,
+      "graph_latency_ms": 0.3574589999999489,
       "hybrid": [
         "v2-architecture",
         "README",
@@ -1071,7 +1401,25 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 309.60825000000017,
+      "hybrid_latency_ms": 419.772751,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "matched_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07133423509421397
+      },
       "abstained": false
     },
     {
@@ -1090,7 +1438,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "lexical_latency_ms": 1.1060839999998962,
+      "lexical_latency_ms": 1.3732089999987096,
       "semantic": [
         "data-audit",
         "README",
@@ -1098,7 +1446,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 343.42554100000024,
+      "semantic_latency_ms": 440.50287499999996,
       "graph": [
         "dataset-governance",
         "README",
@@ -1110,7 +1458,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1519580000000076,
+      "graph_latency_ms": 0.30283399999930793,
       "hybrid": [
         "data-audit",
         "v2-implementation-ledger",
@@ -1118,7 +1466,22 @@
         "final-sprint-progress",
         "README"
       ],
-      "hybrid_latency_ms": 344.6835830000001,
+      "hybrid_latency_ms": 442.178917999998,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "license",
+          "restrictions"
+        ],
+        "matched_terms": [
+          "dataset",
+          "license"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.11277187182568865
+      },
       "abstained": false
     },
     {
@@ -1137,7 +1500,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 0.5523749999998273,
+      "lexical_latency_ms": 1.4951659999997702,
       "semantic": [
         "evidence-matrix",
         "README",
@@ -1145,7 +1508,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 317.00266700000054,
+      "semantic_latency_ms": 321.5172080000013,
       "graph": [
         "dataset-governance",
         "README",
@@ -1157,7 +1520,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1489170000006368,
+      "graph_latency_ms": 0.15395800000028714,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -1165,7 +1528,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 317.70395900000096,
+      "hybrid_latency_ms": 323.1663320000013,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "matched_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.10648626857974712
+      },
       "abstained": false
     },
     {
@@ -1184,7 +1563,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.5510410000013621,
+      "lexical_latency_ms": 0.5278749999995114,
       "semantic": [
         "README",
         "final-sprint-progress",
@@ -1192,7 +1571,7 @@
         "quickstart",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 343.98258399999906,
+      "semantic_latency_ms": 282.65379200000143,
       "graph": [
         "dataset-governance",
         "README",
@@ -1204,7 +1583,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.151499999999416,
+      "graph_latency_ms": 0.30162500000052717,
       "hybrid": [
         "v2-implementation-ledger",
         "quickstart",
@@ -1212,7 +1591,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 344.68512499999986,
+      "hybrid_latency_ms": 283.4832920000015,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "matched_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09621810842080514
+      },
       "abstained": false
     },
     {
@@ -1231,7 +1626,7 @@
         "README",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.5630419999995695,
+      "lexical_latency_ms": 0.6923340000000167,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -1239,7 +1634,7 @@
         "final-sprint-progress",
         "dataset-governance"
       ],
-      "semantic_latency_ms": 294.95516699999945,
+      "semantic_latency_ms": 304.8068340000008,
       "graph": [
         "dataset-governance",
         "README",
@@ -1251,7 +1646,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2923329999990898,
+      "graph_latency_ms": 1.1039170000000098,
       "hybrid": [
         "v2-implementation-ledger",
         "dataset-governance",
@@ -1259,7 +1654,21 @@
         "README",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 295.8105419999981,
+      "hybrid_latency_ms": 306.6030850000008,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "matched_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09235211307912808
+      },
       "abstained": false
     },
     {
@@ -1278,7 +1687,7 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 1.064916000000693,
+      "lexical_latency_ms": 0.6103329999991303,
       "semantic": [
         "interview-guide",
         "research-limitations",
@@ -1286,7 +1695,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 301.71608300000054,
+      "semantic_latency_ms": 524.8665419999999,
       "graph": [
         "dataset-governance",
         "README",
@@ -1298,7 +1707,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2995000000005632,
+      "graph_latency_ms": 0.3340840000003453,
       "hybrid": [
         "interview-guide",
         "v2-implementation-ledger",
@@ -1306,7 +1715,23 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 303.08049900000174,
+      "hybrid_latency_ms": 525.8109589999993,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "matched_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07951995559581033
+      },
       "abstained": false
     },
     {
@@ -1325,7 +1750,7 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 1.0902920000006588,
+      "lexical_latency_ms": 1.4612500000001916,
       "semantic": [
         "v2-architecture",
         "README",
@@ -1333,7 +1758,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 317.0167500000005,
+      "semantic_latency_ms": 369.38545799999997,
       "graph": [
         "dataset-governance",
         "README",
@@ -1345,7 +1770,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.30270899999962353,
+      "graph_latency_ms": 0.15787500000108423,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -1353,7 +1778,21 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 318.4097510000008,
+      "hybrid_latency_ms": 371.0045830000012,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "matched_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13508820734491378
+      },
       "abstained": false
     },
     {
@@ -1372,7 +1811,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.9737919999999178,
+      "lexical_latency_ms": 0.4819170000001094,
       "semantic": [
         "model-registry",
         "README",
@@ -1380,7 +1819,7 @@
         "interview-guide",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 339.74754199999956,
+      "semantic_latency_ms": 348.05575000000033,
       "graph": [
         "dataset-governance",
         "README",
@@ -1392,7 +1831,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29795800000087524,
+      "graph_latency_ms": 0.21575000000062516,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -1400,7 +1839,23 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 341.0192920000004,
+      "hybrid_latency_ms": 348.7534170000011,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "matched_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.12700901580462712
+      },
       "abstained": false
     },
     {
@@ -1419,7 +1874,7 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.7865420000001677,
+      "lexical_latency_ms": 0.4688749999992581,
       "semantic": [
         "v2-implementation-ledger",
         "security",
@@ -1427,7 +1882,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "semantic_latency_ms": 334.7569999999997,
+      "semantic_latency_ms": 323.625625,
       "graph": [
         "dataset-governance",
         "README",
@@ -1439,7 +1894,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2990419999999716,
+      "graph_latency_ms": 0.42212500000005093,
       "hybrid": [
         "security",
         "v2-implementation-ledger",
@@ -1447,7 +1902,22 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 335.8425839999999,
+      "hybrid_latency_ms": 324.5166249999993,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "authorization",
+          "security"
+        ],
+        "matched_terms": [
+          "and",
+          "security"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.09069734978837092
+      },
       "abstained": false
     },
     {
@@ -1466,7 +1936,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.1925420000000742,
+      "lexical_latency_ms": 1.5817919999996377,
       "semantic": [
         "README",
         "research-limitations",
@@ -1474,7 +1944,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 300.991208000001,
+      "semantic_latency_ms": 339.46483300000097,
       "graph": [
         "dataset-governance",
         "README",
@@ -1486,7 +1956,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15441599999910238,
+      "graph_latency_ms": 0.2969579999998473,
       "hybrid": [
         "README",
         "research-limitations",
@@ -1494,7 +1964,21 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 302.3381660000002,
+      "hybrid_latency_ms": 341.3435830000005,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "limitations",
+          "research"
+        ],
+        "matched_terms": [
+          "limitations",
+          "research"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.1176769320821638
+      },
       "abstained": false
     },
     {
@@ -1513,7 +1997,7 @@
         "release-verification",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.5629579999997247,
+      "lexical_latency_ms": 0.5750830000010865,
       "semantic": [
         "release-verification",
         "final-sprint-progress",
@@ -1521,7 +2005,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 343.52958300000046,
+      "semantic_latency_ms": 477.00362500000006,
       "graph": [
         "dataset-governance",
         "README",
@@ -1533,7 +2017,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.14920899999992798,
+      "graph_latency_ms": 0.3639169999996028,
       "hybrid": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -1541,7 +2025,23 @@
         "release-verification",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 344.24175000000014,
+      "hybrid_latency_ms": 477.94262500000076,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "matched_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.11995277759898688
+      },
       "abstained": false
     },
     {
@@ -1560,7 +2060,7 @@
         "README",
         "release-verification"
       ],
-      "lexical_latency_ms": 0.5726250000002153,
+      "lexical_latency_ms": 1.6015419999995117,
       "semantic": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -1568,7 +2068,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 314.3906249999997,
+      "semantic_latency_ms": 404.98270900000045,
       "graph": [
         "dataset-governance",
         "README",
@@ -1580,7 +2080,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.6313329999994011,
+      "graph_latency_ms": 0.29262500000015734,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -1588,7 +2088,23 @@
         "README",
         "release-verification"
       ],
-      "hybrid_latency_ms": 315.5945829999993,
+      "hybrid_latency_ms": 406.87687600000015,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "matched_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.16603806111655028
+      },
       "abstained": false
     },
     {
@@ -1607,7 +2123,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 1.555041000001367,
+      "lexical_latency_ms": 1.4655420000000419,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -1615,7 +2131,7 @@
         "interview-guide",
         "evaluation"
       ],
-      "semantic_latency_ms": 324.8675829999996,
+      "semantic_latency_ms": 321.2189159999994,
       "graph": [
         "dataset-governance",
         "README",
@@ -1627,7 +2143,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15083300000107158,
+      "graph_latency_ms": 0.2907919999994846,
       "hybrid": [
         "v2-implementation-ledger",
         "evaluation",
@@ -1635,7 +2151,23 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 326.57345700000207,
+      "hybrid_latency_ms": 322.97524999999894,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "matched_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.0726711611342401
+      },
       "abstained": false
     },
     {
@@ -1654,7 +2186,7 @@
         "data-audit",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.5129579999998413,
+      "lexical_latency_ms": 1.0545420000003247,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -1662,7 +2194,7 @@
         "dataset-governance",
         "research-limitations"
       ],
-      "semantic_latency_ms": 299.85070799999926,
+      "semantic_latency_ms": 311.6682500000003,
       "graph": [
         "dataset-governance",
         "README",
@@ -1674,7 +2206,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 1.250208000000086,
+      "graph_latency_ms": 0.15833299999989947,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -1682,7 +2214,23 @@
         "data-audit",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 301.6138739999992,
+      "hybrid_latency_ms": 312.8811250000005,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "matched_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08955813974150618
+      },
       "abstained": false
     },
     {
@@ -1698,7 +2246,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.2652499999994404,
+      "lexical_latency_ms": 0.5327079999997153,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -1706,7 +2254,7 @@
         "README",
         "security"
       ],
-      "semantic_latency_ms": 295.4788749999988,
+      "semantic_latency_ms": 327.52179199999887,
       "graph": [
         "dataset-governance",
         "README",
@@ -1718,7 +2266,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29750000000028365,
+      "graph_latency_ms": 0.15000000000142677,
       "hybrid": [
         "v2-implementation-ledger",
         "security",
@@ -1726,8 +2274,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 297.04162499999853,
-      "abstained": false
+      "hybrid_latency_ms": 328.20450000000005,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "banking",
+          "forecast",
+          "quantum",
+          "unsupported"
+        ],
+        "matched_terms": [
+          "banking"
+        ],
+        "query_coverage": 0.25,
+        "top_score": 0.1048463796760519
+      },
+      "abstained": true
     },
     {
       "question_id": "q-037",
@@ -1742,7 +2305,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 1.5961659999987887,
+      "lexical_latency_ms": 0.532750000001414,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -1750,7 +2313,7 @@
         "research-limitations",
         "README"
       ],
-      "semantic_latency_ms": 319.582582999999,
+      "semantic_latency_ms": 349.9550409999994,
       "graph": [
         "dataset-governance",
         "README",
@@ -1762,7 +2325,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15066699999977118,
+      "graph_latency_ms": 0.3059169999986011,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -1770,7 +2333,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 321.32941599999754,
+      "hybrid_latency_ms": 350.7937079999994,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "certainty",
+          "criminal",
+          "guarantee",
+          "unavailable"
+        ],
+        "matched_terms": [
+          "criminal",
+          "unavailable"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.10048252629965652
+      },
       "abstained": false
     },
     {
@@ -1789,7 +2368,7 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "lexical_latency_ms": 13.65729099999946,
+      "lexical_latency_ms": 1.4157909999994445,
       "semantic": [
         "research-limitations",
         "evidence-matrix",
@@ -1797,7 +2376,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 303.1143749999998,
+      "semantic_latency_ms": 261.5324169999997,
       "graph": [
         "dataset-governance",
         "README",
@@ -1809,7 +2388,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2961250000002025,
+      "graph_latency_ms": 0.1523329999990608,
       "hybrid": [
         "v2-implementation-ledger",
         "research-limitations",
@@ -1817,7 +2396,23 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "hybrid_latency_ms": 317.0677909999995,
+      "hybrid_latency_ms": 263.1005409999982,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "matched_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09598295871452611
+      },
       "abstained": false
     },
     {
@@ -1836,7 +2431,7 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 15.625374999999053,
+      "lexical_latency_ms": 12.191832999999264,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -1844,7 +2439,7 @@
         "final-sprint-progress",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 289.8195000000001,
+      "semantic_latency_ms": 413.24254099999894,
       "graph": [
         "dataset-governance",
         "README",
@@ -1856,7 +2451,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.296334000001508,
+      "graph_latency_ms": 0.29791699999925925,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -1864,7 +2459,23 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 305.7412090000007,
+      "hybrid_latency_ms": 425.7322909999975,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "matched_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.109509801519636
+      },
       "abstained": false
     },
     {
@@ -1883,7 +2494,7 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.0839579999988302,
+      "lexical_latency_ms": 0.7085829999997628,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -1891,7 +2502,7 @@
         "final-sprint-progress",
         "evidence-matrix"
       ],
-      "semantic_latency_ms": 300.56520900000015,
+      "semantic_latency_ms": 372.002375000001,
       "graph": [
         "dataset-governance",
         "README",
@@ -1903,7 +2514,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1482909999985793,
+      "graph_latency_ms": 0.2955419999999265,
       "hybrid": [
         "v2-implementation-ledger",
         "release-verification",
@@ -1911,7 +2522,20 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 301.7974579999976,
+      "hybrid_latency_ms": 373.00650000000064,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dvc",
+          "reproducibility"
+        ],
+        "matched_terms": [
+          "dvc"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.08923611584066149
+      },
       "abstained": false
     },
     {
@@ -1930,7 +2554,7 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 0.5509169999999841,
+      "lexical_latency_ms": 0.9091660000013491,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -1938,7 +2562,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 318.99812500000024,
+      "semantic_latency_ms": 302.3268750000003,
       "graph": [
         "dataset-governance",
         "README",
@@ -1950,7 +2574,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3711249999991395,
+      "graph_latency_ms": 0.15408299999997155,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -1958,7 +2582,23 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 319.92016699999937,
+      "hybrid_latency_ms": 303.3901240000016,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "matched_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13924012214196912
+      },
       "abstained": false
     },
     {
@@ -1977,7 +2617,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.2340829999999414,
+      "lexical_latency_ms": 0.5170420000002451,
       "semantic": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -1985,7 +2625,7 @@
         "README",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 351.6857910000013,
+      "semantic_latency_ms": 309.7671660000003,
       "graph": [
         "dataset-governance",
         "README",
@@ -1997,7 +2637,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2974170000005216,
+      "graph_latency_ms": 12.154707999998848,
       "hybrid": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -2005,7 +2645,23 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 353.21729100000175,
+      "hybrid_latency_ms": 322.4389159999994,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "matched_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09961182876210327
+      },
       "abstained": false
     },
     {
@@ -2024,7 +2680,7 @@
         "interview-guide",
         "architecture"
       ],
-      "lexical_latency_ms": 2.249875000000401,
+      "lexical_latency_ms": 1.0157910000003767,
       "semantic": [
         "governance",
         "interview-guide",
@@ -2032,7 +2688,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 310.59245899999866,
+      "semantic_latency_ms": 270.51870800000086,
       "graph": [
         "dataset-governance",
         "README",
@@ -2044,7 +2700,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15224999999929878,
+      "graph_latency_ms": 0.3769580000003714,
       "hybrid": [
         "governance",
         "v2-implementation-ledger",
@@ -2052,7 +2708,23 @@
         "interview-guide",
         "architecture"
       ],
-      "hybrid_latency_ms": 312.9945839999983,
+      "hybrid_latency_ms": 271.91145700000163,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "matched_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08474342578918434
+      },
       "abstained": false
     },
     {
@@ -2071,7 +2743,7 @@
         "evaluation",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.589707999999689,
+      "lexical_latency_ms": 1.325375000000406,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -2079,7 +2751,7 @@
         "v2-implementation-ledger",
         "README"
       ],
-      "semantic_latency_ms": 342.1421670000004,
+      "semantic_latency_ms": 305.12912500000056,
       "graph": [
         "dataset-governance",
         "README",
@@ -2091,7 +2763,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3127499999990846,
+      "graph_latency_ms": 0.29645800000110967,
       "hybrid": [
         "README",
         "v2-implementation-ledger",
@@ -2099,7 +2771,25 @@
         "evaluation",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 343.0446249999992,
+      "hybrid_latency_ms": 306.7509580000021,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "matched_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07614818616239054
+      },
       "abstained": false
     },
     {
@@ -2118,7 +2808,7 @@
         "README",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.351165999999182,
+      "lexical_latency_ms": 1.193750000002325,
       "semantic": [
         "v2-implementation-ledger",
         "README",
@@ -2126,7 +2816,7 @@
         "final-sprint-progress",
         "architecture"
       ],
-      "semantic_latency_ms": 317.53549999999996,
+      "semantic_latency_ms": 549.851541999999,
       "graph": [
         "dataset-governance",
         "README",
@@ -2138,7 +2828,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29616700000012486,
+      "graph_latency_ms": 0.303082999998594,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -2146,8 +2836,22 @@
         "README",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 319.1828329999993,
-      "abstained": false
+      "hybrid_latency_ms": 551.3483749999998,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "api",
+          "instructions",
+          "startup"
+        ],
+        "matched_terms": [
+          "api"
+        ],
+        "query_coverage": 0.3333333333333333,
+        "top_score": 0.12898817350996178
+      },
+      "abstained": true
     },
     {
       "question_id": "q-046",
@@ -2162,7 +2866,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 0.9677079999992344,
+      "lexical_latency_ms": 0.5013750000024686,
       "semantic": [
         "README",
         "model-registry",
@@ -2170,7 +2874,7 @@
         "research-limitations",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 327.0879169999983,
+      "semantic_latency_ms": 312.408542,
       "graph": [
         "dataset-governance",
         "README",
@@ -2182,7 +2886,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 16.418500000000336,
+      "graph_latency_ms": 0.29283299999960377,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -2190,7 +2894,25 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 344.47412499999785,
+      "hybrid_latency_ms": 313.2027500000021,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "matched_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09172585265977452
+      },
       "abstained": false
     },
     {
@@ -2209,7 +2931,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.5543330000014066,
+      "lexical_latency_ms": 0.6020410000004972,
       "semantic": [
         "README",
         "v2-architecture",
@@ -2217,7 +2939,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 313.1747090000019,
+      "semantic_latency_ms": 334.43791699999895,
       "graph": [
         "dataset-governance",
         "README",
@@ -2229,7 +2951,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15387499999874876,
+      "graph_latency_ms": 0.2918329999985758,
       "hybrid": [
         "v2-architecture",
         "README",
@@ -2237,7 +2959,25 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 314.88291700000207,
+      "hybrid_latency_ms": 335.331790999998,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "matched_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07133423509421397
+      },
       "abstained": false
     },
     {
@@ -2256,7 +2996,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "lexical_latency_ms": 0.567708000001943,
+      "lexical_latency_ms": 0.6795830000001502,
       "semantic": [
         "data-audit",
         "README",
@@ -2264,7 +3004,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 290.5084169999981,
+      "semantic_latency_ms": 312.38162500000044,
       "graph": [
         "dataset-governance",
         "README",
@@ -2276,7 +3016,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 12.507374999998433,
+      "graph_latency_ms": 0.29354100000134054,
       "hybrid": [
         "data-audit",
         "v2-implementation-ledger",
@@ -2284,7 +3024,22 @@
         "final-sprint-progress",
         "README"
       ],
-      "hybrid_latency_ms": 303.5834999999985,
+      "hybrid_latency_ms": 313.3547490000019,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "license",
+          "restrictions"
+        ],
+        "matched_terms": [
+          "dataset",
+          "license"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.11277187182568865
+      },
       "abstained": false
     },
     {
@@ -2303,7 +3058,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 1.385958000000187,
+      "lexical_latency_ms": 1.1013330000011479,
       "semantic": [
         "evidence-matrix",
         "README",
@@ -2311,7 +3066,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 296.2208339999996,
+      "semantic_latency_ms": 285.77429099999915,
       "graph": [
         "dataset-governance",
         "README",
@@ -2323,7 +3078,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1522500000028515,
+      "graph_latency_ms": 0.14929199999969,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -2331,7 +3086,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 297.75904200000264,
+      "hybrid_latency_ms": 287.02491599999996,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "matched_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.10648626857974712
+      },
       "abstained": false
     },
     {
@@ -2350,7 +3121,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.5477089999992302,
+      "lexical_latency_ms": 0.5340840000016556,
       "semantic": [
         "README",
         "final-sprint-progress",
@@ -2358,7 +3129,7 @@
         "quickstart",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 314.80941599999926,
+      "semantic_latency_ms": 442.06233299999906,
       "graph": [
         "dataset-governance",
         "README",
@@ -2370,7 +3141,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.14908300000016084,
+      "graph_latency_ms": 0.15645899999938706,
       "hybrid": [
         "v2-implementation-ledger",
         "quickstart",
@@ -2378,7 +3149,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 315.50620799999865,
+      "hybrid_latency_ms": 442.75287600000013,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "matched_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09621810842080514
+      },
       "abstained": false
     },
     {
@@ -2397,7 +3184,7 @@
         "README",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.5537089999982925,
+      "lexical_latency_ms": 0.5226669999984779,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -2405,7 +3192,7 @@
         "final-sprint-progress",
         "dataset-governance"
       ],
-      "semantic_latency_ms": 342.0986670000019,
+      "semantic_latency_ms": 405.497166,
       "graph": [
         "dataset-governance",
         "README",
@@ -2417,7 +3204,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3781670000009285,
+      "graph_latency_ms": 0.3948329999978739,
       "hybrid": [
         "v2-implementation-ledger",
         "dataset-governance",
@@ -2425,7 +3212,21 @@
         "README",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 343.03054300000116,
+      "hybrid_latency_ms": 406.4146659999964,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "matched_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09235211307912808
+      },
       "abstained": false
     },
     {
@@ -2444,7 +3245,7 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 3.151042000002491,
+      "lexical_latency_ms": 0.6009169999998676,
       "semantic": [
         "interview-guide",
         "research-limitations",
@@ -2452,7 +3253,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 364.71812499999953,
+      "semantic_latency_ms": 330.2930829999973,
       "graph": [
         "dataset-governance",
         "README",
@@ -2464,7 +3265,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15091699999914,
+      "graph_latency_ms": 0.29462499999866054,
       "hybrid": [
         "interview-guide",
         "v2-implementation-ledger",
@@ -2472,7 +3273,23 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 368.02008400000113,
+      "hybrid_latency_ms": 331.1886249999958,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "matched_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07951995559581033
+      },
       "abstained": false
     },
     {
@@ -2491,7 +3308,7 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 0.5569999999970321,
+      "lexical_latency_ms": 1.6233750000012037,
       "semantic": [
         "v2-architecture",
         "README",
@@ -2499,7 +3316,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 340.1778329999985,
+      "semantic_latency_ms": 324.0253339999981,
       "graph": [
         "dataset-governance",
         "README",
@@ -2511,7 +3328,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.14691699999858088,
+      "graph_latency_ms": 0.31429199999877255,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -2519,7 +3336,21 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 340.8817499999941,
+      "hybrid_latency_ms": 325.9630009999981,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "matched_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13508820734491378
+      },
       "abstained": false
     },
     {
@@ -2538,7 +3369,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.48258400000023016,
+      "lexical_latency_ms": 1.0777499999967688,
       "semantic": [
         "model-registry",
         "README",
@@ -2546,7 +3377,7 @@
         "interview-guide",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 306.31837500000006,
+      "semantic_latency_ms": 298.56062500000036,
       "graph": [
         "dataset-governance",
         "README",
@@ -2558,7 +3389,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3069579999994687,
+      "graph_latency_ms": 0.30079200000088235,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -2566,7 +3397,23 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 307.1079169999997,
+      "hybrid_latency_ms": 299.93916699999806,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "matched_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.12700901580462712
+      },
       "abstained": false
     },
     {
@@ -2585,7 +3432,7 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.0920829999996329,
+      "lexical_latency_ms": 0.5979170000003364,
       "semantic": [
         "v2-implementation-ledger",
         "security",
@@ -2593,7 +3440,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "semantic_latency_ms": 266.26841699999915,
+      "semantic_latency_ms": 496.20091600000296,
       "graph": [
         "dataset-governance",
         "README",
@@ -2605,7 +3452,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.14970799999858286,
+      "graph_latency_ms": 0.31550000000279965,
       "hybrid": [
         "security",
         "v2-implementation-ledger",
@@ -2613,7 +3460,22 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 267.5102079999973,
+      "hybrid_latency_ms": 497.1143330000061,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "authorization",
+          "security"
+        ],
+        "matched_terms": [
+          "and",
+          "security"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.09069734978837092
+      },
       "abstained": false
     },
     {
@@ -2632,7 +3494,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 0.549124999999151,
+      "lexical_latency_ms": 1.2034580000026551,
       "semantic": [
         "README",
         "research-limitations",
@@ -2640,7 +3502,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 346.46225000000186,
+      "semantic_latency_ms": 378.1332079999977,
       "graph": [
         "dataset-governance",
         "README",
@@ -2652,7 +3514,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.30316599999835603,
+      "graph_latency_ms": 0.2938330000006317,
       "hybrid": [
         "README",
         "research-limitations",
@@ -2660,7 +3522,21 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 347.3145409999994,
+      "hybrid_latency_ms": 379.630499000001,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "limitations",
+          "research"
+        ],
+        "matched_terms": [
+          "limitations",
+          "research"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.1176769320821638
+      },
       "abstained": false
     },
     {
@@ -2679,7 +3555,7 @@
         "release-verification",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.0552500000002851,
+      "lexical_latency_ms": 1.0283750000006364,
       "semantic": [
         "release-verification",
         "final-sprint-progress",
@@ -2687,7 +3563,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 301.96941700000224,
+      "semantic_latency_ms": 299.34933399999863,
       "graph": [
         "dataset-governance",
         "README",
@@ -2699,7 +3575,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15029100000063522,
+      "graph_latency_ms": 0.15575000000112027,
       "hybrid": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -2707,7 +3583,23 @@
         "release-verification",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 303.17495800000313,
+      "hybrid_latency_ms": 300.53345900000045,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "matched_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.11995277759898688
+      },
       "abstained": false
     },
     {
@@ -2726,7 +3618,7 @@
         "README",
         "release-verification"
       ],
-      "lexical_latency_ms": 0.5658749999994939,
+      "lexical_latency_ms": 0.5370840000011867,
       "semantic": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -2734,7 +3626,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 453.03891700000065,
+      "semantic_latency_ms": 311.1375410000008,
       "graph": [
         "dataset-governance",
         "README",
@@ -2746,7 +3638,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3074169999983667,
+      "graph_latency_ms": 0.4054579999994701,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -2754,7 +3646,23 @@
         "README",
         "release-verification"
       ],
-      "hybrid_latency_ms": 453.9122089999985,
+      "hybrid_latency_ms": 312.0800830000014,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "matched_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.16603806111655028
+      },
       "abstained": false
     },
     {
@@ -2773,7 +3681,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 1.1295000000011157,
+      "lexical_latency_ms": 1.7849579999982268,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -2781,7 +3689,7 @@
         "interview-guide",
         "evaluation"
       ],
-      "semantic_latency_ms": 379.7039170000005,
+      "semantic_latency_ms": 302.3523329999982,
       "graph": [
         "dataset-governance",
         "README",
@@ -2793,7 +3701,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.41329199999751154,
+      "graph_latency_ms": 0.3120830000007402,
       "hybrid": [
         "v2-implementation-ledger",
         "evaluation",
@@ -2801,7 +3709,23 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 381.24670899999916,
+      "hybrid_latency_ms": 304.4493739999972,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "matched_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.0726711611342401
+      },
       "abstained": false
     },
     {
@@ -2820,7 +3744,7 @@
         "data-audit",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.1102919999999017,
+      "lexical_latency_ms": 0.5651660000012271,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -2828,7 +3752,7 @@
         "dataset-governance",
         "research-limitations"
       ],
-      "semantic_latency_ms": 330.1937499999994,
+      "semantic_latency_ms": 512.4557920000008,
       "graph": [
         "dataset-governance",
         "README",
@@ -2840,7 +3764,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15224999999929878,
+      "graph_latency_ms": 0.2962499999981105,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -2848,7 +3772,23 @@
         "data-audit",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 331.4562919999986,
+      "hybrid_latency_ms": 513.3172080000002,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "matched_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08955813974150618
+      },
       "abstained": false
     },
     {
@@ -2864,7 +3804,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.5511250000012069,
+      "lexical_latency_ms": 1.3495839999997372,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -2872,7 +3812,7 @@
         "README",
         "security"
       ],
-      "semantic_latency_ms": 280.9138749999995,
+      "semantic_latency_ms": 340.91408400000137,
       "graph": [
         "dataset-governance",
         "README",
@@ -2884,7 +3824,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29320900000229244,
+      "graph_latency_ms": 0.1546250000004079,
       "hybrid": [
         "v2-implementation-ledger",
         "security",
@@ -2892,8 +3832,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 281.75820900000303,
-      "abstained": false
+      "hybrid_latency_ms": 342.4182930000015,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "banking",
+          "forecast",
+          "quantum",
+          "unsupported"
+        ],
+        "matched_terms": [
+          "banking"
+        ],
+        "query_coverage": 0.25,
+        "top_score": 0.1048463796760519
+      },
+      "abstained": true
     },
     {
       "question_id": "q-062",
@@ -2908,7 +3863,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 1.1077499999991858,
+      "lexical_latency_ms": 0.5320409999995945,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -2916,7 +3871,7 @@
         "research-limitations",
         "README"
       ],
-      "semantic_latency_ms": 292.81124999999975,
+      "semantic_latency_ms": 285.40466700000167,
       "graph": [
         "dataset-governance",
         "README",
@@ -2928,7 +3883,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 13.033708999998339,
+      "graph_latency_ms": 0.15191700000016795,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -2936,7 +3891,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 306.9527089999973,
+      "hybrid_latency_ms": 286.08862500000146,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "certainty",
+          "criminal",
+          "guarantee",
+          "unavailable"
+        ],
+        "matched_terms": [
+          "criminal",
+          "unavailable"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.10048252629965652
+      },
       "abstained": false
     },
     {
@@ -2955,7 +3926,7 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "lexical_latency_ms": 1.229083999998437,
+      "lexical_latency_ms": 0.5221669999997403,
       "semantic": [
         "research-limitations",
         "evidence-matrix",
@@ -2963,7 +3934,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 297.4375839999972,
+      "semantic_latency_ms": 353.57616699999994,
       "graph": [
         "dataset-governance",
         "README",
@@ -2975,7 +3946,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29458299999873816,
+      "graph_latency_ms": 0.15345799999977316,
       "hybrid": [
         "v2-implementation-ledger",
         "research-limitations",
@@ -2983,7 +3954,23 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "hybrid_latency_ms": 298.9612509999944,
+      "hybrid_latency_ms": 354.25179199999945,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "matched_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09598295871452611
+      },
       "abstained": false
     },
     {
@@ -3002,7 +3989,7 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 1.1299160000000086,
+      "lexical_latency_ms": 0.5423749999984295,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -3010,7 +3997,7 @@
         "final-sprint-progress",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 408.79783400000133,
+      "semantic_latency_ms": 301.7903330000031,
       "graph": [
         "dataset-governance",
         "README",
@@ -3022,7 +4009,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15124999999827082,
+      "graph_latency_ms": 0.2971249999994541,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -3030,7 +4017,23 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 410.0789999999996,
+      "hybrid_latency_ms": 302.629833000001,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "matched_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.109509801519636
+      },
       "abstained": false
     },
     {
@@ -3049,7 +4052,7 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.49970900000317897,
+      "lexical_latency_ms": 0.6884169999992196,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -3057,7 +4060,7 @@
         "final-sprint-progress",
         "evidence-matrix"
       ],
-      "semantic_latency_ms": 482.81387499999795,
+      "semantic_latency_ms": 572.5790840000009,
       "graph": [
         "dataset-governance",
         "README",
@@ -3069,7 +4072,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.32579200000171227,
+      "graph_latency_ms": 0.29662500000071645,
       "hybrid": [
         "v2-implementation-ledger",
         "release-verification",
@@ -3077,7 +4080,20 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 483.6393760000028,
+      "hybrid_latency_ms": 573.5641260000008,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dvc",
+          "reproducibility"
+        ],
+        "matched_terms": [
+          "dvc"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.08923611584066149
+      },
       "abstained": false
     },
     {
@@ -3096,7 +4112,7 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 4.0947080000002245,
+      "lexical_latency_ms": 0.6164169999998137,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -3104,7 +4120,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 303.0588750000014,
+      "semantic_latency_ms": 301.3917500000005,
       "graph": [
         "dataset-governance",
         "README",
@@ -3116,7 +4132,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.30849999999915667,
+      "graph_latency_ms": 0.2984589999996956,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -3124,7 +4140,23 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 307.4620830000008,
+      "hybrid_latency_ms": 302.306626,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "matched_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13924012214196912
+      },
       "abstained": false
     },
     {
@@ -3143,7 +4175,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.1488329999984614,
+      "lexical_latency_ms": 0.5893329999970831,
       "semantic": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -3151,7 +4183,7 @@
         "README",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 343.7670829999995,
+      "semantic_latency_ms": 312.1211250000009,
       "graph": [
         "dataset-governance",
         "README",
@@ -3163,7 +4195,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3031249999985164,
+      "graph_latency_ms": 0.24020800000101872,
       "hybrid": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -3171,7 +4203,23 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 345.21904099999654,
+      "hybrid_latency_ms": 312.950665999999,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "matched_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09961182876210327
+      },
       "abstained": false
     },
     {
@@ -3190,7 +4238,7 @@
         "interview-guide",
         "architecture"
       ],
-      "lexical_latency_ms": 1.0656249999989598,
+      "lexical_latency_ms": 0.5035409999969431,
       "semantic": [
         "governance",
         "interview-guide",
@@ -3198,7 +4246,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 343.6899589999989,
+      "semantic_latency_ms": 297.3812919999972,
       "graph": [
         "dataset-governance",
         "README",
@@ -3210,7 +4258,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.33270800000195777,
+      "graph_latency_ms": 0.2974579999985849,
       "hybrid": [
         "governance",
         "v2-implementation-ledger",
@@ -3218,7 +4266,23 @@
         "interview-guide",
         "architecture"
       ],
-      "hybrid_latency_ms": 345.0882919999998,
+      "hybrid_latency_ms": 298.18229099999274,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "matched_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08474342578918434
+      },
       "abstained": false
     },
     {
@@ -3237,7 +4301,7 @@
         "evaluation",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.1462500000014586,
+      "lexical_latency_ms": 0.6106250000001978,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -3245,7 +4309,7 @@
         "v2-implementation-ledger",
         "README"
       ],
-      "semantic_latency_ms": 308.66075000000137,
+      "semantic_latency_ms": 288.8324589999982,
       "graph": [
         "dataset-governance",
         "README",
@@ -3257,7 +4321,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.320500000000834,
+      "graph_latency_ms": 0.2929159999993658,
       "hybrid": [
         "README",
         "v2-implementation-ledger",
@@ -3265,7 +4329,25 @@
         "evaluation",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 310.1275000000037,
+      "hybrid_latency_ms": 289.7359999999978,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "matched_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07614818616239054
+      },
       "abstained": false
     },
     {
@@ -3284,7 +4366,7 @@
         "README",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.2632080000010149,
+      "lexical_latency_ms": 2.2289170000000524,
       "semantic": [
         "v2-implementation-ledger",
         "README",
@@ -3292,7 +4374,7 @@
         "final-sprint-progress",
         "architecture"
       ],
-      "semantic_latency_ms": 316.92999999999927,
+      "semantic_latency_ms": 386.4135829999995,
       "graph": [
         "dataset-governance",
         "README",
@@ -3304,7 +4386,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29866699999914204,
+      "graph_latency_ms": 0.2936670000011077,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -3312,8 +4394,22 @@
         "README",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 318.49187499999937,
-      "abstained": false
+      "hybrid_latency_ms": 388.9361670000007,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "api",
+          "instructions",
+          "startup"
+        ],
+        "matched_terms": [
+          "api"
+        ],
+        "query_coverage": 0.3333333333333333,
+        "top_score": 0.12898817350996178
+      },
+      "abstained": true
     },
     {
       "question_id": "q-071",
@@ -3328,7 +4424,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 1.0722080000000744,
+      "lexical_latency_ms": 1.0046670000001257,
       "semantic": [
         "README",
         "model-registry",
@@ -3336,7 +4432,7 @@
         "research-limitations",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 321.71745800000195,
+      "semantic_latency_ms": 468.1644590000005,
       "graph": [
         "dataset-governance",
         "README",
@@ -3348,7 +4444,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2924590000006333,
+      "graph_latency_ms": 0.29133399999992093,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -3356,7 +4452,25 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 323.0821250000027,
+      "hybrid_latency_ms": 469.46046000000047,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "matched_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09172585265977452
+      },
       "abstained": false
     },
     {
@@ -3375,7 +4489,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.131958999998517,
+      "lexical_latency_ms": 1.429000000001679,
       "semantic": [
         "README",
         "v2-architecture",
@@ -3383,7 +4497,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 324.0520000000018,
+      "semantic_latency_ms": 287.6407080000014,
       "graph": [
         "dataset-governance",
         "README",
@@ -3395,7 +4509,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15037500000047999,
+      "graph_latency_ms": 0.15687499999827992,
       "hybrid": [
         "v2-architecture",
         "README",
@@ -3403,7 +4517,25 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 325.3343340000008,
+      "hybrid_latency_ms": 289.22658300000137,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "matched_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07133423509421397
+      },
       "abstained": false
     },
     {
@@ -3422,7 +4554,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "lexical_latency_ms": 0.5559589999997172,
+      "lexical_latency_ms": 0.5282499999985646,
       "semantic": [
         "data-audit",
         "README",
@@ -3430,7 +4562,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 333.8596670000022,
+      "semantic_latency_ms": 294.98808399999984,
       "graph": [
         "dataset-governance",
         "README",
@@ -3442,7 +4574,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29808300000055965,
+      "graph_latency_ms": 0.3039170000000979,
       "hybrid": [
         "data-audit",
         "v2-implementation-ledger",
@@ -3450,7 +4582,22 @@
         "final-sprint-progress",
         "README"
       ],
-      "hybrid_latency_ms": 334.7137090000025,
+      "hybrid_latency_ms": 295.8202509999985,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "license",
+          "restrictions"
+        ],
+        "matched_terms": [
+          "dataset",
+          "license"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.11277187182568865
+      },
       "abstained": false
     },
     {
@@ -3469,7 +4616,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 1.0746659999973929,
+      "lexical_latency_ms": 0.547582999999463,
       "semantic": [
         "evidence-matrix",
         "README",
@@ -3477,7 +4624,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 318.2994159999986,
+      "semantic_latency_ms": 296.0281249999994,
       "graph": [
         "dataset-governance",
         "README",
@@ -3489,7 +4636,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.341792000000396,
+      "graph_latency_ms": 0.2886669999995206,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -3497,7 +4644,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 319.71587399999635,
+      "hybrid_latency_ms": 296.8643749999984,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "matched_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.10648626857974712
+      },
       "abstained": false
     },
     {
@@ -3516,7 +4679,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.1147089999994364,
+      "lexical_latency_ms": 1.214291000000145,
       "semantic": [
         "README",
         "final-sprint-progress",
@@ -3524,7 +4687,7 @@
         "quickstart",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 293.45329200000236,
+      "semantic_latency_ms": 309.8181670000031,
       "graph": [
         "dataset-governance",
         "README",
@@ -3536,7 +4699,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2981660000003217,
+      "graph_latency_ms": 0.29075000000133855,
       "hybrid": [
         "v2-implementation-ledger",
         "quickstart",
@@ -3544,7 +4707,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 294.8661670000021,
+      "hybrid_latency_ms": 311.32320800000457,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "matched_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09621810842080514
+      },
       "abstained": false
     },
     {
@@ -3563,7 +4742,7 @@
         "README",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.141042000000425,
+      "lexical_latency_ms": 1.4565829999995117,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -3571,7 +4750,7 @@
         "final-sprint-progress",
         "dataset-governance"
       ],
-      "semantic_latency_ms": 290.2224999999987,
+      "semantic_latency_ms": 428.0052919999981,
       "graph": [
         "dataset-governance",
         "README",
@@ -3583,7 +4762,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29466700000213564,
+      "graph_latency_ms": 0.3020419999977264,
       "hybrid": [
         "v2-implementation-ledger",
         "dataset-governance",
@@ -3591,7 +4770,21 @@
         "README",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 291.6582090000013,
+      "hybrid_latency_ms": 429.76391699999533,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "matched_terms": [
+          "dataset",
+          "provenance"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09235211307912808
+      },
       "abstained": false
     },
     {
@@ -3610,7 +4803,7 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 1.0442909999994754,
+      "lexical_latency_ms": 1.182416999998992,
       "semantic": [
         "interview-guide",
         "research-limitations",
@@ -3618,7 +4811,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 321.2903330000003,
+      "semantic_latency_ms": 409.5293749999982,
       "graph": [
         "dataset-governance",
         "README",
@@ -3630,7 +4823,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.33874999999738975,
+      "graph_latency_ms": 0.3523330000021474,
       "hybrid": [
         "interview-guide",
         "v2-implementation-ledger",
@@ -3638,7 +4831,23 @@
         "evaluation",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 322.6733739999972,
+      "hybrid_latency_ms": 411.06412499999936,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "matched_terms": [
+          "evaluation",
+          "leakage",
+          "temporal"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07951995559581033
+      },
       "abstained": false
     },
     {
@@ -3657,7 +4866,7 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 2.8047080000028757,
+      "lexical_latency_ms": 1.3099169999968296,
       "semantic": [
         "v2-architecture",
         "README",
@@ -3665,7 +4874,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 302.5598340000002,
+      "semantic_latency_ms": 314.98766700000044,
       "graph": [
         "dataset-governance",
         "README",
@@ -3677,7 +4886,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15345799999977316,
+      "graph_latency_ms": 0.15612500000017349,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -3685,7 +4894,21 @@
         "architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 305.51800000000287,
+      "hybrid_latency_ms": 316.4537089999975,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "matched_terms": [
+          "architecture",
+          "graphsage"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13508820734491378
+      },
       "abstained": false
     },
     {
@@ -3704,7 +4927,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.4827079999998318,
+      "lexical_latency_ms": 1.1550420000006056,
       "semantic": [
         "model-registry",
         "README",
@@ -3712,7 +4935,7 @@
         "interview-guide",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 362.30950000000206,
+      "semantic_latency_ms": 305.35387500000155,
       "graph": [
         "dataset-governance",
         "README",
@@ -3724,7 +4947,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.30058299999780047,
+      "graph_latency_ms": 0.2905420000018921,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -3732,7 +4955,23 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 363.0927909999997,
+      "hybrid_latency_ms": 306.79945900000405,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "matched_terms": [
+          "lifecycle",
+          "model",
+          "registry"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.12700901580462712
+      },
       "abstained": false
     },
     {
@@ -3751,7 +4990,7 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.1137090000019612,
+      "lexical_latency_ms": 1.043667000001136,
       "semantic": [
         "v2-implementation-ledger",
         "security",
@@ -3759,7 +4998,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "semantic_latency_ms": 293.328583000001,
+      "semantic_latency_ms": 360.3587079999997,
       "graph": [
         "dataset-governance",
         "README",
@@ -3771,7 +5010,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3035840000009671,
+      "graph_latency_ms": 0.30399999999985994,
       "hybrid": [
         "security",
         "v2-implementation-ledger",
@@ -3779,7 +5018,22 @@
         "v2-architecture",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 294.74587600000393,
+      "hybrid_latency_ms": 361.70637500000066,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "authorization",
+          "security"
+        ],
+        "matched_terms": [
+          "and",
+          "security"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.09069734978837092
+      },
       "abstained": false
     },
     {
@@ -3798,7 +5052,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 8.620583999999099,
+      "lexical_latency_ms": 1.3156250000001535,
       "semantic": [
         "README",
         "research-limitations",
@@ -3806,7 +5060,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 315.9085839999989,
+      "semantic_latency_ms": 319.5263329999989,
       "graph": [
         "dataset-governance",
         "README",
@@ -3818,7 +5072,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29600000000229443,
+      "graph_latency_ms": 0.15275000000158911,
       "hybrid": [
         "README",
         "research-limitations",
@@ -3826,7 +5080,21 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 324.8251680000003,
+      "hybrid_latency_ms": 320.9947080000006,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "limitations",
+          "research"
+        ],
+        "matched_terms": [
+          "limitations",
+          "research"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.1176769320821638
+      },
       "abstained": false
     },
     {
@@ -3845,7 +5113,7 @@
         "release-verification",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.0527079999995692,
+      "lexical_latency_ms": 0.46741600000288486,
       "semantic": [
         "release-verification",
         "final-sprint-progress",
@@ -3853,7 +5121,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 291.35562499999776,
+      "semantic_latency_ms": 427.92979100000036,
       "graph": [
         "dataset-governance",
         "README",
@@ -3865,7 +5133,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15191699999661523,
+      "graph_latency_ms": 0.15037500000047999,
       "hybrid": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -3873,7 +5141,23 @@
         "release-verification",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 292.56024999999397,
+      "hybrid_latency_ms": 428.5475820000038,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "matched_terms": [
+          "docker",
+          "quickstart",
+          "runtime"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.11995277759898688
+      },
       "abstained": false
     },
     {
@@ -3892,7 +5176,7 @@
         "README",
         "release-verification"
       ],
-      "lexical_latency_ms": 18.854582999999536,
+      "lexical_latency_ms": 43.0766250000012,
       "semantic": [
         "final-sprint-progress",
         "v2-implementation-ledger",
@@ -3900,7 +5184,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 301.953000000001,
+      "semantic_latency_ms": 320.91137499999786,
       "graph": [
         "dataset-governance",
         "README",
@@ -3912,7 +5196,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3564170000025513,
+      "graph_latency_ms": 0.1530419999973276,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -3920,7 +5204,23 @@
         "README",
         "release-verification"
       ],
-      "hybrid_latency_ms": 321.16400000000306,
+      "hybrid_latency_ms": 364.14104199999633,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "matched_terms": [
+          "backend",
+          "graph",
+          "neo4j"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.16603806111655028
+      },
       "abstained": false
     },
     {
@@ -3939,7 +5239,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 0.8697499999996694,
+      "lexical_latency_ms": 0.49408300000308714,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -3947,7 +5247,7 @@
         "interview-guide",
         "evaluation"
       ],
-      "semantic_latency_ms": 317.7435000000024,
+      "semantic_latency_ms": 432.563499999997,
       "graph": [
         "dataset-governance",
         "README",
@@ -3959,7 +5259,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2912080000001538,
+      "graph_latency_ms": 0.3014169999993044,
       "hybrid": [
         "v2-implementation-ledger",
         "evaluation",
@@ -3967,7 +5267,23 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 318.90445800000225,
+      "hybrid_latency_ms": 433.35899999999947,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "matched_terms": [
+          "and",
+          "calibration",
+          "uncertainty"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.0726711611342401
+      },
       "abstained": false
     },
     {
@@ -3986,7 +5302,7 @@
         "data-audit",
         "research-limitations"
       ],
-      "lexical_latency_ms": 0.9754579999992075,
+      "lexical_latency_ms": 1.1809999999989884,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -3994,7 +5310,7 @@
         "dataset-governance",
         "research-limitations"
       ],
-      "semantic_latency_ms": 345.1980419999998,
+      "semantic_latency_ms": 315.52729200000226,
       "graph": [
         "dataset-governance",
         "README",
@@ -4006,7 +5322,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3273329999977648,
+      "graph_latency_ms": 0.15358299999945757,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -4014,7 +5330,23 @@
         "data-audit",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 346.50083299999676,
+      "hybrid_latency_ms": 316.86187500000074,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "matched_terms": [
+          "data",
+          "elliptic",
+          "restricted"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08955813974150618
+      },
       "abstained": false
     },
     {
@@ -4030,7 +5362,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.1851659999990716,
+      "lexical_latency_ms": 0.5241250000018738,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -4038,7 +5370,7 @@
         "README",
         "security"
       ],
-      "semantic_latency_ms": 291.3326670000025,
+      "semantic_latency_ms": 316.3072499999977,
       "graph": [
         "dataset-governance",
         "README",
@@ -4050,7 +5382,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.30424999999922875,
+      "graph_latency_ms": 0.3021669999974108,
       "hybrid": [
         "v2-implementation-ledger",
         "security",
@@ -4058,8 +5390,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 292.8220830000008,
-      "abstained": false
+      "hybrid_latency_ms": 317.13354199999696,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "banking",
+          "forecast",
+          "quantum",
+          "unsupported"
+        ],
+        "matched_terms": [
+          "banking"
+        ],
+        "query_coverage": 0.25,
+        "top_score": 0.1048463796760519
+      },
+      "abstained": true
     },
     {
       "question_id": "q-087",
@@ -4074,7 +5421,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 1.133875000000728,
+      "lexical_latency_ms": 1.2220409999983417,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -4082,7 +5429,7 @@
         "research-limitations",
         "README"
       ],
-      "semantic_latency_ms": 431.748166000002,
+      "semantic_latency_ms": 319.73908300000176,
       "graph": [
         "dataset-governance",
         "README",
@@ -4094,7 +5441,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2965830000007941,
+      "graph_latency_ms": 0.2893750000012574,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -4102,7 +5449,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 433.17862400000354,
+      "hybrid_latency_ms": 321.25049900000135,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "certainty",
+          "criminal",
+          "guarantee",
+          "unavailable"
+        ],
+        "matched_terms": [
+          "criminal",
+          "unavailable"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.10048252629965652
+      },
       "abstained": false
     },
     {
@@ -4121,7 +5484,7 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "lexical_latency_ms": 1.080084000001591,
+      "lexical_latency_ms": 0.567166999999813,
       "semantic": [
         "research-limitations",
         "evidence-matrix",
@@ -4129,7 +5492,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 301.08458300000154,
+      "semantic_latency_ms": 448.3706250000026,
       "graph": [
         "dataset-governance",
         "README",
@@ -4141,7 +5504,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.1485829999978705,
+      "graph_latency_ms": 0.34491699999961156,
       "hybrid": [
         "v2-implementation-ledger",
         "research-limitations",
@@ -4149,7 +5512,23 @@
         "evidence-matrix",
         "interview-guide"
       ],
-      "hybrid_latency_ms": 302.313250000001,
+      "hybrid_latency_ms": 449.282709000002,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "matched_terms": [
+          "redis",
+          "semantics",
+          "worker"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09598295871452611
+      },
       "abstained": false
     },
     {
@@ -4168,7 +5547,7 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 0.563292000002491,
+      "lexical_latency_ms": 1.3372079999953712,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -4176,7 +5555,7 @@
         "final-sprint-progress",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 357.82387499999754,
+      "semantic_latency_ms": 396.03062500000163,
       "graph": [
         "dataset-governance",
         "README",
@@ -4188,7 +5567,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2986659999990593,
+      "graph_latency_ms": 0.15354199999961793,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -4196,7 +5575,23 @@
         "research-limitations",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 358.6858329999991,
+      "hybrid_latency_ms": 397.5213749999966,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "matched_terms": [
+          "explanation",
+          "limitations",
+          "shap"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.109509801519636
+      },
       "abstained": false
     },
     {
@@ -4215,7 +5610,7 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.0794579999995335,
+      "lexical_latency_ms": 2.411750000000268,
       "semantic": [
         "v2-implementation-ledger",
         "v2-implementation-ledger",
@@ -4223,7 +5618,7 @@
         "final-sprint-progress",
         "evidence-matrix"
       ],
-      "semantic_latency_ms": 300.1533750000007,
+      "semantic_latency_ms": 303.8356659999977,
       "graph": [
         "dataset-governance",
         "README",
@@ -4235,7 +5630,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.30237500000040995,
+      "graph_latency_ms": 0.15166700000435185,
       "hybrid": [
         "v2-implementation-ledger",
         "release-verification",
@@ -4243,7 +5638,20 @@
         "evidence-matrix",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 301.5352080000007,
+      "hybrid_latency_ms": 306.3990830000023,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dvc",
+          "reproducibility"
+        ],
+        "matched_terms": [
+          "dvc"
+        ],
+        "query_coverage": 0.5,
+        "top_score": 0.08923611584066149
+      },
       "abstained": false
     },
     {
@@ -4262,7 +5670,7 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "lexical_latency_ms": 1.1940409999979806,
+      "lexical_latency_ms": 0.5234169999965843,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -4270,7 +5678,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 335.0664999999999,
+      "semantic_latency_ms": 298.09229199999976,
       "graph": [
         "dataset-governance",
         "README",
@@ -4282,7 +5690,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3065830000004155,
+      "graph_latency_ms": 0.297959000000958,
       "hybrid": [
         "v2-implementation-ledger",
         "README",
@@ -4290,7 +5698,23 @@
         "v2-architecture",
         "final-sprint-progress"
       ],
-      "hybrid_latency_ms": 336.56712399999833,
+      "hybrid_latency_ms": 298.9136679999973,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "matched_terms": [
+          "event",
+          "kafka",
+          "transport"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.13924012214196912
+      },
       "abstained": false
     },
     {
@@ -4309,7 +5733,7 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "lexical_latency_ms": 0.9202500000000668,
+      "lexical_latency_ms": 1.4062079999987986,
       "semantic": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -4317,7 +5741,7 @@
         "README",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 333.1313329999972,
+      "semantic_latency_ms": 315.1420000000016,
       "graph": [
         "dataset-governance",
         "README",
@@ -4329,7 +5753,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.15012499999755846,
+      "graph_latency_ms": 0.15820800000199142,
       "hybrid": [
         "dataset-governance",
         "v2-implementation-ledger",
@@ -4337,7 +5761,23 @@
         "final-sprint-progress",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 334.2017079999948,
+      "hybrid_latency_ms": 316.7064160000024,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "matched_terms": [
+          "fixture",
+          "scope",
+          "synthetic"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09961182876210327
+      },
       "abstained": false
     },
     {
@@ -4356,7 +5796,7 @@
         "interview-guide",
         "architecture"
       ],
-      "lexical_latency_ms": 0.46850000000020486,
+      "lexical_latency_ms": 0.4640420000043832,
       "semantic": [
         "governance",
         "interview-guide",
@@ -4364,7 +5804,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 302.94574999999924,
+      "semantic_latency_ms": 476.2213749999944,
       "graph": [
         "dataset-governance",
         "README",
@@ -4376,7 +5816,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.14816699999897764,
+      "graph_latency_ms": 0.2994580000006408,
       "hybrid": [
         "governance",
         "v2-implementation-ledger",
@@ -4384,7 +5824,23 @@
         "interview-guide",
         "architecture"
       ],
-      "hybrid_latency_ms": 303.56241699999845,
+      "hybrid_latency_ms": 476.9848749999994,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "matched_terms": [
+          "boundary",
+          "human",
+          "review"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.08474342578918434
+      },
       "abstained": false
     },
     {
@@ -4403,7 +5859,7 @@
         "evaluation",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 0.5608330000015371,
+      "lexical_latency_ms": 0.6888750000015875,
       "semantic": [
         "README",
         "v2-implementation-ledger",
@@ -4411,7 +5867,7 @@
         "v2-implementation-ledger",
         "README"
       ],
-      "semantic_latency_ms": 323.6524159999981,
+      "semantic_latency_ms": 270.89295799999746,
       "graph": [
         "dataset-governance",
         "README",
@@ -4423,7 +5879,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.2955420000034792,
+      "graph_latency_ms": 0.29283299999605106,
       "hybrid": [
         "README",
         "v2-implementation-ledger",
@@ -4431,7 +5887,25 @@
         "evaluation",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 324.5087910000031,
+      "hybrid_latency_ms": 271.8746659999951,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "matched_terms": [
+          "benchmark",
+          "graph",
+          "network",
+          "neural"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07614818616239054
+      },
       "abstained": false
     },
     {
@@ -4450,7 +5924,7 @@
         "README",
         "demo-guide"
       ],
-      "lexical_latency_ms": 1.2091669999989563,
+      "lexical_latency_ms": 1.2464579999971193,
       "semantic": [
         "v2-implementation-ledger",
         "README",
@@ -4458,7 +5932,7 @@
         "final-sprint-progress",
         "architecture"
       ],
-      "semantic_latency_ms": 311.9131249999967,
+      "semantic_latency_ms": 313.9332090000053,
       "graph": [
         "dataset-governance",
         "README",
@@ -4470,7 +5944,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29904199999464254,
+      "graph_latency_ms": 0.29358399999779294,
       "hybrid": [
         "v2-implementation-ledger",
         "final-sprint-progress",
@@ -4478,8 +5952,22 @@
         "README",
         "demo-guide"
       ],
-      "hybrid_latency_ms": 313.4213339999903,
-      "abstained": false
+      "hybrid_latency_ms": 315.47325100000023,
+      "answerability": {
+        "answerable": false,
+        "reason": "insufficient_corpus_support",
+        "query_terms": [
+          "api",
+          "instructions",
+          "startup"
+        ],
+        "matched_terms": [
+          "api"
+        ],
+        "query_coverage": 0.3333333333333333,
+        "top_score": 0.12898817350996178
+      },
+      "abstained": true
     },
     {
       "question_id": "q-096",
@@ -4494,7 +5982,7 @@
         "interview-guide",
         "governance"
       ],
-      "lexical_latency_ms": 29.07679100000138,
+      "lexical_latency_ms": 0.5500830000002566,
       "semantic": [
         "README",
         "model-registry",
@@ -4502,7 +5990,7 @@
         "research-limitations",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 294.75800000000163,
+      "semantic_latency_ms": 286.22858399999984,
       "graph": [
         "dataset-governance",
         "README",
@@ -4514,7 +6002,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.3200409999948306,
+      "graph_latency_ms": 0.3187499999981469,
       "hybrid": [
         "model-registry",
         "v2-implementation-ledger",
@@ -4522,7 +6010,25 @@
         "interview-guide",
         "governance"
       ],
-      "hybrid_latency_ms": 324.15483199999784,
+      "hybrid_latency_ms": 287.09741699999825,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "matched_terms": [
+          "model",
+          "proof",
+          "scores",
+          "wrongdoing"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09172585265977452
+      },
       "abstained": false
     },
     {
@@ -4541,7 +6047,7 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "lexical_latency_ms": 1.282625000001758,
+      "lexical_latency_ms": 1.1749589999965337,
       "semantic": [
         "README",
         "v2-architecture",
@@ -4549,7 +6055,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 324.26570799999865,
+      "semantic_latency_ms": 506.9031249999938,
       "graph": [
         "dataset-governance",
         "README",
@@ -4561,7 +6067,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.16220900000263327,
+      "graph_latency_ms": 0.15754200000372975,
       "hybrid": [
         "v2-architecture",
         "README",
@@ -4569,7 +6075,25 @@
         "final-sprint-progress",
         "research-limitations"
       ],
-      "hybrid_latency_ms": 325.71054200000304,
+      "hybrid_latency_ms": 508.23562599999406,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "matched_terms": [
+          "apple",
+          "cpu",
+          "fallback",
+          "silicon"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.07133423509421397
+      },
       "abstained": false
     },
     {
@@ -4588,7 +6112,7 @@
         "final-sprint-progress",
         "README"
       ],
-      "lexical_latency_ms": 0.5729159999958711,
+      "lexical_latency_ms": 1.283666999995603,
       "semantic": [
         "data-audit",
         "README",
@@ -4596,7 +6120,7 @@
         "v2-implementation-ledger",
         "final-sprint-progress"
       ],
-      "semantic_latency_ms": 294.14812499999954,
+      "semantic_latency_ms": 370.2020420000025,
       "graph": [
         "dataset-governance",
         "README",
@@ -4608,7 +6132,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.14779199999992443,
+      "graph_latency_ms": 0.1530420000008803,
       "hybrid": [
         "data-audit",
         "v2-implementation-ledger",
@@ -4616,7 +6140,22 @@
         "final-sprint-progress",
         "README"
       ],
-      "hybrid_latency_ms": 294.86883299999533,
+      "hybrid_latency_ms": 371.638750999999,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "dataset",
+          "license",
+          "restrictions"
+        ],
+        "matched_terms": [
+          "dataset",
+          "license"
+        ],
+        "query_coverage": 0.6666666666666666,
+        "top_score": 0.11277187182568865
+      },
       "abstained": false
     },
     {
@@ -4635,7 +6174,7 @@
         "README",
         "architecture"
       ],
-      "lexical_latency_ms": 0.5114160000019297,
+      "lexical_latency_ms": 0.5109169999997221,
       "semantic": [
         "evidence-matrix",
         "README",
@@ -4643,7 +6182,7 @@
         "v2-implementation-ledger",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 324.9518339999966,
+      "semantic_latency_ms": 314.0755000000013,
       "graph": [
         "dataset-governance",
         "README",
@@ -4655,7 +6194,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.31645899999688254,
+      "graph_latency_ms": 0.8069160000019338,
       "hybrid": [
         "v2-implementation-ledger",
         "v2-architecture",
@@ -4663,7 +6202,23 @@
         "README",
         "architecture"
       ],
-      "hybrid_latency_ms": 325.7797089999954,
+      "hybrid_latency_ms": 315.39333300000294,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "matched_terms": [
+          "case",
+          "investigation",
+          "workflow"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.10648626857974712
+      },
       "abstained": false
     },
     {
@@ -4682,7 +6237,7 @@
         "README",
         "v2-architecture"
       ],
-      "lexical_latency_ms": 1.5678749999992192,
+      "lexical_latency_ms": 1.834541999997441,
       "semantic": [
         "README",
         "final-sprint-progress",
@@ -4690,7 +6245,7 @@
         "quickstart",
         "v2-implementation-ledger"
       ],
-      "semantic_latency_ms": 288.9825419999994,
+      "semantic_latency_ms": 323.2902920000029,
       "graph": [
         "dataset-governance",
         "README",
@@ -4702,7 +6257,7 @@
         "model-registry",
         "v2-implementation-ledger"
       ],
-      "graph_latency_ms": 0.29475000000189766,
+      "graph_latency_ms": 0.16258300000515646,
       "hybrid": [
         "v2-implementation-ledger",
         "quickstart",
@@ -4710,7 +6265,23 @@
         "README",
         "v2-architecture"
       ],
-      "hybrid_latency_ms": 290.8451670000005,
+      "hybrid_latency_ms": 325.2874170000055,
+      "answerability": {
+        "answerable": true,
+        "reason": "supported_terms_and_retrieval_score",
+        "query_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "matched_terms": [
+          "frontend",
+          "research",
+          "workstation"
+        ],
+        "query_coverage": 1.0,
+        "top_score": 0.09621810842080514
+      },
       "abstained": false
     }
   ],

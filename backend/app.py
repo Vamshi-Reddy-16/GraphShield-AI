@@ -49,6 +49,8 @@ from backend.core.storage import (
     update_case,
     update_review,
 )
+from backend.core.trust import assess as assess_evidence
+from backend.core.trust import validate_citations
 from graph.repository import configured_repository
 from graph.temporal import bounded_neighbors, build_transaction_graph
 from scripts.build_serving_suite import ARCHITECTURES
@@ -423,6 +425,14 @@ def continuous_evaluation_report():
     return __import__("json").loads(path.read_text())
 
 
+@app.get("/v1/evaluation/v4-continuous")
+def v4_continuous_evaluation_report():
+    path = REPORT_DIR / "v4_continuous_evaluation.json"
+    if not path.exists():
+        raise HTTPException(404, "v4 delayed-label continuous evaluation has not been run")
+    return __import__("json").loads(path.read_text())
+
+
 @app.get("/v1/experiments/scalability")
 def scalability_report():
     path = REPORT_DIR / "scalability_benchmark.json"
@@ -753,10 +763,13 @@ def graph_rag_query(payload: KnowledgeQueryRequest, request: Request):
             ranked[item["document_id"]]["retrieval_methods"].append("semantic")
         fused = sorted(ranked.values(), key=lambda item: item["rrf"], reverse=True)[:payload.limit]
         graph_context = [knowledge_neighborhood(f"document:{item['document_id']}", limit=10) for item in fused]
-        if not fused or fused[0]["rrf"] <= 0:
-            return {"assistant": "local_graph_rag", "answer": "Insufficient grounded evidence was retrieved for this question.", "abstained": True, "retrieval_method": "lexical+semantic+graph_rrf", "evidence_references": [], "citations": [], "graph_context": [], "retrieval_scores": [], "limitations": "No supported evidence exceeded the retrieval boundary."}
         citations = [{"source": item["source"], "document_id": item["document_id"]} for item in fused[:3]]
-        return {"assistant": "local_graph_rag", "answer": f"Retrieved project evidence most closely matches {fused[0]['title']}. Review the cited sources before drawing a conclusion; model scores remain research indicators.", "abstained": False, "retrieval_method": "lexical+semantic+graph_rrf", "evidence_references": citations, "citations": citations, "graph_context": graph_context, "retrieval_scores": [{"document_id": item["document_id"], "rrf": item["rrf"], "methods": item["retrieval_methods"]} for item in fused], "semantic_metadata": semantic_health(), "limitations": "Deterministic local retrieval; no external LLM or restricted dataset content."}
+        evidence = assess_evidence(payload.question, lexical["results"])
+        citation_validation = validate_citations(citations)
+        if not fused or fused[0]["rrf"] <= 0 or not evidence["answerable"] or not citation_validation["valid"]:
+            return {"assistant": "local_graph_rag", "answer": "Insufficient grounded evidence was retrieved for this question.", "abstained": True, "retrieval_method": "lexical+semantic+graph_rrf", "evidence_references": [], "citations": [], "graph_context": [], "retrieval_scores": [], "answerability": evidence, "citation_validation": citation_validation, "limitations": "Evidence sufficiency policy abstained rather than generating an unsupported answer."}
+        claim = {"text": f"Retrieved project evidence most closely matches {fused[0]['title']}.", "supporting_citations": citations}
+        return {"assistant": "local_graph_rag", "answer": f"Retrieved project evidence most closely matches {fused[0]['title']}. Review the cited sources before drawing a conclusion; model scores remain research indicators.", "abstained": False, "retrieval_method": "lexical+semantic+graph_rrf", "claims": [claim], "evidence_references": citations, "citations": citations, "graph_context": graph_context, "retrieval_scores": [{"document_id": item["document_id"], "rrf": item["rrf"], "methods": item["retrieval_methods"]} for item in fused], "answerability": evidence, "citation_validation": citation_validation, "evidence_coverage": 1.0, "semantic_metadata": semantic_health(), "limitations": "Deterministic local retrieval; no external LLM or restricted dataset content."}
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 

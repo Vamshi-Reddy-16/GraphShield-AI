@@ -1,0 +1,28 @@
+{
+  "protocol_version": "v4.0",
+  "records": [
+    {
+      "id": "v3-graphrag-baseline",
+      "status": "historical",
+      "artifact": "reports/graphrag_evaluation.json",
+      "provider": "lexical+lsa+graph_rrf",
+      "evaluation_questions": 50,
+      "restricted_data": false
+    },
+    {
+      "id": "v4-graphrag-trust-policy",
+      "status": "newly-measured",
+      "artifact": "reports/graphrag_evaluation.json",
+      "provider": "lexical+lsa+graph_rrf",
+      "answerability_policy": "query coverage plus retrieval score",
+      "restricted_data": false
+    },
+    {
+      "id": "v4-delayed-label-replay",
+      "status": "newly-measured",
+      "artifact": "reports/v4_continuous_evaluation.json",
+      "protocol": "synthetic event-time replay with one-day delayed labels",
+      "restricted_data": false
+    }
+  ]
+}

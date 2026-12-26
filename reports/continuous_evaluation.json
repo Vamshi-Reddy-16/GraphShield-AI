@@ -4,7 +4,7 @@
   "challenger": "synthetic-pna-v1",
   "events": 40,
   "failed_events": 0,
-  "processing_seconds": 2.213293125,
+  "processing_seconds": 2.124848417,
   "metrics": {
     "labeled_count": 39
   },
@@ -16,8 +16,8 @@
       "label": -1,
       "champion_score": 0.6350257992744446,
       "challenger_score": 0.8401064872741699,
-      "champion_ms": 80.07254199999991,
-      "challenger_ms": 59.074209000000266,
+      "champion_ms": 66.58512500000002,
+      "challenger_ms": 56.28308300000029,
       "disagreement": 0.20508068799972534
     },
     {
@@ -26,8 +26,8 @@
       "label": 0,
       "champion_score": 0.6259337067604065,
       "challenger_score": 0.08146663010120392,
-      "champion_ms": 26.76400000000001,
-      "challenger_ms": 27.91599999999983,
+      "champion_ms": 25.733707999999744,
+      "challenger_ms": 27.864790999999833,
       "disagreement": 0.5444670766592026
     },
     {
@@ -36,8 +36,8 @@
       "label": 0,
       "champion_score": 0.7534847259521484,
       "challenger_score": 0.7618629932403564,
-      "champion_ms": 25.863708000000152,
-      "challenger_ms": 27.209124999999723,
+      "champion_ms": 25.586457999999812,
+      "challenger_ms": 26.925124999999994,
       "disagreement": 0.008378267288208008
     },
     {
@@ -46,8 +46,8 @@
       "label": 0,
       "champion_score": 0.7285429239273071,
       "challenger_score": 0.6288467049598694,
-      "champion_ms": 25.920916000000016,
-      "challenger_ms": 27.502874999999705,
+      "champion_ms": 25.518749999999812,
+      "challenger_ms": 26.838249999999952,
       "disagreement": 0.09969621896743774
     },
     {
@@ -56,8 +56,8 @@
       "label": 0,
       "champion_score": 0.004039021208882332,
       "challenger_score": 2.9802544304402545e-05,
-      "champion_ms": 25.929709000000134,
-      "challenger_ms": 27.271041999999746,
+      "champion_ms": 24.790124999999996,
+      "challenger_ms": 25.999166000000073,
       "disagreement": 0.004009218664577929
     },
     {
@@ -66,8 +66,8 @@
       "label": 0,
       "champion_score": 0.002311518881469965,
       "challenger_score": 1.8764124368880752e-12,
-      "champion_ms": 25.527749999999738,
-      "challenger_ms": 27.890082999999954,
+      "champion_ms": 24.37391600000005,
+      "challenger_ms": 25.916916999999984,
       "disagreement": 0.0023115188795935528
     },
     {
@@ -76,8 +76,8 @@
       "label": 0,
       "champion_score": 0.6350257992744446,
       "challenger_score": 0.8401064872741699,
-      "champion_ms": 26.727666999999844,
-      "challenger_ms": 27.72320799999939,
+      "champion_ms": 24.334833000000167,
+      "challenger_ms": 26.481332999999996,
       "disagreement": 0.20508068799972534
     },
     {
@@ -86,8 +86,8 @@
       "label": 0,
       "champion_score": 0.10251355916261673,
       "challenger_score": 3.7254572816891596e-05,
-      "champion_ms": 25.846167000000086,
-      "challenger_ms": 27.363041999999282,
+      "champion_ms": 24.692292000000116,
+      "challenger_ms": 25.964416000000323,
       "disagreement": 0.10247630458979984
     },
     {
@@ -96,8 +96,8 @@
       "label": 0,
       "champion_score": 4.282472332306497e-07,
       "challenger_score": 0.0,
-      "champion_ms": 25.597957999999643,
-      "challenger_ms": 27.17579099999945,
+      "champion_ms": 24.91033300000023,
+      "challenger_ms": 27.029542000000184,
       "disagreement": 4.282472332306497e-07
     },
     {
@@ -106,8 +106,8 @@
       "label": 0,
       "champion_score": 0.6350257992744446,
       "challenger_score": 0.8401064872741699,
-      "champion_ms": 25.60541699999952,
-      "challenger_ms": 26.71333400000009,
+      "champion_ms": 25.211833000000183,
+      "challenger_ms": 26.647125000000216,
       "disagreement": 0.20508068799972534
     },
     {
@@ -116,8 +116,8 @@
       "label": 0,
       "champion_score": 0.10320427268743515,
       "challenger_score": 3.2776974023818184e-08,
-      "champion_ms": 25.741416999999878,
-      "challenger_ms": 27.610541999999683,
+      "champion_ms": 25.133583000000126,
+      "challenger_ms": 26.423208000000198,
       "disagreement": 0.10320423991046113
     },
     {
@@ -126,8 +126,8 @@
       "label": 0,
       "champion_score": 0.026616372168064117,
       "challenger_score": 0.2517872750759125,
-      "champion_ms": 26.199000000000083,
-      "challenger_ms": 27.4149579999996,
+      "champion_ms": 24.64666700000029,
+      "challenger_ms": 26.022040999999607,
       "disagreement": 0.22517090290784836
     },
     {
@@ -136,8 +136,8 @@
       "label": 0,
       "champion_score": 0.6222172379493713,
       "challenger_score": 0.8216548562049866,
-      "champion_ms": 26.03795799999986,
-      "challenger_ms": 29.253540999999217,
+      "champion_ms": 24.25366699999998,
+      "challenger_ms": 25.82737500000043,
       "disagreement": 0.19943761825561523
     },
     {
@@ -146,8 +146,8 @@
       "label": 0,
       "champion_score": 0.26153382658958435,
       "challenger_score": 0.7608835697174072,
-      "champion_ms": 25.991374999999373,
-      "challenger_ms": 27.58191700000001,
+      "champion_ms": 24.479165999999886,
+      "challenger_ms": 25.912707999999895,
       "disagreement": 0.4993497431278229
     },
     {
@@ -156,8 +156,8 @@
       "label": 0,
       "champion_score": 0.3047625422477722,
       "challenger_score": 0.6817324161529541,
-      "champion_ms": 26.06987500000013,
-      "challenger_ms": 27.171499999999682,
+      "champion_ms": 24.30316699999935,
+      "challenger_ms": 25.75616599999986,
       "disagreement": 0.3769698739051819
     },
     {
@@ -166,8 +166,8 @@
       "label": 0,
       "champion_score": 0.6847051382064819,
       "challenger_score": 0.763209879398346,
-      "champion_ms": 25.281291999999844,
-      "challenger_ms": 26.97016699999999,
+      "champion_ms": 24.454083000000182,
+      "challenger_ms": 25.56024999999984,
       "disagreement": 0.07850474119186401
     },
     {
@@ -176,8 +176,8 @@
       "label": 0,
       "champion_score": 0.36578458547592163,
       "challenger_score": 0.6911305785179138,
-      "champion_ms": 25.463667000000356,
-      "challenger_ms": 26.804457999999975,
+      "champion_ms": 25.157040999999936,
+      "challenger_ms": 26.931582999999648,
       "disagreement": 0.3253459930419922
     },
     {
@@ -186,8 +186,8 @@
       "label": 0,
       "champion_score": 0.4609982669353485,
       "challenger_score": 0.7933375835418701,
-      "champion_ms": 24.998957999999405,
-      "challenger_ms": 26.6270000000004,
+      "champion_ms": 25.07320900000032,
+      "challenger_ms": 26.379957999999704,
       "disagreement": 0.3323393166065216
     },
     {
@@ -196,8 +196,8 @@
       "label": 0,
       "champion_score": 0.5429311394691467,
       "challenger_score": 0.6496685743331909,
-      "champion_ms": 25.06862500000029,
-      "challenger_ms": 26.778250000000448,
+      "champion_ms": 25.450208999999724,
+      "challenger_ms": 26.99258300000018,
       "disagreement": 0.10673743486404419
     },
     {
@@ -206,8 +206,8 @@
       "label": 0,
       "champion_score": 0.57746821641922,
       "challenger_score": 0.7338705062866211,
-      "champion_ms": 25.14879199999953,
-      "challenger_ms": 26.9615829999994,
+      "champion_ms": 25.237125000000304,
+      "challenger_ms": 26.520916000000838,
       "disagreement": 0.15640228986740112
     },
     {
@@ -216,8 +216,8 @@
       "label": 0,
       "champion_score": 0.36578458547592163,
       "challenger_score": 0.6911305785179138,
-      "champion_ms": 25.2630000000007,
-      "challenger_ms": 26.598791999999705,
+      "champion_ms": 25.179582999999894,
+      "challenger_ms": 26.77962500000053,
       "disagreement": 0.3253459930419922
     },
     {
@@ -226,8 +226,8 @@
       "label": 0,
       "champion_score": 0.0032838506158441305,
       "challenger_score": 1.0530649872345522e-14,
-      "champion_ms": 25.182499999999663,
-      "challenger_ms": 26.873333000000166,
+      "champion_ms": 24.93962500000002,
+      "challenger_ms": 26.24245799999958,
       "disagreement": 0.0032838506158336
     },
     {
@@ -236,8 +236,8 @@
       "label": 0,
       "champion_score": 0.6936076879501343,
       "challenger_score": 0.8105271458625793,
-      "champion_ms": 25.180916000000053,
-      "challenger_ms": 26.55479199999977,
+      "champion_ms": 25.27095800000012,
+      "challenger_ms": 26.486375000000173,
       "disagreement": 0.11691945791244507
     },
     {
@@ -246,8 +246,8 @@
       "label": 0,
       "champion_score": 0.7982827425003052,
       "challenger_score": 0.7291939854621887,
-      "champion_ms": 25.026249999999806,
-      "challenger_ms": 27.220625,
+      "champion_ms": 24.941832999999747,
+      "challenger_ms": 26.317167000000197,
       "disagreement": 0.06908875703811646
     },
     {
@@ -256,8 +256,8 @@
       "label": 0,
       "champion_score": 0.6259337067604065,
       "challenger_score": 0.08146663010120392,
-      "champion_ms": 25.939250000000413,
-      "challenger_ms": 27.230540999999775,
+      "champion_ms": 24.92933300000022,
+      "challenger_ms": 26.01362500000004,
       "disagreement": 0.5444670766592026
     },
     {
@@ -266,8 +266,8 @@
       "label": 0,
       "champion_score": 0.2457267940044403,
       "challenger_score": 0.5578670501708984,
-      "champion_ms": 25.56195799999994,
-      "challenger_ms": 27.359500000000203,
+      "champion_ms": 24.420207999999555,
+      "challenger_ms": 25.877624999999682,
       "disagreement": 0.31214025616645813
     },
     {
@@ -276,8 +276,8 @@
       "label": 0,
       "champion_score": 0.18269552290439606,
       "challenger_score": 0.6638892889022827,
-      "champion_ms": 26.051041000000552,
-      "challenger_ms": 27.78941700000015,
+      "champion_ms": 24.531542000000073,
+      "challenger_ms": 26.013750000000613,
       "disagreement": 0.48119376599788666
     },
     {
@@ -286,8 +286,8 @@
       "label": 0,
       "champion_score": 0.7875291109085083,
       "challenger_score": 0.8215699791908264,
-      "champion_ms": 26.074874999999942,
-      "challenger_ms": 27.619583999999975,
+      "champion_ms": 24.6383330000004,
+      "challenger_ms": 25.60812499999976,
       "disagreement": 0.034040868282318115
     },
     {
@@ -296,8 +296,8 @@
       "label": 0,
       "champion_score": 0.03686248138546944,
       "challenger_score": 0.014342610724270344,
-      "champion_ms": 26.42070899999993,
-      "challenger_ms": 27.355208000000353,
+      "champion_ms": 24.712250000000324,
+      "challenger_ms": 26.530999999999416,
       "disagreement": 0.022519870661199093
     },
     {
@@ -306,8 +306,8 @@
       "label": 0,
       "champion_score": 0.7285429239273071,
       "challenger_score": 0.6288467049598694,
-      "champion_ms": 26.00262500000028,
-      "challenger_ms": 27.259082999999684,
+      "champion_ms": 25.211542000000087,
+      "challenger_ms": 27.003291999999846,
       "disagreement": 0.09969621896743774
     },
     {
@@ -316,8 +316,8 @@
       "label": 0,
       "champion_score": 0.57746821641922,
       "challenger_score": 0.7338705062866211,
-      "champion_ms": 25.738958999999895,
-      "challenger_ms": 27.500834000000474,
+      "champion_ms": 24.767124999999446,
+      "challenger_ms": 26.489832999999408,
       "disagreement": 0.15640228986740112
     },
     {
@@ -326,8 +326,8 @@
       "label": 0,
       "champion_score": 0.00012669003626797348,
       "challenger_score": 2.6323605316790115e-21,
-      "champion_ms": 26.169417000000195,
-      "challenger_ms": 27.472333000000404,
+      "champion_ms": 24.221250000000083,
+      "challenger_ms": 25.782167000000022,
       "disagreement": 0.00012669003626797348
     },
     {
@@ -336,8 +336,8 @@
       "label": 0,
       "champion_score": 0.6350257992744446,
       "challenger_score": 0.8401064872741699,
-      "champion_ms": 25.656416999999543,
-      "challenger_ms": 27.367917000000297,
+      "champion_ms": 24.60466700000019,
+      "challenger_ms": 26.135917000000397,
       "disagreement": 0.20508068799972534
     },
     {
@@ -346,8 +346,8 @@
       "label": 0,
       "champion_score": 0.23707148432731628,
       "challenger_score": 0.7053347229957581,
-      "champion_ms": 26.184332999999782,
-      "challenger_ms": 27.23458299999937,
+      "champion_ms": 24.299457999999774,
+      "challenger_ms": 26.353041999999327,
       "disagreement": 0.4682632386684418
     },
     {
@@ -356,8 +356,8 @@
       "label": 0,
       "champion_score": 0.1823865920305252,
       "challenger_score": 0.5201345086097717,
-      "champion_ms": 25.704499999999797,
-      "challenger_ms": 27.46241699999974,
+      "champion_ms": 25.382875000000027,
+      "challenger_ms": 26.39441700000056,
       "disagreement": 0.3377479165792465
     },
     {
@@ -366,8 +366,8 @@
       "label": 0,
       "champion_score": 0.012026077136397362,
       "challenger_score": 2.5932988154686575e-22,
-      "champion_ms": 26.654125000000306,
-      "challenger_ms": 27.868125000000354,
+      "champion_ms": 24.734665999999628,
+      "challenger_ms": 26.593583000000365,
       "disagreement": 0.012026077136397362
     },
     {
@@ -376,8 +376,8 @@
       "label": 0,
       "champion_score": 0.002311518881469965,
       "challenger_score": 1.8764124368880752e-12,
-      "champion_ms": 26.00699999999989,
-      "challenger_ms": 27.755749999999857,
+      "champion_ms": 25.228833999999978,
+      "challenger_ms": 26.464458000000413,
       "disagreement": 0.0023115188795935528
     },
     {
@@ -386,8 +386,8 @@
       "label": 0,
       "champion_score": 0.7875291109085083,
       "challenger_score": 0.8215699791908264,
-      "champion_ms": 26.007541000000245,
-      "challenger_ms": 27.347583000000064,
+      "champion_ms": 24.99012500000042,
+      "challenger_ms": 26.741292000000527,
       "disagreement": 0.034040868282318115
     },
     {
@@ -396,8 +396,8 @@
       "label": 0,
       "champion_score": 0.8069759011268616,
       "challenger_score": 0.7040745615959167,
-      "champion_ms": 25.703709000000075,
-      "challenger_ms": 27.41024999999997,
+      "champion_ms": 25.078582999999988,
+      "challenger_ms": 26.31691699999994,
       "disagreement": 0.10290133953094482
     },
     {
@@ -406,8 +406,8 @@
       "label": 0,
       "champion_score": 5.9862406487809494e-05,
       "challenger_score": 3.5418734461938016e-23,
-      "champion_ms": 25.355625000000437,
-      "challenger_ms": 26.536667000000236,
+      "champion_ms": 25.063541999999828,
+      "challenger_ms": 26.79604099999988,
       "disagreement": 5.9862406487809494e-05
     }
   ],

@@ -234,6 +234,15 @@ def test_v3_research_pdf_export_contract():
     assert response.content.startswith(b"%PDF-")
 
 
+def test_v4_graph_rag_abstains_on_unsupported_query():
+    client = TestClient(app)
+    response = client.post("/v1/graphrag/query", json={"question": "quantum banking forecast guarantee"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["abstained"] is True
+    assert body["answerability"]["reason"] == "insufficient_corpus_support"
+
+
 def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
     client = TestClient(app)
     event = {"event_id": "evt-test-1", "transaction_id": "tx-0001", "node_id": "acct-001"}

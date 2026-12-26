@@ -11,6 +11,7 @@ import numpy as np
 from backend.core.knowledge import graph_neighborhood
 from backend.core.knowledge import search as lexical_search
 from backend.core.semantic import search as semantic_search
+from backend.core.trust import assess
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/graphrag_evaluation.json"
@@ -82,10 +83,16 @@ def run() -> dict:
         fused = list(dict.fromkeys(record["lexical"] + record["semantic"] + record["graph"]))
         record["hybrid"] = fused[:5]
         record["hybrid_latency_ms"] = record["lexical_latency_ms"] + record["semantic_latency_ms"] + record["graph_latency_ms"]
-        record["abstained"] = not item["answerable"] and not fused
+        record["answerability"] = assess(item["question"], lexical_search(item["question"], limit=5)["results"])
+        record["abstained"] = not record["answerability"]["answerable"]
         records.append(record)
     providers = ["lexical", "semantic", "graph", "hybrid"]
-    report = {"dataset": "permitted_graphshield_documentation", "question_count": len(records), "development_evaluation_split": "first 50 development, final 50 evaluation", "metrics": {provider: _metrics(records[50:], provider) for provider in providers}, "abstention": {"unanswerable_questions": sum(not r["answerable"] for r in records[50:]), "abstained": sum(r["abstained"] for r in records[50:])}, "records": records, "limitations": "Retrieval relevance is not answer correctness; expected sources are manually specified project-document references."}
+    evaluation = records[50:]
+    true_positive = sum(not r["answerable"] and r["abstained"] for r in evaluation)
+    false_positive = sum(r["answerable"] and r["abstained"] for r in evaluation)
+    true_negative = sum(r["answerable"] and not r["abstained"] for r in evaluation)
+    false_negative = sum(not r["answerable"] and not r["abstained"] for r in evaluation)
+    report = {"dataset": "permitted_graphshield_documentation", "question_count": len(records), "development_evaluation_split": "first 50 development, final 50 evaluation", "metrics": {provider: _metrics(evaluation, provider) for provider in providers}, "abstention": {"unanswerable_questions": sum(not r["answerable"] for r in evaluation), "abstained": sum(r["abstained"] for r in evaluation), "correct_abstention_rate": true_positive / max(1, true_positive + false_negative), "incorrect_abstention_rate": false_positive / max(1, false_positive + true_negative), "answerability_f1": 2 * true_negative / max(1, 2 * true_negative + false_positive + false_negative)}, "records": records, "limitations": "Retrieval relevance is not answer correctness; expected sources are manually specified project-document references."}
     REPORT.write_text(json.dumps(report, indent=2))
     return report
 
