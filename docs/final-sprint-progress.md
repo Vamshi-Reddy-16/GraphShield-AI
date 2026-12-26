@@ -17,16 +17,24 @@ Started from remote HEAD `c88d5bc3a881dd489402e9a829c1ec40fbf70b82`.
   data only; local Docker is unavailable and local Playwright browser install
   did not complete, so these remain pending hosted evidence.
 
-## Verification in progress
+## Final verification
 
-- Exact post-repair GitHub Actions workflow.
-- Browser and Docker release gates.
-- Final release-candidate documentation and local verification.
+- Local browser verification: 4/4 Chromium desktop/mobile tests passed.
+- Local verification: Ruff passed; 15 backend tests passed; frontend unit test and
+  production build passed; `git diff --check` passed.
+- Exact pushed commit `f0fa23e279278a4ee5a440b42939423b614df8d2` passed all hosted gates:
+  - [standard verification](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51894486514)
+  - [graph smoke](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51894486511)
+  - [browser E2E](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51894486488)
+  - [Docker Compose runtime](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51894486490)
 
 ## Blocked or restricted
 
 - Elliptic raw and derived artifacts remain local-only.
-- Browser host and Docker availability must be tested before release qualification.
+- Docker is unavailable on the local host; the Compose runtime passed in hosted CI.
+- The local venv lacks Argon2 while network installation was unavailable; hosted CI
+  installed the pinned project dependencies and the local tests passed with the
+  already-installed user-site Argon2 package.
 - The existing MLflow report contains a machine-specific artifact URI and remains uncommitted.
 
 ## Commits
@@ -42,7 +50,5 @@ Started from remote HEAD `c88d5bc3a881dd489402e9a829c1ec40fbf70b82`.
 
 ## Current release decision
 
-Standard CI is green on the latest observed equivalent commit. Browser and
-Docker workflows have run hosted attempts but are not yet both green on the
-latest exact commit. Stable `v1.0.0` is therefore not tagged. The project is an
-honest release candidate until those mandatory runtime gates complete.
+The mandatory hosted release gates passed on `f0fa23e`. Version metadata and
+release documentation are being finalized before the annotated `v1.0.0` tag.
