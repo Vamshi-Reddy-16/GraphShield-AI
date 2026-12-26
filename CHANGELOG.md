@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.0.0 - 2026-12-26
+
+- Added five checksum-validated synthetic GNN serving artifacts: GCN,
+  GraphSAGE, GATv2, PNA and TransformerConv.
+- Added optional PostgreSQL Core persistence for authentication, cases,
+  reviews, model registry and jobs, verified against a disposable service.
+- Added optional Kafka-compatible synthetic event transport with explicit
+  at-least-once semantics and duplicate tracking.
+- Added actual SHAP LinearExplainer output for the trusted synthetic logistic
+  model and integrated it into the explanation workspace.
+- Preserved deterministic SQLite/local event operation, restricted dataset
+  boundaries, and v1.0.0 compatibility.
+
+This release remains a local-first research platform. Model scores are research
+indicators, not proof of wrongdoing, and no financial accounts or transactions
+are connected or executed.
+
 ## v1.0.0 - 2026-12-26
 
 - Added Elliptic known-label chronological benchmark with local-only outputs.

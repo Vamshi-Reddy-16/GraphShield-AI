@@ -1,6 +1,6 @@
 # GraphShield-AI v2 implementation ledger
 
-This ledger tracks executed v2 work without changing the stable `v1.0.0`
+This ledger tracks executed v2 work while preserving the stable `v1.0.0`
 tag. Measurements are local or hosted only when explicitly stated.
 
 ## Completed and verified locally
@@ -52,7 +52,7 @@ tag. Measurements are local or hosted only when explicitly stated.
   tracking; exactly-once is not claimed.
 - Actual SHAP `LinearExplainer` execution is exposed through the classical
   explanation API and React workspace.
-- 24 backend tests, 2 optional skips, Ruff, frontend unit tests, production
+- 25 backend tests, 3 optional skips, Ruff, frontend unit tests, production
   build, and diff check passed locally after the integration changes.
 
 ## Commits
@@ -70,12 +70,11 @@ tag. Measurements are local or hosted only when explicitly stated.
 ## Current integration boundary
 
 The public serving artifacts are trained only on the deterministic synthetic
-fixture.  Historical AMLSim and Elliptic measurements remain research-only and
-are not inherited by these artifacts.  Neo4j and Redis have hosted service
-verification.  PostgreSQL is optional and currently limited to a safe health
-  core application repositories are service-tested. Kafka-compatible broker
-  execution is optional and the default event transport remains deterministic
-  local processing. External Gemini calls are not enabled.
+fixture. Historical AMLSim and Elliptic measurements remain research-only and
+are not inherited by these artifacts. Neo4j, Redis, PostgreSQL core
+repositories, Kafka-compatible transport, browser, Docker, standard CI and
+graph smoke have hosted verification. The default event transport remains
+deterministic local processing. External Gemini calls are not enabled.
 
 ## Explicitly unavailable or not yet verified
 
@@ -96,6 +95,13 @@ verification.  PostgreSQL is optional and currently limited to a safe health
 - [Graph smoke on `8f285ae`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51896915067)
 - [Neo4j service smoke on `65f65e8`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51898408884)
 - [Redis worker smoke on `4827598`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51898794503)
+- [Standard verification on `3cb3d82`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51905238814)
+- [Browser E2E on `3cb3d82`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51905238756)
+- [Docker runtime on `3cb3d82`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51905238800)
+- [Graph smoke on `3cb3d82`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51905238765)
+- [PostgreSQL application smoke on `3cb3d82`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51905238812)
+- [Kafka smoke on `04f4a13`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51905118155)
+- [SHAP smoke on `6c7c34c`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51904629553)
 
 ## Scientific boundaries
 

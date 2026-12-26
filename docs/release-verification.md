@@ -34,3 +34,9 @@ machine-specific artifact URI and is not automatically committed.
 
 Browser and Docker are release gates only when their runtimes are actually
 available. No screenshot or container result is claimed without execution.
+
+## v2.0.0 hosted evidence
+
+The final release candidate passed standard verification, browser E2E, Docker
+runtime, graph smoke and PostgreSQL application tests on commit `3cb3d82`.
+Kafka-compatible transport passed on `04f4a13`; SHAP passed on `6c7c34c`.
