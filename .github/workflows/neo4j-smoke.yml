@@ -1,0 +1,36 @@
+name: neo4j-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['graph/repository.py', 'tests/test_neo4j_integration.py', 'pyproject.toml', 'Makefile']
+
+permissions: {contents: read}
+
+jobs:
+  neo4j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/test-password-123
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p test-password-123 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -e '.[dev,graphdb]'
+      - name: Verify Neo4j repository contracts
+        env:
+          GRAPHSHIELD_NEO4J_URI: bolt://127.0.0.1:7687
+          GRAPHSHIELD_NEO4J_USER: neo4j
+          GRAPHSHIELD_NEO4J_PASSWORD: test-password-123
+        run: python -m pytest -q tests/test_neo4j_integration.py

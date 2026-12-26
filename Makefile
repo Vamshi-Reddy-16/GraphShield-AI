@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn validate-serving-artifacts benchmark-inference serving-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn validate-serving-artifacts benchmark-inference serving-smoke neo4j-smoke graph-import fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -51,6 +51,12 @@ benchmark-inference: validate-serving-artifacts
 
 serving-smoke: validate-serving-artifacts
 	$(PYTHON) -c "from fastapi.testclient import TestClient; from backend.app import app; c=TestClient(app); print(c.post('/v1/inference', json={'model_id':'synthetic-graphsage-v1','node_id':'acct-001'}).json())"
+
+neo4j-smoke:
+	GRAPHSHIELD_NEO4J_URI=$${GRAPHSHIELD_NEO4J_URI:-bolt://127.0.0.1:7687} GRAPHSHIELD_NEO4J_USER=$${GRAPHSHIELD_NEO4J_USER:-neo4j} GRAPHSHIELD_NEO4J_PASSWORD=$${GRAPHSHIELD_NEO4J_PASSWORD:-test-password-123} $(PYTHON) -m pytest -q tests/test_neo4j_integration.py
+
+graph-import: data
+	GRAPHSHIELD_GRAPH_BACKEND=neo4j $(PYTHON) -c "import os, pandas as pd; from graph.repository import configured_repository; from backend.core.config import DATA_DIR; frame=pd.read_csv(DATA_DIR/'synthetic_ci_fixture.csv', parse_dates=['timestamp']); print(configured_repository().ingest(frame, 'synthetic_ci_fixture'))"
 
 demo: data build-artifacts train evaluate
 
