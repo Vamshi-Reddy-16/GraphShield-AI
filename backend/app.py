@@ -6,10 +6,10 @@ from typing import Union
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
-from backend.core import redis_jobs
+from backend.core import agents, redis_jobs
 from backend.core.auth import csrf_valid, login, register, revoke, session
 from backend.core.classical_explanations import explain_logistic
 from backend.core.config import DATA_DIR, REPORT_DIR
@@ -20,11 +20,12 @@ from backend.core.explanations import explain_gnn
 from backend.core.jobs import manager
 from backend.core.knowledge import graph_neighborhood as knowledge_neighborhood
 from backend.core.knowledge import health as knowledge_health
-from backend.core.knowledge import query as knowledge_query
 from backend.core.knowledge import search as knowledge_search
 from backend.core.monitoring import monitor
 from backend.core.postgres import health as postgres_health
 from backend.core.replay import replay_events
+from backend.core.semantic import health as semantic_health
+from backend.core.semantic import search as semantic_search
 from backend.core.serving import (
     ArtifactError,
     artifact_health,
@@ -203,6 +204,13 @@ class KnowledgeQueryRequest(BaseModel):
     limit: int = Field(default=5, ge=1, le=10)
 
 
+class AgentInvestigationRequest(BaseModel):
+    project_id: str = Field(default="local-demo", min_length=1, max_length=128)
+    node_id: str = Field(min_length=1, max_length=128)
+    question: str = Field(min_length=1, max_length=500)
+    model_id: str = Field(default="synthetic-graphsage-v1", min_length=1, max_length=128)
+
+
 def load_frame():
     path = DATA_DIR / "synthetic_ci_fixture.csv"
     if not path.exists():
@@ -212,8 +220,10 @@ def load_frame():
 
 @app.middleware("http")
 async def correlation(request: Request, call_next):
+    started = __import__("time").perf_counter()
     request.state.correlation_id = request.headers.get("x-correlation-id", str(uuid.uuid4()))
     response = await call_next(request)
+    monitor.record_http(request.method, request.url.path, response.status_code, (__import__("time").perf_counter() - started) * 1000)
     response.headers["x-correlation-id"] = request.state.correlation_id
     return response
 
@@ -221,6 +231,11 @@ async def correlation(request: Request, call_next):
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "graphshield-api", "research_only": True}
+
+
+@app.get("/metrics", response_class=PlainTextResponse)
+def metrics():
+    return monitor.prometheus()
 
 
 @app.get("/ready")
@@ -656,7 +671,8 @@ def copilot_query(payload: CopilotRequest, request: Request):
 
 @app.get("/v1/knowledge/health")
 def knowledge_graph_health():
-    return knowledge_health()
+    graph_status = knowledge_health()
+    return {**graph_status, "knowledge_graph": graph_status, "semantic_index": semantic_health()}
 
 
 @app.get("/v1/knowledge/search")
@@ -678,9 +694,69 @@ def graph_rag_query(payload: KnowledgeQueryRequest, request: Request):
     if os.getenv("GRAPHSHIELD_AUTH_REQUIRED", "0") == "1" and actor is None:
         raise HTTPException(401, "authentication required")
     try:
-        return knowledge_query(payload.question, limit=payload.limit)
+        lexical = knowledge_search(payload.question, limit=payload.limit)
+        semantic = semantic_search(payload.question, limit=payload.limit)
+        # Reciprocal-rank fusion keeps both retrieval paths visible and avoids
+        # making the latent-semantic baseline look like a generative model.
+        ranked: dict[str, dict] = {}
+        for rank, item in enumerate(lexical["results"], 1):
+            ranked.setdefault(item["document_id"], {**item, "retrieval_methods": []})["rrf"] = ranked.get(item["document_id"], {}).get("rrf", 0) + 1 / (60 + rank)
+            ranked[item["document_id"]]["retrieval_methods"].append("lexical")
+        for rank, item in enumerate(semantic["results"], 1):
+            ranked.setdefault(item["document_id"], {**item, "retrieval_methods": []})["rrf"] = ranked.get(item["document_id"], {}).get("rrf", 0) + 1 / (60 + rank)
+            ranked[item["document_id"]]["retrieval_methods"].append("semantic")
+        fused = sorted(ranked.values(), key=lambda item: item["rrf"], reverse=True)[:payload.limit]
+        graph_context = [knowledge_neighborhood(f"document:{item['document_id']}", limit=10) for item in fused]
+        if not fused or fused[0]["rrf"] <= 0:
+            return {"assistant": "local_graph_rag", "answer": "Insufficient grounded evidence was retrieved for this question.", "abstained": True, "retrieval_method": "lexical+semantic+graph_rrf", "evidence_references": [], "citations": [], "graph_context": [], "retrieval_scores": [], "limitations": "No supported evidence exceeded the retrieval boundary."}
+        citations = [{"source": item["source"], "document_id": item["document_id"]} for item in fused[:3]]
+        return {"assistant": "local_graph_rag", "answer": f"Retrieved project evidence most closely matches {fused[0]['title']}. Review the cited sources before drawing a conclusion; model scores remain research indicators.", "abstained": False, "retrieval_method": "lexical+semantic+graph_rrf", "evidence_references": citations, "citations": citations, "graph_context": graph_context, "retrieval_scores": [{"document_id": item["document_id"], "rrf": item["rrf"], "methods": item["retrieval_methods"]} for item in fused], "semantic_metadata": semantic_health(), "limitations": "Deterministic local retrieval; no external LLM or restricted dataset content."}
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/v1/retrieval/semantic")
+def semantic_search_route(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, ge=1, le=10)):
+    try:
+        return semantic_search(q, limit=limit)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/v1/agents/investigations", status_code=202)
+def start_agent_investigation(payload: AgentInvestigationRequest, request: Request):
+    actor = require_review_actor(request)
+    if actor.get("role") not in {"administrator", "researcher", "analyst", "demo"}:
+        raise HTTPException(403, "agent investigations require an authorized research role")
+    try:
+        return agents.start(project_id=payload.project_id, node_id=payload.node_id, question=payload.question, model_id=payload.model_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/v1/agents/investigations/{workflow_id}")
+def agent_investigation_status(workflow_id: str):
+    result = agents.get(workflow_id)
+    if result is None:
+        raise HTTPException(404, "workflow not found")
+    return result
+
+
+@app.get("/v1/agents/investigations/{workflow_id}/trace")
+def agent_investigation_trace(workflow_id: str):
+    result = agents.get(workflow_id)
+    if result is None:
+        raise HTTPException(404, "workflow not found")
+    return {"workflow_id": workflow_id, "trace": result["trace"]}
+
+
+@app.post("/v1/agents/investigations/{workflow_id}/cancel")
+def cancel_agent_investigation(workflow_id: str, request: Request):
+    require_review_actor(request)
+    result = agents.cancel(workflow_id)
+    if result is None:
+        raise HTTPException(404, "workflow not found")
+    return {"workflow_id": workflow_id, "status": result["status"]}
 
 
 @app.post("/v1/explanations/gnn")

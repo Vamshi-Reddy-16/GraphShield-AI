@@ -68,3 +68,15 @@ class GraphShieldClient:
 
     def create_review(self, transaction_id: str, dataset_id: str, note: str = "") -> dict:
         return self._request("/v1/reviews", {"transaction_id": transaction_id, "dataset_id": dataset_id, "state": "pending", "note": note}, "POST")
+
+    def semantic_search(self, question: str, limit: int = 5) -> dict:
+        return self._request(f"/v1/retrieval/semantic?q={urllib.parse.quote(question)}&limit={limit}")
+
+    def graph_rag(self, question: str, limit: int = 5) -> dict:
+        return self._request("/v1/graphrag/query", {"question": question, "limit": limit}, "POST")
+
+    def start_investigation(self, node_id: str, question: str, model_id: str = "synthetic-graphsage-v1", project_id: str = "local-demo") -> dict:
+        return self._request("/v1/agents/investigations", {"node_id": node_id, "question": question, "model_id": model_id, "project_id": project_id}, "POST")
+
+    def investigation(self, workflow_id: str) -> dict:
+        return self._request(f"/v1/agents/investigations/{urllib.parse.quote(workflow_id)}")

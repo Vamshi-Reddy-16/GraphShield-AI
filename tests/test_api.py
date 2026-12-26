@@ -201,6 +201,31 @@ def test_v3_knowledge_graph_and_rag_contracts():
     assert neighborhood.status_code == 200
 
 
+def test_v3_semantic_retrieval_and_governed_agent_workflow():
+    client = TestClient(app)
+    semantic = client.get("/v1/retrieval/semantic", params={"q": "temporal graph leakage"})
+    assert semantic.status_code == 200
+    assert semantic.json()["embedding_model"] == "sklearn_tfidf_truncated_svd"
+    workflow = client.post("/v1/agents/investigations", json={"node_id": "acct-001", "question": "What evidence supports this investigation?"})
+    assert workflow.status_code == 202
+    body = workflow.json()
+    assert body["status"] == "completed"
+    assert body["trace"]
+    trace = client.get(f"/v1/agents/investigations/{body['workflow_id']}/trace")
+    assert trace.status_code == 200
+    assert any(item["agent"] == "GOVERNANCE_REVIEWER" for item in trace.json()["trace"])
+    metrics = client.get("/metrics")
+    assert metrics.status_code == 200
+    assert "graphshield_http_requests_total" in metrics.text
+
+
+def test_v3_agent_requires_auth_when_application_auth_is_enabled(monkeypatch):
+    monkeypatch.setenv("GRAPHSHIELD_AUTH_REQUIRED", "1")
+    client = TestClient(app)
+    response = client.post("/v1/agents/investigations", json={"node_id": "acct-001", "question": "restricted"})
+    assert response.status_code == 401
+
+
 def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
     client = TestClient(app)
     event = {"event_id": "evt-test-1", "transaction_id": "tx-0001", "node_id": "acct-001"}

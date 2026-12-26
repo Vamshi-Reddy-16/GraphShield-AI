@@ -1,0 +1,262 @@
+{
+  "index_version": "lsa-docs-v1",
+  "embedding_provider": "sklearn_tfidf_truncated_svd",
+  "embedding_model_revision": "scikit-learn-1.x-random-state-42",
+  "dimensions": 41,
+  "documents": [
+    {
+      "document_id": "README:chunk-0",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "9f27dcb829c93bdf7d8f2a1b26f0240589d2e209025afe3334654b6d791ef8bb"
+    },
+    {
+      "document_id": "README:chunk-1",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "ccc0aa3fe2d0c92ee130083c4f00c06cefc7b71d71a55e6f902ca4f52ad29fcb"
+    },
+    {
+      "document_id": "README:chunk-2",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "4d6327c98c562ef1af59c7d9f0650f79641f41cc343027a10791f6195c31644b"
+    },
+    {
+      "document_id": "README:chunk-3",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "fd5984808314bd00265516305827942911e2edc2e81149fa050535b902ec2523"
+    },
+    {
+      "document_id": "README:chunk-4",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "980dcaa67593c9252509824485d8b3e2d129d353ee5b46b518425fd5719d609a"
+    },
+    {
+      "document_id": "README:chunk-5",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "93e17a69453c999f871953434a4c6cd3627c3f2ae25e99e354a46b1402e14cf6"
+    },
+    {
+      "document_id": "README:chunk-6",
+      "source": "README.md",
+      "access": "public",
+      "chunk_sha256": "ccf58d477c71979402ed4e92d091585b279bf19144494d2b1eb2c46d2404fc17"
+    },
+    {
+      "document_id": "research-limitations:chunk-0",
+      "source": "docs/research-limitations.md",
+      "access": "public",
+      "chunk_sha256": "4edd1df0d9b09c88f368e673630bb83805ae951a7e7d714d9a567d3353f29a50"
+    },
+    {
+      "document_id": "research-limitations:chunk-1",
+      "source": "docs/research-limitations.md",
+      "access": "public",
+      "chunk_sha256": "ef0eb4f802593751c86987678b2d2cc766267b6c432410f2113252c97d81aa73"
+    },
+    {
+      "document_id": "advanced-research:chunk-0",
+      "source": "docs/advanced-research.md",
+      "access": "public",
+      "chunk_sha256": "63767a21d31c675e5467f38a8db40818eb9207d759e8f9c6542c131cc7a72d47"
+    },
+    {
+      "document_id": "architecture:chunk-0",
+      "source": "docs/architecture.md",
+      "access": "public",
+      "chunk_sha256": "2b8a89a400d7e4a12e5641b516980ef14640391b6fbe0b0a8d8cca77ba8164ef"
+    },
+    {
+      "document_id": "data-audit:chunk-0",
+      "source": "docs/data-audit.md",
+      "access": "public",
+      "chunk_sha256": "de4aca5d5529f25000f270b4eb7b76b26a72e68d5bbc25195618ac1d5dee0adf"
+    },
+    {
+      "document_id": "data-audit:chunk-1",
+      "source": "docs/data-audit.md",
+      "access": "public",
+      "chunk_sha256": "45e477348322c64c3355575362711252540b3de9b1c9f857e00b001ebab73c24"
+    },
+    {
+      "document_id": "dataset-governance:chunk-0",
+      "source": "docs/dataset-governance.md",
+      "access": "public",
+      "chunk_sha256": "cccf7e86b2a624ac8abc31dd190eb9133d7e6820407123d02ca6464a8dc166c8"
+    },
+    {
+      "document_id": "demo-guide:chunk-0",
+      "source": "docs/demo-guide.md",
+      "access": "public",
+      "chunk_sha256": "5dcd5ca1e3c4517a9b3c7699b8e87fab5f5de6d543f5cceb9da4a8649311907f"
+    },
+    {
+      "document_id": "evaluation:chunk-0",
+      "source": "docs/evaluation.md",
+      "access": "public",
+      "chunk_sha256": "18ecfde1b9ef37d801d53b31af0dafbbe886d39afebafb4d9c54402f707f010f"
+    },
+    {
+      "document_id": "evidence-matrix:chunk-0",
+      "source": "docs/evidence-matrix.md",
+      "access": "public",
+      "chunk_sha256": "3b30177cfeef7237b28117abaa8e0633fe99b0989512aa91b498fdf1c13c7b28"
+    },
+    {
+      "document_id": "evidence-matrix:chunk-1",
+      "source": "docs/evidence-matrix.md",
+      "access": "public",
+      "chunk_sha256": "54451ae3ee09654b57349082a2709ede6175620ddf17629ffc3c2fe3107bd28c"
+    },
+    {
+      "document_id": "final-sprint-progress:chunk-0",
+      "source": "docs/final-sprint-progress.md",
+      "access": "public",
+      "chunk_sha256": "a4a2f9a619288d1bf1035f26042f8c339a23a894f697af6fc72e4990faeace11"
+    },
+    {
+      "document_id": "final-sprint-progress:chunk-1",
+      "source": "docs/final-sprint-progress.md",
+      "access": "public",
+      "chunk_sha256": "72a04f1ccad7979096131ec00ef8eab88ae2a13465636cfe9a2d4ef928dd753d"
+    },
+    {
+      "document_id": "final-sprint-progress:chunk-2",
+      "source": "docs/final-sprint-progress.md",
+      "access": "public",
+      "chunk_sha256": "de80f2b1e1daabb2d06cb21a3cbd35081f99a0a280aa9b1828c68225a23044fe"
+    },
+    {
+      "document_id": "final-sprint-progress:chunk-3",
+      "source": "docs/final-sprint-progress.md",
+      "access": "public",
+      "chunk_sha256": "16207843a0a17aa86c06f6e9964ba4f3af3676dc3eb6065cb82c7dc8e4e66866"
+    },
+    {
+      "document_id": "governance:chunk-0",
+      "source": "docs/governance.md",
+      "access": "public",
+      "chunk_sha256": "e68de92bab0eb5695586ab5f63e7efc2e1e9a762a37e6b5ceed2a3cec99a02db"
+    },
+    {
+      "document_id": "interview-guide:chunk-0",
+      "source": "docs/interview-guide.md",
+      "access": "public",
+      "chunk_sha256": "845a64359785bd2e19f86f27925866c7da134983709e0fc3270342c742528e7a"
+    },
+    {
+      "document_id": "interview-guide:chunk-1",
+      "source": "docs/interview-guide.md",
+      "access": "public",
+      "chunk_sha256": "1e51594b023f6c8ed17a7045d15ddcbde7aab1f9e721254dbdbac4559e44729f"
+    },
+    {
+      "document_id": "interview-guide:chunk-2",
+      "source": "docs/interview-guide.md",
+      "access": "public",
+      "chunk_sha256": "373253492076aee377e767a66a9e9713d21f67b198b21c48097df6cca8fbe2b5"
+    },
+    {
+      "document_id": "interview-guide:chunk-3",
+      "source": "docs/interview-guide.md",
+      "access": "public",
+      "chunk_sha256": "c9bb37d0b98c0af239d923588808426e25cbcd7aab56cf21edae67027b1d9cf0"
+    },
+    {
+      "document_id": "model-registry:chunk-0",
+      "source": "docs/model-registry.md",
+      "access": "public",
+      "chunk_sha256": "d3c631bdf647f57ab6e6fdcdf03865e7dab9229ac86a691bbe8b012746ec43d2"
+    },
+    {
+      "document_id": "quickstart:chunk-0",
+      "source": "docs/quickstart.md",
+      "access": "public",
+      "chunk_sha256": "c905a204c0d2380d9216d81a9640e5ec1c786d76aa85252ecdd98e23f7c2cde2"
+    },
+    {
+      "document_id": "release-verification:chunk-0",
+      "source": "docs/release-verification.md",
+      "access": "public",
+      "chunk_sha256": "a8ea4dd0a765364688709f5e2e095035e8e0b7aed65433cef094b5b4b2b70a18"
+    },
+    {
+      "document_id": "release-verification:chunk-1",
+      "source": "docs/release-verification.md",
+      "access": "public",
+      "chunk_sha256": "5126444c2ae35b626941921cfdc23d93d9def44a56e146d1f43afbd537d692d5"
+    },
+    {
+      "document_id": "security:chunk-0",
+      "source": "docs/security.md",
+      "access": "public",
+      "chunk_sha256": "6ea0f48646d9bb7c12009819e2ab2822618e30b03730b6920641efcc58f663ef"
+    },
+    {
+      "document_id": "v2-architecture:chunk-0",
+      "source": "docs/v2-architecture.md",
+      "access": "public",
+      "chunk_sha256": "1321b7061b83efa75b82d1913ca3ade1652de6385f2a587e0fc8e2081e9317e1"
+    },
+    {
+      "document_id": "v2-architecture:chunk-1",
+      "source": "docs/v2-architecture.md",
+      "access": "public",
+      "chunk_sha256": "7ee5299394d77eb04e6a2d733bf1affff0c8459cd9eb803293e014621ca91792"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-0",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "c424e6520e25a958a7ac04fbc99a980c8002b354959c2f7695150a1fbf72a66a"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-1",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "7d82cef2469cae4c769c54a47cb3b1ba02d937b397f1c6b3000583dd1f9ea6cc"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-2",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "857ff597305f331582ea25d542d99c08b2570b8f8e2b079a22bf1ac515653782"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-3",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "54367ddb19013145283b7ffe4c03c7793486ff1e1ebde8f65f4849246a9ddbe3"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-4",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "b9225d2b795c9588f94129d3e83700a0e4ad155bbded2ab4ecd755d1d8bb085d"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-5",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "29404cf08203bc7ba4e34fa1282cb34fe9b75689e2ce4450db10433b46ccadf4"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-6",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "8561c4dfde26bd0d133354369a81dc3054c2c3c613233e0c76dadd15031e08d8"
+    },
+    {
+      "document_id": "v2-implementation-ledger:chunk-7",
+      "source": "docs/v2-implementation-ledger.md",
+      "access": "public",
+      "chunk_sha256": "9929d94f2b657e1e1ce4cca9a441c118ad70f11897b864b4df74f53d81a12123"
+    }
+  ],
+  "external_weights": false,
+  "limitations": "Latent semantic baseline; no sentence-transformers weights were acquired in this environment."
+}

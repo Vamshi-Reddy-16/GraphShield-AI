@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph setup-postgres setup-xai graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke kafka-smoke hetero-research link-research transformer-research v3-research
+.PHONY: setup setup-graph setup-postgres setup-xai setup-embeddings build-knowledge-index semantic-search-smoke graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke kafka-smoke hetero-research link-research transformer-research v3-research
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -12,6 +12,15 @@ setup-postgres:
 
 setup-xai:
 	$(PYTHON) -m pip install -e '.[dev,xai]'
+
+setup-embeddings:
+	$(PYTHON) -m pip install -e '.[dev,semantic]'
+
+build-knowledge-index:
+	$(PYTHON) -c "from backend.core.semantic import build_index; print(build_index())"
+
+semantic-search-smoke: build-knowledge-index
+	$(PYTHON) -c "from backend.core.semantic import search; print(search('temporal graph leakage'))"
 
 graph-health:
 	$(PYTHON) scripts/graph_health.py
