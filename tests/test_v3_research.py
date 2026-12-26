@@ -25,3 +25,14 @@ def test_synthetic_heterogeneous_gnn_protocol(tmp_path, monkeypatch):
     assert result["entities"]["account"] == 24
     assert result["architecture"] == "heterogeneous_SAGE"
     assert 0 <= result["test_average_precision"] <= 1
+
+
+def test_structural_transformer_and_masked_reconstruction(tmp_path, monkeypatch):
+    pytest.importorskip("torch_geometric")
+    from ml import v3_graph_research
+
+    monkeypatch.setattr(v3_graph_research, "REPORT", tmp_path / "v3.json")
+    result = v3_graph_research.run(epochs=2)
+    assert result["nodes"] == 160
+    assert result["structural_transformer"]["parameters"] > 0
+    assert 0 <= result["masked_reconstruction"]["test_average_precision_linear_probe"] <= 1

@@ -7,6 +7,7 @@
 | Deterministic graph RAG | implemented locally | `/v1/graphrag/query` |
 | Heterogeneous GNN | executable research experiment | `make hetero-research` |
 | Link prediction | executable research baseline | `make link-research` |
+| Structural transformer and masked reconstruction | executable bounded experiment | `make transformer-research` |
 | Graph transformer extension | research-only, bounded | existing TransformerConv suite |
 | External LLM provider | unavailable by default | no credentials or external calls |
 | Kubernetes/AWS deployment | architecture only | no deployment claimed |

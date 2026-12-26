@@ -12,4 +12,5 @@ jobs:
       - run: python -m pip install -e '.[dev,gnn]'
       - run: python -m ml.heterogeneous
       - run: python -m ml.link_prediction
+      - run: python -m ml.v3_graph_research
       - run: python -m pytest -q tests/test_v3_research.py

@@ -1,0 +1,18 @@
+{
+  "dataset": "synthetic_v3_structural_graph_fixture",
+  "nodes": 160,
+  "edges": 893,
+  "protocol": "chronological node split; positional encodings computed only on the synthetic training graph fixture; bounded retrospective research",
+  "structural_transformer": {
+    "architecture": "custom TransformerConv with Laplacian positional encoding",
+    "parameters": 4634,
+    "best_validation_average_precision": 1.0,
+    "test_average_precision": 0.9179056237879767
+  },
+  "masked_reconstruction": {
+    "architecture": "GCN encoder plus masked feature decoder",
+    "test_average_precision_linear_probe": 0.648187132784656
+  },
+  "training_seconds": 0.048512791000000055,
+  "limitations": "Custom bounded research models; not an official GraphGPS or Graphormer implementation and not an operational future-fraud forecast."
+}

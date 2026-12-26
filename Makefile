@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph setup-postgres setup-xai graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke kafka-smoke hetero-research link-research v3-research
+.PHONY: setup setup-graph setup-postgres setup-xai graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn train-serving-suite validate-serving-artifacts validate-serving-suite benchmark-inference benchmark-serving-suite serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro postgres-smoke kafka-smoke hetero-research link-research transformer-research v3-research
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -91,7 +91,10 @@ hetero-research:
 link-research:
 	$(PYTHON) -m ml.link_prediction
 
-v3-research: hetero-research link-research
+transformer-research:
+	$(PYTHON) -m ml.v3_graph_research
+
+v3-research: hetero-research link-research transformer-research
 
 demo: data build-artifacts train evaluate
 
