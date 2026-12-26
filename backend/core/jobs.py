@@ -64,10 +64,10 @@ class LocalJobManager:
             with self._lock:
                 job.status = "completed"
                 job.result = result
-        except Exception:
+        except (RuntimeError, ValueError, OSError) as exc:
             with self._lock:
                 job.status = "failed"
-                job.error = "job execution failed"
+                job.error = f"job execution failed: {type(exc).__name__}"
 
     def get(self, job_id: str) -> Job | None:
         with self._lock:
