@@ -26,6 +26,8 @@ tag. Measurements are local or hosted only when explicitly stated.
   and explanation budget.
 - Real Neo4j Community service integration passed in hosted CI, including driver
   connection, constraints, idempotent ingestion, and bounded neighbor queries.
+- Redis-backed at-least-once job queue and independent worker passed in hosted
+  CI, including completion and idempotent duplicate submission.
 - 18 backend tests, Ruff, frontend unit tests, production build, and diff check.
 
 ## Commits
@@ -36,6 +38,7 @@ tag. Measurements are local or hosted only when explicitly stated.
 - `2e6ec6b` — exposed the v2 graph investigation SDK and integration tests.
 - `6ff4114` — integrated verified GNNExplainer workflows.
 - `65f65e8` — added hosted Neo4j service integration contracts.
+- `4827598` — added optional Redis queue and independent worker execution.
 
 ## Explicitly unavailable or not yet verified
 
@@ -52,6 +55,7 @@ tag. Measurements are local or hosted only when explicitly stated.
 - [Docker runtime on `2e6ec6b`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51897322681)
 - [Graph smoke on `8f285ae`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51896915067)
 - [Neo4j service smoke on `65f65e8`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51898408884)
+- [Redis worker smoke on `4827598`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51898794503)
 
 ## Scientific boundaries
 
