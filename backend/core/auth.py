@@ -40,6 +40,8 @@ def register(email: str, password: str, role: str = "viewer") -> dict:
     try:
         conn.execute("INSERT INTO users VALUES (?,?,?,?,?)", (user_id, email.lower(), PASSWORDS.hash(password), role, datetime.now(timezone.utc).isoformat()))
         conn.commit()
+    except sqlite3.IntegrityError as exc:
+        raise ValueError("email is already registered") from exc
     finally:
         conn.close()
     return {"user_id": user_id, "email": email.lower(), "role": role}
