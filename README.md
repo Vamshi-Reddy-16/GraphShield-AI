@@ -23,6 +23,26 @@ The React workstation runs from `frontend/` with `npm ci && npm run dev`.
 The API, SDK, replay, review workflow, model availability contract, and local
 job lifecycle all operate against loopback-only research data.
 
+## v2 graph serving and cases
+
+The v2 extension adds a reproducibly trained synthetic GraphSAGE artifact and
+graph-aware FastAPI inference:
+
+```bash
+make train-serving-gnn
+make validate-serving-artifacts
+make benchmark-inference
+make serving-smoke
+```
+
+`POST /v1/inference` accepts `synthetic-graphsage-v1` with a `node_id`, and
+`POST /v1/inference/batch` supports up to 100 bounded requests. Responses state
+the graph context used, artifact checksum, latency, and limitations. Case
+records are available under `/v1/cases`; `/v1/copilot/query` is a deterministic
+local evidence assistant with no external provider or credential requirement.
+See [docs/v2-architecture.md](docs/v2-architecture.md) and the
+[v2 implementation ledger](docs/v2-implementation-ledger.md).
+
 ## Graph research benchmark
 
 ```bash
