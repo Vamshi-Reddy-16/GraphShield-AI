@@ -8,6 +8,12 @@
 | Heterogeneous GNN | executable research experiment | `make hetero-research` |
 | Link prediction | executable research baseline | `make link-research` |
 | Structural transformer and masked reconstruction | executable bounded experiment | `make transformer-research` |
+| Semantic/vector retrieval | implemented locally | `make build-knowledge-index`, `/v1/retrieval/semantic` |
+| 100-question Graph RAG evaluation | locally verified | `make evaluate-graphrag` |
+| Continuous champion/challenger replay | locally verified | `make continuous-evaluation` |
+| PDF report generation | locally verified | `make generate-research-pdf` |
+| Prometheus/Grafana | metrics implemented; service config added | `/metrics`, `infra/grafana` |
+| Kubernetes/Terraform | configuration only | `infra/k8s`, `infra/terraform` |
 | Graph transformer extension | research-only, bounded | existing TransformerConv suite |
 | External LLM provider | unavailable by default | no credentials or external calls |
 | Kubernetes/AWS deployment | architecture only | no deployment claimed |

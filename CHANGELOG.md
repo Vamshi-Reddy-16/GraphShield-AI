@@ -11,6 +11,12 @@
 
 All v3 synthetic results remain separate from AMLSim and restricted Elliptic research.
 
+- Added a 100-question lexical, latent-semantic and graph retrieval evaluation report.
+- Added bounded champion/challenger synthetic replay with measured disagreement and latency.
+- Added governed PDF research export and case dossier endpoint.
+- Added Prometheus exposition, Grafana provisioning, Kubernetes manifests and optional Terraform architecture.
+- Documented the negative finding that generic LSA retrieval does not yet abstain reliably on every unsupported query.
+
 ## v2.0.0 - 2026-12-26
 
 - Added five checksum-validated synthetic GNN serving artifacts: GCN,
