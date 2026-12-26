@@ -22,6 +22,6 @@ def health(database_url: Optional[str] = None) -> Dict[str, object]:
         engine = create_engine(url, pool_pre_ping=True)
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
-        return {"available": True, "backend": "postgresql", "repository_scope": "core_application_repositories", "repositories": ["users", "sessions", "reviews", "cases", "case_events", "model_records", "model_events", "jobs"]}
+        return {"available": True, "backend": "postgresql", "schema_version": "core-v1", "repository_scope": "core_application_repositories", "repositories": ["users", "sessions", "reviews", "cases", "case_events", "model_records", "model_events", "jobs"]}
     except SQLAlchemyError as exc:  # do not expose connection details
         return {"available": False, "backend": "postgresql", "reason": type(exc).__name__}
