@@ -2,7 +2,7 @@ name: graph-smoke
 on:
   workflow_dispatch:
   push:
-    paths: ['ml/**', 'graph/**', 'scripts/graph_health.py', 'pyproject.toml']
+    paths: ['backend/**', 'ml/**', 'graph/**', 'scripts/**', 'tests/test_serving.py', 'pyproject.toml']
 permissions: {contents: read}
 jobs:
   graph-health:
@@ -13,5 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -e '.[dev,gnn]'
+      - run: python -m backend.cli data
       - run: python scripts/graph_health.py
       - run: python -m pytest -q tests/test_graph.py tests/test_protocols.py
+      - run: python scripts/build_gnn_serving_artifacts.py
+      - run: python -m pytest -q tests/test_serving.py

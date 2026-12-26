@@ -5,6 +5,7 @@ import pytest
 from backend.core.config import DATA_DIR
 from backend.core.serving import ArtifactError, infer_gnn, load_artifact
 from ml.fixture import write_fixture
+from ml.serving_gnn import graph_runtime_available
 from scripts.build_gnn_serving_artifacts import build_artifact as build_gnn_artifact
 
 
@@ -18,6 +19,8 @@ def test_serving_artifact_rejects_missing_and_corrupt_files(tmp_path):
 
 
 def test_graphsage_serving_uses_real_graph_context():
+    if not graph_runtime_available():
+        pytest.skip("optional graph runtime is not installed")
     write_fixture(DATA_DIR / "synthetic_ci_fixture.csv")
     build_gnn_artifact()
     result = infer_gnn("acct-001")
