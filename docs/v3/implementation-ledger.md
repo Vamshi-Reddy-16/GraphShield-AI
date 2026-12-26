@@ -1,0 +1,16 @@
+# v3 implementation ledger
+
+| Package | Status | Evidence |
+|---|---|---|
+| v2 audit and architecture | implemented | `docs/v3/architecture.md` |
+| Knowledge graph and provenance | implemented locally | `/v1/knowledge/health` |
+| Deterministic graph RAG | implemented locally | `/v1/graphrag/query` |
+| Heterogeneous GNN | executable research experiment | `make hetero-research` |
+| Link prediction | executable research baseline | `make link-research` |
+| Graph transformer extension | research-only, bounded | existing TransformerConv suite |
+| External LLM provider | unavailable by default | no credentials or external calls |
+| Kubernetes/AWS deployment | architecture only | no deployment claimed |
+
+All v3 results must record dataset, protocol, seed, runtime and limitations.
+No synthetic result is comparable to historical AMLSim or Elliptic results
+unless the dataset and evaluation protocol are identical.

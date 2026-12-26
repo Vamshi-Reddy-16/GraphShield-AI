@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.0.0 - v3 graph foundation and knowledge retrieval
+
+- Added a provenance-aware local knowledge graph over permitted project documentation.
+- Added deterministic graph RAG retrieval with bounded graph context, citations and abstention.
+- Added an executable synthetic heterogeneous GraphSAGE experiment.
+- Added a chronological synthetic link-prediction research baseline with protected positives and sampled non-edges.
+- Added API and frontend research retrieval surfaces.
+- Added a separated v3 research smoke workflow.
+
+All v3 synthetic results remain separate from AMLSim and restricted Elliptic research.
+
 ## v2.0.0 - 2026-12-26
 
 - Added five checksum-validated synthetic GNN serving artifacts: GCN,

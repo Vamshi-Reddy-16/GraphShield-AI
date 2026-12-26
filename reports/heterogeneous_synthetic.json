@@ -1,0 +1,18 @@
+{
+  "dataset": "synthetic_heterogeneous_financial_fixture",
+  "entities": {
+    "account": 24,
+    "merchant": 8,
+    "transaction": 40
+  },
+  "relations": [
+    "('account', 'SENT', 'transaction')",
+    "('transaction', 'RECEIVED', 'merchant')"
+  ],
+  "architecture": "heterogeneous_SAGE",
+  "parameters": 1522,
+  "epochs": 12,
+  "training_seconds": 0.052428416000000144,
+  "test_average_precision": 0.7946127946127945,
+  "limitations": "Synthetic entity and relation types only; not an AMLSim or Elliptic result."
+}

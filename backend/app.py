@@ -18,6 +18,10 @@ from backend.core.drift import psi
 from backend.core.events import TransactionObserved, events
 from backend.core.explanations import explain_gnn
 from backend.core.jobs import manager
+from backend.core.knowledge import graph_neighborhood as knowledge_neighborhood
+from backend.core.knowledge import health as knowledge_health
+from backend.core.knowledge import query as knowledge_query
+from backend.core.knowledge import search as knowledge_search
 from backend.core.monitoring import monitor
 from backend.core.postgres import health as postgres_health
 from backend.core.replay import replay_events
@@ -192,6 +196,11 @@ class DriftRequest(BaseModel):
 
 class EventRequest(TransactionObserved):
     pass
+
+
+class KnowledgeQueryRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+    limit: int = Field(default=5, ge=1, le=10)
 
 
 def load_frame():
@@ -641,6 +650,35 @@ def copilot_query(payload: CopilotRequest, request: Request):
         raise HTTPException(401, "authentication required")
     try:
         return copilot_answer(payload.question, evidence=payload.evidence)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/v1/knowledge/health")
+def knowledge_graph_health():
+    return knowledge_health()
+
+
+@app.get("/v1/knowledge/search")
+def knowledge_search_route(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, ge=1, le=10)):
+    try:
+        return knowledge_search(q, limit=limit)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/v1/knowledge/neighborhood/{node_id}")
+def knowledge_neighborhood_route(node_id: str, limit: int = Query(20, ge=1, le=50)):
+    return knowledge_neighborhood(node_id, limit=limit)
+
+
+@app.post("/v1/graphrag/query")
+def graph_rag_query(payload: KnowledgeQueryRequest, request: Request):
+    actor = session(request.cookies.get("graphshield_session"))
+    if os.getenv("GRAPHSHIELD_AUTH_REQUIRED", "0") == "1" and actor is None:
+        raise HTTPException(401, "authentication required")
+    try:
+        return knowledge_query(payload.question, limit=payload.limit)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 

@@ -185,6 +185,22 @@ def test_drift_endpoint_distinguishes_insufficient_and_shifted_data():
     assert shifted["status"] == "shift_detected"
 
 
+def test_v3_knowledge_graph_and_rag_contracts():
+    client = TestClient(app)
+    health = client.get("/v1/knowledge/health")
+    assert health.status_code == 200
+    assert health.json()["knowledge_nodes"] >= 3
+    search = client.get("/v1/knowledge/search", params={"q": "dataset governance"})
+    assert search.status_code == 200
+    assert search.json()["results"]
+    rag = client.post("/v1/graphrag/query", json={"question": "What are the dataset limitations?"})
+    assert rag.status_code == 200
+    assert rag.json()["assistant"] == "local_graph_rag"
+    assert rag.json()["citations"]
+    neighborhood = client.get("/v1/knowledge/neighborhood/document:dataset-governance")
+    assert neighborhood.status_code == 200
+
+
 def test_local_event_transport_is_idempotent_and_scores_synthetic_node():
     client = TestClient(app)
     event = {"event_id": "evt-test-1", "transaction_id": "tx-0001", "node_id": "acct-001"}

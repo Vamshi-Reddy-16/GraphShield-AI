@@ -1,0 +1,13 @@
+{
+  "dataset": "synthetic_ci_fixture",
+  "task": "historical_link_prediction",
+  "train_edges": 314,
+  "test_positive_edges": 79,
+  "test_negative_edges": 79,
+  "protocol": "positive edges are chronological holdout; negatives are sampled non-edges; unknown relationships are not treated as confirmed absent",
+  "architecture": "Adamic-Adar baseline",
+  "roc_auc": 0.48109277359397534,
+  "average_precision": 0.5015380427385328,
+  "inference_seconds": 0.0007301250000000259,
+  "limitations": "Research-only representation benchmark; not a recommendation system and not a fraud forecast."
+}
