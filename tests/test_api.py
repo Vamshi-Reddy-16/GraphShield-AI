@@ -79,3 +79,26 @@ def test_model_contract_and_local_job_lifecycle(monkeypatch):
         time.sleep(0.01)
     else:
         raise AssertionError("local job did not complete")
+
+
+def test_argon2_session_and_csrf_roles(monkeypatch):
+    monkeypatch.setenv("GRAPHSHIELD_ALLOW_REGISTRATION", "1")
+    monkeypatch.setenv("GRAPHSHIELD_AUTH_REQUIRED", "1")
+    client = TestClient(app)
+    registered = client.post(
+        "/v1/auth/register",
+        json={"email": "analyst@example.test", "password": "a-secure-password-123", "role": "analyst"},
+    )
+    assert registered.status_code in (201, 400)
+    login_response = client.post(
+        "/v1/auth/login",
+        json={"email": "analyst@example.test", "password": "a-secure-password-123"},
+    )
+    assert login_response.status_code == 200
+    csrf = login_response.json()["csrf_token"]
+    assert client.get("/v1/auth/me").status_code == 200
+    payload = {"transaction_id": "tx-auth", "dataset_id": "synthetic_ci_fixture"}
+    assert client.post("/v1/reviews", json=payload).status_code == 403
+    assert client.post("/v1/reviews", json=payload, headers={"x-csrf-token": csrf}).status_code == 201
+    assert client.post("/v1/auth/logout").status_code == 200
+    assert client.get("/v1/auth/me").status_code == 401

@@ -5,8 +5,10 @@ import uuid
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from backend.core.auth import csrf_valid, login, register, revoke, session
 from backend.core.config import DATA_DIR, REPORT_DIR
 from backend.core.jobs import manager
 from backend.core.replay import replay_events
@@ -26,7 +28,7 @@ app.add_middleware(
         "http://127.0.0.1:4173",
         "http://localhost:4173",
     ],
-    allow_credentials=False,
+    allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
@@ -36,6 +38,22 @@ def require_api_key(request: Request):
     expected = os.getenv("GRAPHSHIELD_API_TOKEN")
     if expected and request.headers.get("x-api-key") != expected:
         raise HTTPException(401, "missing or invalid API token")
+
+
+def require_review_actor(request: Request):
+    expected = os.getenv("GRAPHSHIELD_API_TOKEN")
+    if expected:
+        if request.headers.get("x-api-key") != expected:
+            raise HTTPException(401, "missing or invalid API token")
+        return {"role": "administrator", "auth": "api_key"}
+    actor = session(request.cookies.get("graphshield_session"))
+    if actor and actor["role"] in {"administrator", "analyst"}:
+        if request.method not in {"GET", "HEAD"} and not csrf_valid(actor, request.headers.get("x-csrf-token")):
+            raise HTTPException(403, "CSRF validation failed")
+        return actor
+    if os.getenv("GRAPHSHIELD_AUTH_REQUIRED", "0") == "1":
+        raise HTTPException(401, "authentication required")
+    return {"role": "demo", "auth": "local_demo"}
 
 
 class AnalysisRequest(BaseModel):
@@ -69,6 +87,17 @@ class InferenceRequest(BaseModel):
     transaction_id: str = Field(min_length=1, max_length=128)
 
 
+class RegisterRequest(BaseModel):
+    email: str = Field(min_length=3, max_length=256)
+    password: str = Field(min_length=12, max_length=256)
+    role: str = Field(default="viewer", pattern="^(administrator|researcher|analyst|viewer)$")
+
+
+class LoginRequest(BaseModel):
+    email: str = Field(min_length=3, max_length=256)
+    password: str = Field(min_length=1, max_length=256)
+
+
 def load_frame():
     path = DATA_DIR / "synthetic_ci_fixture.csv"
     if not path.exists():
@@ -95,6 +124,45 @@ def ready():
         "status": "ready" if load_frame() is not None else "degraded",
         "dataset": "synthetic_ci_fixture",
     }
+
+
+@app.post("/v1/auth/register", status_code=201)
+def auth_register(payload: RegisterRequest):
+    if os.getenv("GRAPHSHIELD_ALLOW_REGISTRATION", "0") != "1":
+        raise HTTPException(403, "local registration is disabled")
+    try:
+        return register(payload.email, payload.password, payload.role)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/v1/auth/login")
+def auth_login(payload: LoginRequest):
+    result = login(payload.email, payload.password)
+    if result is None:
+        raise HTTPException(401, "invalid credentials")
+    token, csrf, actor = result
+    response = JSONResponse({"user": actor, "csrf_token": csrf, "expires_in_seconds": 8 * 60 * 60})
+    response.set_cookie("graphshield_session", token, httponly=True, samesite="lax", secure=False, max_age=8 * 60 * 60)
+    response.set_cookie("graphshield_csrf", csrf, httponly=False, samesite="lax", secure=False, max_age=8 * 60 * 60)
+    return response
+
+
+@app.post("/v1/auth/logout")
+def auth_logout(request: Request):
+    revoke(request.cookies.get("graphshield_session"))
+    response = JSONResponse({"status": "logged_out"})
+    response.delete_cookie("graphshield_session")
+    response.delete_cookie("graphshield_csrf")
+    return response
+
+
+@app.get("/v1/auth/me")
+def auth_me(request: Request):
+    actor = session(request.cookies.get("graphshield_session"))
+    if actor is None:
+        raise HTTPException(401, "authentication required")
+    return {key: value for key, value in actor.items() if key != "csrf_hash"}
 
 
 @app.get("/v1/datasets")
@@ -344,7 +412,7 @@ def reviews(limit: int = Query(50, ge=1, le=100)):
 
 @app.post("/v1/reviews", status_code=201)
 def create_review_route(payload: ReviewCreate, request: Request):
-    require_api_key(request)
+    require_review_actor(request)
     review_id = str(uuid.uuid4())
     create_review(
         review_id, payload.transaction_id, payload.dataset_id, payload.state, payload.note
@@ -354,7 +422,7 @@ def create_review_route(payload: ReviewCreate, request: Request):
 
 @app.patch("/v1/reviews/{review_id}")
 def update_review_route(review_id: str, payload: ReviewUpdate, request: Request):
-    require_api_key(request)
+    require_review_actor(request)
     if update_review(review_id, payload.state, payload.note) == 0:
         raise HTTPException(404, "review not found")
     return {"review_id": review_id, "state": payload.state}
