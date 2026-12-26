@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from backend.core import redis_jobs
 from backend.core.auth import csrf_valid, login, register, revoke, session
 from backend.core.config import DATA_DIR, REPORT_DIR
 from backend.core.copilot import answer as copilot_answer
@@ -639,6 +640,11 @@ def replay(start: int = Query(0, ge=0, le=100000), limit: int = Query(50, ge=1, 
 @app.post("/v1/jobs", status_code=202)
 def submit_job(payload: JobCreate, request: Request):
     require_api_key(request)
+    if os.getenv("GRAPHSHIELD_JOB_BACKEND", "local") == "redis":
+        try:
+            return redis_jobs.submit(payload.task, payload.start, payload.limit, request.headers.get("idempotency-key"))
+        except RuntimeError as exc:
+            raise HTTPException(503, str(exc)) from exc
     job = manager.submit(
         payload.task,
         start=payload.start,
@@ -650,6 +656,14 @@ def submit_job(payload: JobCreate, request: Request):
 
 @app.get("/v1/jobs/{job_id}")
 def job_status(job_id: str):
+    if os.getenv("GRAPHSHIELD_JOB_BACKEND", "local") == "redis":
+        try:
+            job = redis_jobs.get(job_id)
+        except RuntimeError as exc:
+            raise HTTPException(503, str(exc)) from exc
+        if job is None:
+            raise HTTPException(404, "job not found")
+        return job
     job = manager.get(job_id)
     if job is None:
         raise HTTPException(404, "job not found")

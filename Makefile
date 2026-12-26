@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn validate-serving-artifacts benchmark-inference serving-smoke neo4j-smoke graph-import fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts train-serving-gnn validate-serving-artifacts benchmark-inference serving-smoke neo4j-smoke graph-import start-worker worker-smoke fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -57,6 +57,12 @@ neo4j-smoke:
 
 graph-import: data
 	GRAPHSHIELD_GRAPH_BACKEND=neo4j $(PYTHON) -c "import os, pandas as pd; from graph.repository import configured_repository; from backend.core.config import DATA_DIR; frame=pd.read_csv(DATA_DIR/'synthetic_ci_fixture.csv', parse_dates=['timestamp']); print(configured_repository().ingest(frame, 'synthetic_ci_fixture'))"
+
+start-worker:
+	$(PYTHON) scripts/redis_worker.py
+
+worker-smoke:
+	GRAPHSHIELD_JOB_BACKEND=redis $(PYTHON) -m pytest -q tests/test_redis_worker.py
 
 demo: data build-artifacts train evaluate
 

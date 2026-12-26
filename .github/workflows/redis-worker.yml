@@ -1,0 +1,53 @@
+name: redis-worker
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['backend/core/redis_jobs.py', 'scripts/redis_worker.py', 'tests/test_redis_worker.py', 'pyproject.toml', 'Makefile']
+
+permissions: {contents: read}
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -e '.[dev,workers]'
+      - name: Execute independent worker round trip
+        env:
+          GRAPHSHIELD_REDIS_URL: redis://127.0.0.1:6379/0
+        run: |
+          set -eu
+          python scripts/redis_worker.py >/tmp/graphshield-worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import os, time
+          from backend.core.redis_jobs import submit, get
+          job = submit('historical_replay', 0, 2, 'hosted-independent-worker')
+          for _ in range(30):
+              result = get(job['job_id'])
+              if result and result['status'] == 'completed':
+                  assert len(result['result']['events']) == 2
+                  print(result)
+                  break
+              time.sleep(0.2)
+          else:
+              raise SystemExit('independent Redis worker did not complete the job')
+          duplicate = submit('historical_replay', 0, 2, 'hosted-independent-worker')
+          assert duplicate['job_id'] == job['job_id']
+          PY
+          test -s /tmp/graphshield-worker.log || true
