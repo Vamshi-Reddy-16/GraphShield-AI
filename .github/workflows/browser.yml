@@ -68,7 +68,13 @@ jobs:
             sleep 1
           done
           cd frontend
+          echo "Node: $(node --version)"
+          echo "Playwright: $(npx playwright --version)"
+          curl --fail http://127.0.0.1:8000/v1/datasets
+          curl --fail 'http://127.0.0.1:8000/v1/graph/acct-001?depth=1&limit=10'
+          mkdir -p test-results playwright-report
           npx playwright test
+        continue-on-error: false
         working-directory: .
       - name: Upload browser evidence
         if: always()
