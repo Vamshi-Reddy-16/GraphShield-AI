@@ -9,6 +9,7 @@ COPY scripts scripts
 COPY data data
 COPY reports reports
 RUN pip install --no-cache-dir .
+RUN python scripts/build_serving_artifacts.py
 EXPOSE 8000
 USER 10001
 CMD ["uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "8000"]

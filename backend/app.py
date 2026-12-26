@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from backend.core.config import DATA_DIR, REPORT_DIR
 from backend.core.jobs import manager
 from backend.core.replay import replay_events
+from backend.core.serving import ArtifactError, artifact_health, timed_infer
 from backend.core.storage import create_review, list_reviews, update_review
 from graph.temporal import bounded_neighbors, build_transaction_graph
 
@@ -61,6 +62,11 @@ class JobCreate(BaseModel):
     task: str = Field(pattern="^historical_replay$")
     start: int = Field(default=0, ge=0, le=100000)
     limit: int = Field(default=50, ge=1, le=100)
+
+
+class InferenceRequest(BaseModel):
+    model_id: str = Field(default="synthetic-logistic-v1", min_length=1, max_length=128)
+    transaction_id: str = Field(min_length=1, max_length=128)
 
 
 def load_frame():
@@ -268,6 +274,12 @@ def models():
                 "state": "measured_retrospective",
                 "artifact": "reports/temporal_gnn_amlsim.json",
             },
+            {
+                "id": "synthetic-logistic-v1",
+                "state": "active_offline_demo" if artifact_health()["available"] else "unavailable",
+                "serving_capable": artifact_health()["available"],
+                "artifact": "models/synthetic_logistic_v1.json",
+            },
             {"id": "production-detector", "state": "unavailable", "artifact": None},
         ]
     }
@@ -306,6 +318,23 @@ def model_detail(model_id: str):
     if item is None:
         raise HTTPException(404, "model identifier unavailable")
     return item
+
+
+@app.get("/v1/models/{model_id}/health")
+def model_health(model_id: str):
+    if model_id != "synthetic-logistic-v1":
+        raise HTTPException(404, "model identifier unavailable")
+    return artifact_health()
+
+
+@app.post("/v1/inference")
+def inference(payload: InferenceRequest):
+    if payload.model_id != "synthetic-logistic-v1":
+        raise HTTPException(404, "requested model is unavailable; no substitution performed")
+    try:
+        return timed_infer(payload.transaction_id)
+    except ArtifactError as exc:
+        raise HTTPException(503, str(exc)) from exc
 
 
 @app.get("/v1/reviews")

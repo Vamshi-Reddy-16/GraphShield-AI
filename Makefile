@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
+.PHONY: setup setup-graph graph-health environment-audit doctor data validate train evaluate test dev stop demo build-artifacts fetch-amlsim fetch-elliptic train-gnn train-gnn-advanced train-embeddings train-elliptic benchmark-scalability train-temporal-gnn train-optuna evaluate-gnn train-amlsim research-suite audit-amlsim audit-elliptic audit-protocols mlops-smoke dvc-repro
 setup:
 	$(PYTHON) -m pip install -e '.[dev]'
 
@@ -37,7 +37,10 @@ dev:
 stop:
 	@echo "No background service is managed by Make; stop the foreground uvicorn process with Ctrl-C."
 
-demo: data train evaluate
+build-artifacts: data
+	$(PYTHON) scripts/build_serving_artifacts.py
+
+demo: data build-artifacts train evaluate
 
 train-gnn:
 	$(PYTHON) -m ml.gnn_train --dataset amlsim

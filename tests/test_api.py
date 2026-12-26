@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 from backend.app import app
 from backend.core.config import DATA_DIR
 from ml.fixture import write_fixture
+from scripts.build_serving_artifacts import build_artifact
 
 
 def test_health_and_bounded_graph():
@@ -43,10 +44,18 @@ def test_configured_review_authentication(monkeypatch):
 
 
 def test_model_contract_and_local_job_lifecycle(monkeypatch):
+    write_fixture(DATA_DIR / "synthetic_ci_fixture.csv")
+    build_artifact()
     monkeypatch.setenv("GRAPHSHIELD_API_TOKEN", "job-token")
     client = TestClient(app)
     assert client.get("/v1/models/not-configured").status_code == 404
     assert client.get("/v1/model-registry").status_code == 200
+    health = client.get("/v1/models/synthetic-logistic-v1/health")
+    assert health.status_code == 200 and health.json()["available"] is True
+    inference = client.post("/v1/inference", json={"transaction_id": "tx-0001"})
+    assert inference.status_code == 200
+    assert 0 <= inference.json()["risk_score"] <= 1
+    assert client.post("/v1/inference", json={"model_id": "missing", "transaction_id": "tx-0001"}).status_code == 404
     response = client.post(
         "/v1/jobs",
         headers={"x-api-key": "job-token", "idempotency-key": "replay-1"},

@@ -18,6 +18,7 @@ reports/scalability_benchmark.json
 reports/temporal_gnn_amlsim.json
 reports/optuna_amlsim.json
 data/optuna_amlsim.db
+models/
 reports/*.png
 reports/*.html
 mlruns/
