@@ -21,6 +21,11 @@ tag. Measurements are local or hosted only when explicitly stated.
 - Frontend controls for GraphSAGE scoring, cases, and copilot queries.
 - Typed SDK methods for graph exploration, classical/GNN inference, batch scoring,
   cases, and copilot queries; live SDK smoke passed against the local API.
+- GNNExplainer executed on `acct-001`, returning ranked feature contributions and
+  relevant edges; explanation results are cached by model, dataset, cutoff, node,
+  and explanation budget.
+- Real Neo4j Community service integration passed in hosted CI, including driver
+  connection, constraints, idempotent ingestion, and bounded neighbor queries.
 - 18 backend tests, Ruff, frontend unit tests, production build, and diff check.
 
 ## Commits
@@ -29,6 +34,8 @@ tag. Measurements are local or hosted only when explicitly stated.
 - `d454d52` — isolated optional graph runtime in CI and added graph-serving smoke coverage.
 - `8f285ae` — added bounded graph batch scoring and registry consistency.
 - `2e6ec6b` — exposed the v2 graph investigation SDK and integration tests.
+- `6ff4114` — integrated verified GNNExplainer workflows.
+- `65f65e8` — added hosted Neo4j service integration contracts.
 
 ## Explicitly unavailable or not yet verified
 
@@ -44,6 +51,7 @@ tag. Measurements are local or hosted only when explicitly stated.
 - [Browser E2E on `2e6ec6b`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51897322670)
 - [Docker runtime on `2e6ec6b`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51897322681)
 - [Graph smoke on `8f285ae`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51896915067)
+- [Neo4j service smoke on `65f65e8`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51898408884)
 
 ## Scientific boundaries
 
