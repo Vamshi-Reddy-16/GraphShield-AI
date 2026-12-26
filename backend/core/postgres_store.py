@@ -38,7 +38,8 @@ def _now():
 
 def auth_register(email, password_hash, role):
     from sqlalchemy.exc import IntegrityError
-    engine, t = _db(); user_id = secrets.token_hex(16)
+    engine, t = _db()
+    user_id = secrets.token_hex(16)
     try:
         with engine.begin() as c:
             c.execute(t["users"].insert().values(user_id=user_id, email=email.lower(), password_hash=password_hash, role=role, created_at=_now()))
@@ -81,14 +82,16 @@ def _json(value):
 
 
 def create_review(review_id, transaction_id, dataset_id, state, note):
-    engine, t = _db(); timestamp = _now()
+    engine, t = _db()
+    timestamp = _now()
     with engine.begin() as c:
         c.execute(t["reviews"].insert().values(review_id=review_id, transaction_id=transaction_id, dataset_id=dataset_id, state=state, note=note, created_at=timestamp))
         c.execute(t["review_events"].insert().values(review_id=review_id, state=state, note=note, created_at=timestamp))
 
 
 def update_review(review_id, state, note):
-    engine, t = _db(); timestamp = _now()
+    engine, t = _db()
+    timestamp = _now()
     with engine.begin() as c:
         result = c.execute(t["reviews"].update().where(t["reviews"].c.review_id == review_id).values(state=state, note=note))
         c.execute(t["review_events"].insert().values(review_id=review_id, state=state, note=note, created_at=timestamp))
@@ -104,7 +107,8 @@ def list_reviews(limit):
 
 
 def create_case(case_id, project_id, title, node_id, dataset_id, status, priority, tags, evidence, assigned_to=None):
-    engine, t = _db(); timestamp = _now()
+    engine, t = _db()
+    timestamp = _now()
     with engine.begin() as c:
         c.execute(t["cases"].insert().values(case_id=case_id, project_id=project_id, title=title, node_id=node_id, dataset_id=dataset_id, status=status, priority=priority, tags=_json(tags), evidence=_json(evidence), assigned_to=assigned_to, created_at=timestamp, updated_at=timestamp))
         c.execute(t["case_events"].insert().values(case_id=case_id, event_type="created", actor=assigned_to or "local_demo", payload=_json({"status": status}), created_at=timestamp))
@@ -133,7 +137,8 @@ def get_case(case_id, project_id):
 
 
 def update_case(case_id, project_id, status, note, actor):
-    engine, t = _db(); timestamp = _now()
+    engine, t = _db()
+    timestamp = _now()
     with engine.begin() as c:
         result = c.execute(t["cases"].update().where(t["cases"].c.case_id == case_id, t["cases"].c.project_id == project_id).values(status=status, updated_at=timestamp))
         if result.rowcount:
@@ -154,7 +159,8 @@ def case_events(case_id, project_id):
 
 
 def register_model(model_id, version, architecture, dataset_id, artifact_sha256, feature_schema, validation_evidence, mlflow_run_id=None, actor="local_demo"):
-    engine, t = _db(); timestamp = _now()
+    engine, t = _db()
+    timestamp = _now()
     with engine.begin() as c:
         c.execute(t["model_records"].delete().where(t["model_records"].c.model_id == model_id))
         c.execute(t["model_records"].insert().values(model_id=model_id, version=version, architecture=architecture, state="EXPERIMENTAL", dataset_id=dataset_id, artifact_sha256=artifact_sha256, feature_schema=_json(feature_schema), validation_evidence=_json(validation_evidence), mlflow_run_id=mlflow_run_id, created_at=timestamp, updated_at=timestamp))
@@ -173,7 +179,8 @@ def list_model_records():
 
 
 def transition_model(model_id, state, actor="local_demo"):
-    engine, t = _db(); timestamp = _now()
+    engine, t = _db()
+    timestamp = _now()
     with engine.begin() as c:
         if not c.execute(t["model_records"].select().where(t["model_records"].c.model_id == model_id)).first():
             return 0
