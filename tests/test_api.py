@@ -113,6 +113,17 @@ def test_case_copilot_and_monitoring_contracts():
     assert "privacy" in client.get("/v1/monitoring").json()
 
 
+def test_gnn_explanation_contract():
+    client = TestClient(app)
+    response = client.post("/v1/explanations/gnn", json={"node_id": "acct-001", "epochs": 2})
+    assert response.status_code in (200, 503)
+    if response.status_code == 200:
+        payload = response.json()
+        assert payload["method"] == "GNNExplainer"
+        assert payload["feature_contributions"]
+        assert payload["relevant_edges"]
+
+
 def test_argon2_session_and_csrf_roles(monkeypatch):
     monkeypatch.setenv("GRAPHSHIELD_ALLOW_REGISTRATION", "1")
     monkeypatch.setenv("GRAPHSHIELD_AUTH_REQUIRED", "1")

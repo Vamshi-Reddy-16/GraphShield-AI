@@ -1,0 +1,3 @@
+.explanation { display: grid; gap: 9px; margin-top: 18px; max-width: 680px; }
+.evidence-row { display: flex; justify-content: space-between; padding: 9px 11px; border: 1px solid #243043; border-radius: 8px; color: #d5ddea; font-size: 13px; }
+.evidence-row span:last-child { color: #5ee1a6; font-variant-numeric: tabular-nums; }

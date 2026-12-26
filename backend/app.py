@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from backend.core.auth import csrf_valid, login, register, revoke, session
 from backend.core.config import DATA_DIR, REPORT_DIR
 from backend.core.copilot import answer as copilot_answer
+from backend.core.explanations import explain_gnn
 from backend.core.jobs import manager
 from backend.core.monitoring import monitor
 from backend.core.replay import replay_events
@@ -146,6 +147,13 @@ class CaseUpdate(BaseModel):
 class CopilotRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     evidence: dict = Field(default_factory=dict)
+
+
+class ExplanationRequest(BaseModel):
+    model_id: str = Field(default="synthetic-graphsage-v1", min_length=1, max_length=128)
+    node_id: str = Field(min_length=1, max_length=128)
+    observation_cutoff: Union[str, None] = Field(default=None, max_length=64)
+    epochs: int = Field(default=10, ge=1, le=30)
 
 
 def load_frame():
@@ -600,6 +608,16 @@ def copilot_query(payload: CopilotRequest, request: Request):
         return copilot_answer(payload.question, evidence=payload.evidence)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/v1/explanations/gnn")
+def gnn_explanation(payload: ExplanationRequest):
+    if payload.model_id != "synthetic-graphsage-v1":
+        raise HTTPException(404, "requested explanation model is unavailable")
+    try:
+        return explain_gnn(payload.node_id, cutoff=payload.observation_cutoff, epochs=payload.epochs)
+    except ArtifactError as exc:
+        raise HTTPException(503, str(exc)) from exc
 
 
 @app.get("/v1/monitoring")

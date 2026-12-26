@@ -63,5 +63,8 @@ class GraphShieldClient:
     def copilot(self, question: str, evidence: dict | None = None) -> dict:
         return self._request("/v1/copilot/query", {"question": question, "evidence": evidence or {}}, "POST")
 
+    def explain_gnn(self, node_id: str, epochs: int = 10) -> dict:
+        return self._request("/v1/explanations/gnn", {"model_id": "synthetic-graphsage-v1", "node_id": node_id, "epochs": epochs}, "POST")
+
     def create_review(self, transaction_id: str, dataset_id: str, note: str = "") -> dict:
         return self._request("/v1/reviews", {"transaction_id": transaction_id, "dataset_id": dataset_id, "state": "pending", "note": note}, "POST")
