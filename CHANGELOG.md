@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.0.0 - 2026-12-26
+
+- Added deterministic evidence sufficiency and citation validation to Graph RAG.
+- Added protected retrieval evaluation reporting with answerability and abstention metrics.
+- Added a delayed-label synthetic champion/challenger replay with both classes,
+  event-time cutoffs, Brier score, average precision and explicit shadow-mode governance.
+- Added v4 evaluation protocol, evidence registry and implementation ledger.
+
+This release uses the existing LSA semantic provider because transformer embedding
+weights were unavailable in the constrained environment. Prometheus exposition,
+Grafana/Kubernetes/Terraform configuration remain documented separately from
+service execution evidence.
+
 ## v3.0.0 - v3 graph foundation and knowledge retrieval
 
 - Added a provenance-aware local knowledge graph over permitted project documentation.

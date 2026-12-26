@@ -57,7 +57,7 @@ from scripts.build_serving_suite import ARCHITECTURES
 
 logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","message":"%(message)s"}')
 app = FastAPI(
-    title="GraphShield-AI", version="0.1.0", description="Research-only fraud intelligence API"
+    title="GraphShield-AI", version="4.0.0", description="Research-only fraud intelligence API"
 )
 app.add_middleware(
     CORSMiddleware,
