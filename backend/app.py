@@ -1,6 +1,7 @@
 import logging
 import os
 import uuid
+from typing import Union
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -10,10 +11,28 @@ from pydantic import BaseModel, Field
 
 from backend.core.auth import csrf_valid, login, register, revoke, session
 from backend.core.config import DATA_DIR, REPORT_DIR
+from backend.core.copilot import answer as copilot_answer
 from backend.core.jobs import manager
+from backend.core.monitoring import monitor
 from backend.core.replay import replay_events
-from backend.core.serving import ArtifactError, artifact_health, timed_infer
-from backend.core.storage import create_review, list_reviews, update_review
+from backend.core.serving import (
+    ArtifactError,
+    artifact_health,
+    gnn_artifact_health,
+    infer_gnn,
+    timed_infer,
+)
+from backend.core.storage import (
+    case_events,
+    create_case,
+    create_review,
+    get_case,
+    list_cases,
+    list_reviews,
+    update_case,
+    update_review,
+)
+from graph.repository import configured_repository
 from graph.temporal import bounded_neighbors, build_transaction_graph
 
 logging.basicConfig(level=logging.INFO, format='{"level":"%(levelname)s","message":"%(message)s"}')
@@ -84,7 +103,11 @@ class JobCreate(BaseModel):
 
 class InferenceRequest(BaseModel):
     model_id: str = Field(default="synthetic-logistic-v1", min_length=1, max_length=128)
-    transaction_id: str = Field(min_length=1, max_length=128)
+    transaction_id: Union[str, None] = Field(default=None, min_length=1, max_length=128)
+    node_id: Union[str, None] = Field(default=None, min_length=1, max_length=128)
+    observation_cutoff: Union[str, None] = Field(default=None, max_length=64)
+    context_depth: Union[int, None] = Field(default=None, ge=0, le=2)
+    context_limit: int = Field(default=50, ge=1, le=100)
 
 
 class RegisterRequest(BaseModel):
@@ -96,6 +119,29 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: str = Field(min_length=3, max_length=256)
     password: str = Field(min_length=1, max_length=256)
+
+
+class CaseCreate(BaseModel):
+    project_id: str = Field(default="local-demo", min_length=1, max_length=128)
+    title: str = Field(min_length=1, max_length=200)
+    node_id: str = Field(min_length=1, max_length=128)
+    dataset_id: str = Field(min_length=1, max_length=128)
+    status: str = Field(default="OPEN", pattern="^(OPEN|UNDER_REVIEW|NEEDS_EVIDENCE|RESOLVED|DISMISSED)$")
+    priority: str = Field(default="normal", pattern="^(low|normal|high|critical)$")
+    tags: list[str] = Field(default_factory=list, max_length=20)
+    evidence: dict = Field(default_factory=dict)
+    assigned_to: Union[str, None] = Field(default=None, max_length=256)
+
+
+class CaseUpdate(BaseModel):
+    project_id: str = Field(default="local-demo", min_length=1, max_length=128)
+    status: str = Field(pattern="^(OPEN|UNDER_REVIEW|NEEDS_EVIDENCE|RESOLVED|DISMISSED)$")
+    note: str = Field(default="", max_length=4000)
+
+
+class CopilotRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+    evidence: dict = Field(default_factory=dict)
 
 
 def load_frame():
@@ -233,6 +279,18 @@ def graph(node_id: str, depth: int = Query(1, ge=0, le=2), limit: int = Query(50
     return bounded_neighbors(build_transaction_graph(frame), node_id, depth=depth, limit=limit)
 
 
+@app.get("/v1/graph-backend")
+def graph_backend():
+    configured = os.getenv("GRAPHSHIELD_GRAPH_BACKEND", "networkx").lower()
+    if configured == "neo4j":
+        try:
+            configured_repository()
+            return {"backend": "neo4j", "available": True, "mode": "optional"}
+        except RuntimeError as exc:
+            return {"backend": "neo4j", "available": False, "mode": "optional", "reason": str(exc)}
+    return {"backend": "networkx", "available": True, "mode": "offline_fallback"}
+
+
 @app.get("/v1/reports/classical")
 def classical_report():
     path = REPORT_DIR / "classical_benchmark.json"
@@ -320,6 +378,7 @@ def data_audit(dataset_id: str):
 
 @app.get("/v1/models")
 def models():
+    gnn_health = gnn_artifact_health()
     return {
         "items": [
             {
@@ -348,6 +407,14 @@ def models():
                 "serving_capable": artifact_health()["available"],
                 "artifact": "models/synthetic_logistic_v1.json",
             },
+            {
+                "id": "synthetic-graphsage-v1",
+                "state": "active_offline_demo" if gnn_health["available"] else "unavailable",
+                "serving_capable": gnn_health["available"],
+                "architecture": "GraphSAGE",
+                "artifact": "models/synthetic_graphsage_v1.{json,pt}",
+                "reason": None if gnn_health["available"] else gnn_health["reason"],
+            },
             {"id": "production-detector", "state": "unavailable", "artifact": None},
         ]
     }
@@ -355,6 +422,7 @@ def models():
 
 @app.get("/v1/model-registry")
 def model_registry():
+    gnn_health = gnn_artifact_health()
     return {
         "items": [
             {
@@ -375,6 +443,12 @@ def model_registry():
                 "serving_capable": False,
                 "reason": "no production detector is configured",
             },
+            {
+                "id": "synthetic-graphsage-v1",
+                "state": "active_offline_demo" if gnn_health["available"] else "unavailable",
+                "serving_capable": gnn_health["available"],
+                "reason": None if gnn_health["available"] else gnn_health["reason"],
+            },
         ],
         "policy": "Only configured trusted artifacts may become serving-capable; unavailable identifiers are never substituted.",
     }
@@ -390,6 +464,8 @@ def model_detail(model_id: str):
 
 @app.get("/v1/models/{model_id}/health")
 def model_health(model_id: str):
+    if model_id == "synthetic-graphsage-v1":
+        return gnn_artifact_health()
     if model_id != "synthetic-logistic-v1":
         raise HTTPException(404, "model identifier unavailable")
     return artifact_health()
@@ -397,11 +473,28 @@ def model_health(model_id: str):
 
 @app.post("/v1/inference")
 def inference(payload: InferenceRequest):
+    if payload.model_id == "synthetic-graphsage-v1":
+        if not payload.node_id:
+            raise HTTPException(422, "node_id is required for graph model inference")
+        try:
+            return infer_gnn(
+                payload.node_id,
+                cutoff=payload.observation_cutoff,
+                depth=payload.context_depth,
+                limit=payload.context_limit,
+            )
+        except ArtifactError as exc:
+            raise HTTPException(503, str(exc)) from exc
     if payload.model_id != "synthetic-logistic-v1":
         raise HTTPException(404, "requested model is unavailable; no substitution performed")
+    if not payload.transaction_id:
+        raise HTTPException(422, "transaction_id is required for classical model inference")
     try:
-        return timed_infer(payload.transaction_id)
+        result = timed_infer(payload.transaction_id)
+        monitor.record(payload.model_id, result["inference_ms"])
+        return result
     except ArtifactError as exc:
+        monitor.record(payload.model_id, 0, "unavailable_or_invalid")
         raise HTTPException(503, str(exc)) from exc
 
 
@@ -426,6 +519,59 @@ def update_review_route(review_id: str, payload: ReviewUpdate, request: Request)
     if update_review(review_id, payload.state, payload.note) == 0:
         raise HTTPException(404, "review not found")
     return {"review_id": review_id, "state": payload.state}
+
+
+@app.get("/v1/cases")
+def cases(project_id: str = Query("local-demo", min_length=1, max_length=128), limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0, le=100000)):
+    return {"items": list_cases(project_id, limit, offset), "project_id": project_id, "limit": limit, "offset": offset}
+
+
+@app.post("/v1/cases", status_code=201)
+def create_case_route(payload: CaseCreate, request: Request):
+    actor = require_review_actor(request)
+    case_id = str(uuid.uuid4())
+    create_case(case_id, payload.project_id, payload.title, payload.node_id, payload.dataset_id, payload.status, payload.priority, payload.tags, payload.evidence, payload.assigned_to or actor.get("email"))
+    return {"case_id": case_id, "status": payload.status, "project_id": payload.project_id}
+
+
+@app.get("/v1/cases/{case_id}")
+def case_detail(case_id: str, project_id: str = Query("local-demo", min_length=1, max_length=128)):
+    result = get_case(case_id, project_id)
+    if result is None:
+        raise HTTPException(404, "case not found")
+    result["events"] = case_events(case_id, project_id)
+    return result
+
+
+@app.patch("/v1/cases/{case_id}")
+def update_case_route(case_id: str, payload: CaseUpdate, request: Request):
+    actor = require_review_actor(request)
+    if update_case(case_id, payload.project_id, payload.status, payload.note, actor.get("email", actor.get("role", "local_demo"))) == 0:
+        raise HTTPException(404, "case not found")
+    return {"case_id": case_id, "status": payload.status}
+
+
+@app.get("/v1/cases/{case_id}/events")
+def case_event_route(case_id: str, project_id: str = Query("local-demo", min_length=1, max_length=128)):
+    if get_case(case_id, project_id) is None:
+        raise HTTPException(404, "case not found")
+    return {"items": case_events(case_id, project_id)}
+
+
+@app.post("/v1/copilot/query")
+def copilot_query(payload: CopilotRequest, request: Request):
+    actor = session(request.cookies.get("graphshield_session"))
+    if os.getenv("GRAPHSHIELD_AUTH_REQUIRED", "0") == "1" and actor is None:
+        raise HTTPException(401, "authentication required")
+    try:
+        return copilot_answer(payload.question, evidence=payload.evidence)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/v1/monitoring")
+def monitoring():
+    return monitor.snapshot()
 
 
 @app.get("/v1/replay")

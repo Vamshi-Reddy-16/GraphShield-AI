@@ -2,7 +2,10 @@ import json
 
 import pytest
 
-from backend.core.serving import ArtifactError, load_artifact
+from backend.core.config import DATA_DIR
+from backend.core.serving import ArtifactError, infer_gnn, load_artifact
+from ml.fixture import write_fixture
+from scripts.build_gnn_serving_artifacts import build_artifact as build_gnn_artifact
 
 
 def test_serving_artifact_rejects_missing_and_corrupt_files(tmp_path):
@@ -12,3 +15,15 @@ def test_serving_artifact_rejects_missing_and_corrupt_files(tmp_path):
     corrupt.write_text(json.dumps({"model_id": "synthetic-logistic-v1", "artifact_sha256": "bad"}))
     with pytest.raises(ArtifactError, match="checksum"):
         load_artifact(corrupt)
+
+
+def test_graphsage_serving_uses_real_graph_context():
+    write_fixture(DATA_DIR / "synthetic_ci_fixture.csv")
+    build_gnn_artifact()
+    result = infer_gnn("acct-001")
+    assert result["model_id"] == "synthetic-graphsage-v1"
+    assert 0 <= result["risk_score"] <= 1
+    assert result["graph_context"]["mode"] == "full_snapshot"
+    bounded = infer_gnn("acct-001", depth=1, limit=20)
+    assert bounded["graph_context"]["mode"] == "bounded_subgraph_approximation"
+    assert bounded["graph_context"]["nodes_scored"] <= 20

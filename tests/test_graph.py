@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 
+from graph.repository import NetworkXRepository
 from graph.temporal import (
     assert_no_future_edges,
     build_transaction_graph,
@@ -51,3 +52,15 @@ def test_duplicate_detection():
     frame.loc[1, "transaction_id"] = frame.loc[0, "transaction_id"]
     with pytest.raises(ValueError):
         validate_schema(frame)
+
+
+def test_networkx_repository_ingest_and_bounded_query():
+    frame = make_fixture(20)
+    frame["timestamp"] = pd.to_datetime(frame.timestamp)
+    repository = NetworkXRepository()
+    summary = repository.ingest(frame, "synthetic_ci_fixture", cutoff=frame.timestamp.iloc[10].isoformat())
+    assert summary["backend"] == "networkx"
+    assert summary["edges"] <= 11
+    result = repository.neighborhood("acct-001", depth=1, limit=10)
+    assert result["backend"] == "networkx"
+    assert len(result["nodes"]) <= 10

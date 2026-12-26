@@ -56,6 +56,10 @@ def test_model_contract_and_local_job_lifecycle(monkeypatch):
     assert inference.status_code == 200
     assert 0 <= inference.json()["risk_score"] <= 1
     assert client.post("/v1/inference", json={"model_id": "missing", "transaction_id": "tx-0001"}).status_code == 404
+    gnn = client.post("/v1/inference", json={"model_id": "synthetic-graphsage-v1", "node_id": "acct-001"})
+    assert gnn.status_code == 200
+    assert gnn.json()["graph_context"]["mode"] == "full_snapshot"
+    assert client.get("/v1/models/synthetic-graphsage-v1/health").json()["available"] is True
     response = client.post(
         "/v1/jobs",
         headers={"x-api-key": "job-token", "idempotency-key": "replay-1"},
@@ -79,6 +83,26 @@ def test_model_contract_and_local_job_lifecycle(monkeypatch):
         time.sleep(0.01)
     else:
         raise AssertionError("local job did not complete")
+
+
+def test_case_copilot_and_monitoring_contracts():
+    client = TestClient(app)
+    created = client.post(
+        "/v1/cases",
+        json={"title": "Synthetic case", "node_id": "acct-001", "dataset_id": "synthetic_ci_fixture", "evidence": {"source": "test"}},
+    )
+    assert created.status_code == 201
+    case_id = created.json()["case_id"]
+    updated = client.patch(f"/v1/cases/{case_id}", json={"status": "UNDER_REVIEW", "note": "bounded evidence"})
+    assert updated.status_code == 200
+    detail = client.get(f"/v1/cases/{case_id}").json()
+    assert detail["status"] == "UNDER_REVIEW"
+    assert len(detail["events"]) >= 2
+    copilot = client.post("/v1/copilot/query", json={"question": "What evidence contributed to this score?"})
+    assert copilot.status_code == 200
+    assert copilot.json()["assistant"] == "local_evidence_grounded"
+    assert client.get("/v1/graph-backend").json()["available"] is True
+    assert "privacy" in client.get("/v1/monitoring").json()
 
 
 def test_argon2_session_and_csrf_roles(monkeypatch):
