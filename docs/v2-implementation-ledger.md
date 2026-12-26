@@ -19,6 +19,8 @@ tag. Measurements are local or hosted only when explicitly stated.
 - Deterministic evidence-grounded local copilot with bounded static tools.
 - Privacy-preserving in-process inference counters and latency summaries.
 - Frontend controls for GraphSAGE scoring, cases, and copilot queries.
+- Typed SDK methods for graph exploration, classical/GNN inference, batch scoring,
+  cases, and copilot queries; live SDK smoke passed against the local API.
 - 18 backend tests, Ruff, frontend unit tests, production build, and diff check.
 
 ## Commits
@@ -26,6 +28,7 @@ tag. Measurements are local or hosted only when explicitly stated.
 - `1a5cdde` — integrated graph serving and investigation workflows.
 - `d454d52` — isolated optional graph runtime in CI and added graph-serving smoke coverage.
 - `8f285ae` — added bounded graph batch scoring and registry consistency.
+- `2e6ec6b` — exposed the v2 graph investigation SDK and integration tests.
 
 ## Explicitly unavailable or not yet verified
 
@@ -34,6 +37,13 @@ tag. Measurements are local or hosted only when explicitly stated.
 - PostgreSQL persistence parity: SQLite remains the supported local store.
 - External Gemini provider: intentionally not configured; local assistant works without keys.
 - SHAP/GNNExplainer execution: research artifact integration remains future work.
+
+## Hosted verification
+
+- [Standard verification on `2e6ec6b`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51897322677)
+- [Browser E2E on `2e6ec6b`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51897322670)
+- [Docker runtime on `2e6ec6b`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51897322681)
+- [Graph smoke on `8f285ae`](https://github.com/Vamshi-Reddy-16/GraphShield-AI/actions/runs/51896915067)
 
 ## Scientific boundaries
 
