@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -86,10 +87,13 @@ def build_artifact() -> list[Path]:
     edges = torch.tensor(edge_index, dtype=torch.long, device=device)
     target = torch.tensor(labels, dtype=torch.long, device=device)
     weights = torch.tensor([1.0, max(1.0, float((target == 0).sum() / max(1, (target == 1).sum())))])
+    epochs = int(os.getenv("GRAPHSHIELD_GNN_SERVING_EPOCHS", "40"))
+    if epochs < 1 or epochs > 200:
+        raise ValueError("GRAPHSHIELD_GNN_SERVING_EPOCHS must be between 1 and 200")
     optimizer = torch.optim.Adam(model.parameters(), lr=0.02, weight_decay=1e-4)
     started = time.perf_counter()
     model.train()
-    for _ in range(40):
+    for _ in range(epochs):
         optimizer.zero_grad()
         loss = torch.nn.functional.cross_entropy(model(features, edges), target, weight=weights)
         loss.backward()
@@ -123,7 +127,7 @@ def build_artifact() -> list[Path]:
         "training": {
             "seed": 42,
             "device": "cpu",
-            "epochs": 40,
+            "epochs": epochs,
             "training_seconds": duration,
             "known_label_nodes": len(labels),
             "positive_nodes": int(labels.sum()),
