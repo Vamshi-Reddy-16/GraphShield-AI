@@ -11,7 +11,7 @@ COPY reports reports
 ARG INSTALL_GNN=0
 RUN if [ "$INSTALL_GNN" = "1" ]; then pip install --no-cache-dir '.[gnn]'; else pip install --no-cache-dir .; fi
 RUN python scripts/build_serving_artifacts.py
-RUN if [ "$INSTALL_GNN" = "1" ]; then GRAPHSHIELD_GNN_SERVING_EPOCHS=5 PYTHONPATH=/app python scripts/build_gnn_serving_artifacts.py; fi
+RUN if [ "$INSTALL_GNN" = "1" ]; then OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 GRAPHSHIELD_GNN_SERVING_EPOCHS=5 PYTHONPATH=/app python scripts/build_gnn_serving_artifacts.py; fi
 EXPOSE 8000
 USER 10001
 CMD ["uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "8000"]
