@@ -24,7 +24,12 @@ jobs:
       - name: Verify service routing and inference
         run: |
           kubectl -n graphshield port-forward service/graphshield-backend 18000:8000 >/tmp/graphshield-port-forward.log 2>&1 &
-          curl --fail --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:18000/health
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18000/health; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = 1
           curl --fail http://127.0.0.1:18000/v1/models
           curl --fail -X POST http://127.0.0.1:18000/v1/inference -H 'content-type: application/json' -d '{"model_id":"synthetic-graphsage-v1","node_id":"acct-001"}'
       - if: always()
