@@ -14,10 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: helm/kind-action@v1.10.0
-        with: {version: v0.24.0}
+        with: {version: v0.24.0, cluster_name: graphshield}
       - run: docker build -t graphshield-ai-backend:local .
       - run: docker build -t graphshield-ai-frontend:local frontend
-      - run: kind load docker-image graphshield-ai-backend:local graphshield-ai-frontend:local
+      - run: kind load docker-image --name graphshield graphshield-ai-backend:local graphshield-ai-frontend:local
       - run: kubectl apply -k infra/k8s/base
       - run: kubectl -n graphshield rollout status deployment/graphshield-backend --timeout=180s
       - run: kubectl -n graphshield rollout status deployment/graphshield-frontend --timeout=180s
