@@ -17,9 +17,9 @@ jobs:
       - run: docker compose --profile observability up --build -d
       - name: Wait for services
         run: |
-          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:8000/health
-          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:9090/-/ready
-          curl --fail --retry 20 --retry-delay 2 http://127.0.0.1:3000/api/health
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:9090/-/ready
+          curl --fail --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:3000/api/health
       - name: Generate synthetic traffic
         run: |
           curl --fail http://127.0.0.1:8000/ready
