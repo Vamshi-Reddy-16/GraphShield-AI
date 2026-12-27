@@ -14,6 +14,7 @@ spec:
       containers:
         - name: backend
           image: graphshield-ai-backend:local
+          imagePullPolicy: IfNotPresent
           ports: [{containerPort: 8000}]
           env:
             - name: GRAPHSHIELD_AUTH_REQUIRED
