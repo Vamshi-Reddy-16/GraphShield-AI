@@ -8,7 +8,8 @@ COPY sdk sdk
 COPY scripts scripts
 COPY data data
 COPY reports reports
-RUN pip install --no-cache-dir .
+ARG INSTALL_GNN=0
+RUN if [ "$INSTALL_GNN" = "1" ]; then pip install --no-cache-dir '.[gnn]'; else pip install --no-cache-dir .; fi
 RUN python scripts/build_serving_artifacts.py
 EXPOSE 8000
 USER 10001
