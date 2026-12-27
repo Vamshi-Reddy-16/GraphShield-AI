@@ -3,7 +3,7 @@ name: observability-smoke
 on:
   workflow_dispatch:
   push:
-    paths: ["docker-compose.yml", "infra/**", "backend/core/monitoring.py", "backend/app.py"]
+    paths: ["docker-compose.yml", "infra/**", "backend/core/monitoring.py", "backend/app.py", ".github/workflows/observability.yml"]
 
 permissions: {contents: read}
 
