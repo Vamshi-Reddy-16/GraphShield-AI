@@ -90,6 +90,12 @@ def build_artifact() -> list[Path]:
     epochs = int(os.getenv("GRAPHSHIELD_GNN_SERVING_EPOCHS", "40"))
     if epochs < 1 or epochs > 200:
         raise ValueError("GRAPHSHIELD_GNN_SERVING_EPOCHS must be between 1 and 200")
+    thread_limit = os.getenv("GRAPHSHIELD_GNN_THREADS")
+    if thread_limit:
+        threads = int(thread_limit)
+        if threads < 1 or threads > 64:
+            raise ValueError("GRAPHSHIELD_GNN_THREADS must be between 1 and 64")
+        torch.set_num_threads(threads)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.02, weight_decay=1e-4)
     started = time.perf_counter()
     model.train()
