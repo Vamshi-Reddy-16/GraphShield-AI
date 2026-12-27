@@ -16,7 +16,11 @@ RUN if [ "$INSTALL_GNN" = "1" ]; then \
       pip install --no-cache-dir .; \
     fi
 RUN python scripts/build_serving_artifacts.py
-RUN if [ "$INSTALL_GNN" = "1" ]; then OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 GRAPHSHIELD_GNN_THREADS=1 GRAPHSHIELD_GNN_SERVING_EPOCHS=1 PYTHONPATH=/app python scripts/build_gnn_serving_artifacts.py; fi
+RUN if [ "$INSTALL_GNN" = "1" ]; then \
+      OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 GRAPHSHIELD_GNN_THREADS=1 GRAPHSHIELD_GNN_SERVING_EPOCHS=1 PYTHONPATH=/app python scripts/build_gnn_serving_artifacts.py && \
+      cp models/synthetic_graphsage_v1.pt models/synthetic-graphsage-v1.pt && \
+      cp models/synthetic_graphsage_v1.json models/synthetic-graphsage-v1.json; \
+    fi
 EXPOSE 8000
 USER 10001
 CMD ["uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "8000"]
